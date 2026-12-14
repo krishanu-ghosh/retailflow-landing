@@ -766,3 +766,172 @@ html:not(.js) .demo-panel + .demo-panel { margin-top: var(--space-3xl); }
   h1.hero-hl { font-size: clamp(2.25rem, 9vw + 0.25rem, 2.75rem); }
   .hero-grid { gap: var(--space-xl); }
 }
+
+/* ── CAFES & BARS (since 2026-12-14) ─────────────────────── */
+.hero-new { margin-top: var(--space-sm); display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--space-2xs) var(--space-xs); font-size: var(--text-sm); color: var(--color-ink-2); }
+.hero-new a { color: var(--color-accent-2); }
+.hero-new-tag, .eyebrow { font-family: var(--font-outlier); font-size: var(--text-xs); letter-spacing: 0.04em; text-transform: uppercase; color: var(--color-accent-2); }
+.hero-new-tag { padding: 0.1em 0.5em; border-radius: var(--radius-pill); border: 1px solid color-mix(in oklab, var(--color-accent) 45%, transparent); }
+.eyebrow { margin-bottom: var(--space-sm); }
+.icp-note a { color: var(--color-accent-2); }
+.demo-try-actions { display: flex; flex-wrap: wrap; gap: var(--space-md); }
+.demo-try-actions { justify-content: center; }
+
+.fnb-grid { margin-top: var(--space-3xl); row-gap: var(--space-2xl); grid-template-columns: repeat(3, minmax(0, 1fr)); }
+@media (max-width: 70rem) { .fnb-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 40rem) { .fnb-grid { grid-template-columns: 1fr; } }
+
+/* live outlet: one large laptop, no phone, kept visible on small screens */
+.shot-pair--solo { max-width: 1080px; margin: var(--space-2xl) auto 0; padding-bottom: var(--space-xl); }
+.shot-pair--solo .shot-desk { margin-inline: 5.5%; }
+.outlet-checks { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-sm) var(--space-2xl); max-width: 60rem; margin: var(--space-xl) auto 0; }
+@media (max-width: 40rem) {
+  .shot-pair--solo { padding-bottom: var(--space-md); }
+  .shot-pair--solo .shot-desk { display: block; }
+  .outlet-checks { grid-template-columns: 1fr; }
+}
+
+/* business types strip */
+.types { padding-block: var(--space-2xl); }
+.types-h { font-size: var(--text-title); text-align: center; max-width: none; margin-inline: auto; }
+.types-list { list-style: none; margin: var(--space-lg) 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-sm); }
+.types-list a { display: flex; flex-direction: column; gap: var(--space-2xs); height: 100%; padding: var(--space-md) var(--space-lg); border-radius: var(--radius-stock); background: var(--color-paper-2); box-shadow: var(--edge-stock); text-decoration: none; transition: box-shadow var(--dur-short) var(--ease-out), transform var(--dur-short) var(--ease-out); }
+.types-list a:hover { transform: translateY(-1px); box-shadow: var(--edge-stock), 0 0 0 1px color-mix(in oklab, var(--color-accent) 45%, transparent); }
+.types-list b { font-family: var(--font-display); font-weight: 600; font-size: var(--text-md); color: var(--color-ink); }
+.types-list span { font-size: var(--text-sm); color: var(--color-muted); }
+.types-note { margin: var(--space-md) auto 0; text-align: center; font-size: var(--text-xs); color: var(--color-muted); max-width: 60ch; }
+@media (max-width: 60rem) { .types-list { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 26rem) { .types-list { grid-template-columns: 1fr; } }
+
+/* pricing: café & bar note under the tiers */
+.tiers-fnb { max-width: 60ch; margin: var(--space-2xl) auto 0; padding: var(--space-md) var(--space-lg); border-radius: var(--radius-stock); background: var(--color-paper-2); box-shadow: var(--press-groove); text-align: center; color: var(--color-ink-2); }
+.tiers-fnb b { color: var(--color-ink); }
+.tiers-fnb a { color: var(--color-accent-2); white-space: nowrap; }
+
+/* ── BUSINESS TYPES (#setup) ─────────────────────────────────────────────
+   One tab per business type; blocks carry data-for="<types>" and script.js
+   hides the ones that don't match. With scripting off the tabs are hidden and
+   every block shows, retail first, then cafés and bars. */
+.hero-types { margin-top: var(--space-sm); display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2xs) var(--space-xs); font-size: var(--text-sm); color: var(--color-muted); }
+.hero-types a { padding: 0.25em 0.75em; border-radius: var(--radius-pill); border: 1px solid color-mix(in oklab, var(--color-accent) 40%, transparent); color: var(--color-ink-2); text-decoration: none; transition: border-color var(--dur-short) var(--ease-out), color var(--dur-short) var(--ease-out); }
+.hero-types a:hover { border-color: var(--color-accent); color: var(--color-ink); }
+
+.biz-tabs { display: none; }
+.js .biz-tabs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-sm); margin-bottom: var(--space-2xl); position: sticky; top: 72px; z-index: 5; padding-block: var(--space-xs); background: color-mix(in oklab, var(--color-paper) 88%, transparent); backdrop-filter: blur(8px); }
+.biz-tab { display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-3xs); min-height: 44px; padding: var(--space-md) var(--space-lg); border: 0; border-radius: var(--radius-stock); background: var(--color-paper-2); box-shadow: var(--edge-stock); color: var(--color-muted); font: inherit; text-align: left; cursor: pointer; scroll-margin-top: var(--space-3xl); transition: box-shadow var(--dur-short) var(--ease-out), background-color var(--dur-short) var(--ease-out); }
+.biz-tab b { font-family: var(--font-display); font-weight: 600; font-size: var(--text-md); color: var(--color-ink-2); }
+.biz-tab span { font-size: var(--text-xs); }
+.biz-tab:hover b { color: var(--color-ink); }
+.biz-tab[aria-selected="true"] { background: var(--color-paper-3); box-shadow: var(--edge-stock), 0 0 0 1.5px var(--color-accent); }
+.biz-tab[aria-selected="true"] b { color: var(--color-ink); }
+.biz-tab[aria-selected="true"] span { color: var(--color-accent-2); }
+.biz-tab:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
+
+.biz-intro { display: grid; grid-template-columns: 7fr 5fr; gap: var(--space-2xl); align-items: start; padding-bottom: var(--space-2xl); margin-bottom: var(--space-2xl); border-bottom: var(--rule-hair) solid var(--color-rule); }
+.biz-intro + .biz-intro { margin-top: var(--space-2xl); }
+.biz-intro-h { font-size: var(--text-h3, var(--text-title)); margin-bottom: var(--space-sm); }
+.biz-hidden { margin-top: var(--space-md); font-size: var(--text-sm); color: var(--color-muted); }
+.biz-hidden b { color: var(--color-ink-2); font-weight: 500; }
+.biz-uses { margin: 0; }
+.biz-block { margin-top: var(--space-3xl); }
+.biz-block:first-of-type { margin-top: 0; }
+.biz-sub { text-align: center; font-size: var(--text-title); margin-inline: auto; }
+.biz-sub-note { margin: var(--space-xs) auto var(--space-xl); max-width: 60ch; text-align: center; color: var(--color-ink-2); font-size: var(--text-sm); }
+.biz-sub + .icp-grid, .biz-sub + .fnb-grid { margin-top: var(--space-xl); }
+.biz-panel .fnb-grid { margin-top: var(--space-xl); }
+.biz-panel .demo-try { margin-top: var(--space-2xl); }
+#setup[data-type="bar"] .fnb-liquor { order: -1; }
+@media (max-width: 60rem) {
+  .js .biz-tabs { grid-template-columns: repeat(2, minmax(0, 1fr)); position: static; background: none; backdrop-filter: none; }
+  .biz-intro { grid-template-columns: 1fr; gap: var(--space-lg); }
+}
+@media (max-width: 40rem) {
+  .biz-tab { padding: var(--space-sm) var(--space-md); }
+  .biz-tab span { display: none; }
+}
+
+/* ── MOBILE: business types and the long lists ──────────────────────────
+   On a phone the type tabs become one sticky, swipeable row under the nav so
+   the type can be switched from anywhere in its panel; card grids become
+   swipeable rows (the next card peeks in) instead of a screen-high column. */
+.swipe-hint { display: none; margin-top: var(--space-sm); text-align: center; font-size: var(--text-xs); color: var(--color-muted); }
+@media (max-width: 60rem) {
+  .figrow { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .fig { padding: 0 var(--space-sm); border-top: 0; border-left: var(--rule-hair) solid var(--color-rule); }
+  .fig:first-child { padding-left: 0; border-left: 0; }
+
+  .js .biz-tabs {
+    display: flex; gap: var(--space-2xs); overflow-x: auto; scrollbar-width: none;
+    position: sticky; top: 72px; z-index: 5;
+    margin: 0 calc(-1 * var(--gutter)) var(--space-xl); padding: var(--space-xs) var(--gutter);
+    background: color-mix(in oklab, var(--color-paper) 92%, transparent); backdrop-filter: blur(12px);
+    border-bottom: var(--rule-hair) solid var(--color-rule);
+  }
+  .js .biz-tabs::-webkit-scrollbar { display: none; }
+  .biz-tab { flex: none; flex-direction: row; align-items: center; justify-content: center; min-height: 40px; padding: 0 var(--space-md); border-radius: var(--radius-pill); }
+  .biz-tab b { font-size: var(--text-sm); white-space: nowrap; }
+  .biz-tab span { display: none; }
+}
+@media (max-width: 40rem) {
+  .hero-grid { grid-template-columns: minmax(0, 1fr); } /* the chip row scrolls; it must not widen the column */
+  .hero-types { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin-inline: calc(-1 * var(--gutter)); padding-inline: var(--gutter); }
+  .hero-types::-webkit-scrollbar { display: none; }
+  .hero-types a { flex: none; white-space: nowrap; }
+  .hero-types { white-space: nowrap; }
+  .fig-num { font-size: var(--text-lg); }
+  .fig-lbl { font-size: var(--text-xs); }
+
+  .biz-intro { padding-bottom: var(--space-xl); margin-bottom: var(--space-xl); gap: var(--space-md); }
+  .biz-intro .lead { font-size: var(--text-md); }
+  .biz-block { margin-top: var(--space-2xl); }
+  .biz-sub-note { margin-bottom: var(--space-md); }
+  .biz-panel .demo-try { margin-top: var(--space-xl); }
+  .biz-panel .fnb-grid, .biz-sub + .icp-grid { margin-top: var(--space-md); }
+
+  /* screenshot tabs: one scrolling row, not four stacked buttons */
+  .demo-tabs { display: flex; flex-wrap: nowrap; justify-content: flex-start; width: 100%; overflow-x: auto; scrollbar-width: none; margin-bottom: var(--space-lg); }
+  .demo-tabs::-webkit-scrollbar { display: none; }
+  .demo-tab { flex: none; padding: 0 var(--space-sm); }
+
+  /* swipeable card rows */
+  .biz-panel .icp-grid, .roles-grid {
+    display: grid; grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 84%;
+    gap: var(--space-md); overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none;
+    margin-inline: calc(-1 * var(--gutter)); padding-inline: var(--gutter); scroll-padding-inline: var(--gutter);
+  }
+  .biz-panel .icp-grid::-webkit-scrollbar, .roles-grid::-webkit-scrollbar { display: none; }
+  .biz-panel .icp-grid > *, .roles-grid > * { scroll-snap-align: start; }
+  .swipe-hint { display: block; }
+}
+
+/* ── ARRANGEMENT (2026-12-14) ─────────────────────────────────────────────
+   Each type's demo button sits in its intro, at the top of the panel. Roles
+   and the audit trail share one section (#team). The module index runs in two
+   columns on wide screens; on phones its tag chips (which repeat the text) go. */
+.biz-cta { display: flex; flex-wrap: wrap; gap: var(--space-sm); margin-top: var(--space-lg); }
+.biz-cta-note { margin-top: var(--space-xs); font-size: var(--text-xs); color: var(--color-muted); }
+.team-security { margin-top: var(--space-3xl); padding-top: var(--space-3xl); border-top: var(--rule-hair) solid var(--color-rule); }
+.team-h { font-size: var(--text-2xl); max-width: 16ch; }
+
+@media (min-width: 70rem) {
+  .index-row { padding-left: var(--space-2xl); }
+  .index-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--space-3xl); }
+  .index-row > div { grid-template-columns: 1fr; }
+  .index-row > div > .index-facts { grid-column: 1; grid-row: auto; flex-direction: row; flex-wrap: wrap; margin-top: var(--space-sm); }
+}
+@media (max-width: 40rem) {
+  .biz-cta .btn { flex: 1 1 auto; }
+  .index-facts { display: none; }
+  .index-row { padding-block: var(--space-lg); }
+  .index-row::before { top: var(--space-lg); }
+  .team-security { margin-top: var(--space-2xl); padding-top: var(--space-2xl); }
+}
+
+/* Spreadsheet comparison: on phones (where it restacks) show four rows and a
+   "Show 4 more" button. script.js adds .is-collapsed, so with scripting off
+   every row shows and the button stays hidden. */
+.compare-more { display: none; margin-top: var(--space-lg); text-align: center; }
+@media (max-width: 48rem) {
+  .js .compare-more { display: block; }
+  .compare-wrap.is-collapsed .compare-table--vs tbody tr:nth-child(n+5) { display: none; }
+}

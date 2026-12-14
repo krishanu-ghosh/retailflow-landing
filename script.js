@@ -158,12 +158,12 @@ if (billingToggle) {
   });
 }
 
-// ── Screenshot tabs (index.html only) ───────────────────────────────────────
+// ── Screenshot tabs (index.html only: the shop and café galleries) ─────────
 // With scripting off every panel shows stacked; with it, one tab at a time.
-const demo = document.getElementById('demo');
-if (demo) {
+document.querySelectorAll('.demo').forEach((demo) => {
   const tabs = [...demo.querySelectorAll('.demo-tab')];
   const panels = tabs.map(t => document.getElementById(t.getAttribute('aria-controls')));
+  if (!tabs.length || panels.includes(null)) return;
   const showTab = (i, focus) => {
     tabs.forEach((t, j) => {
       const on = i === j;
@@ -181,6 +181,67 @@ if (demo) {
     });
   });
   showTab(0);
+});
+
+// ── Business type tabs (index.html #setup) ─────────────────────────────────
+// Each block names the types it belongs to in data-for; one type shows at a
+// time. The tab ids are the type slugs, so index.html#cafe-bar (linked from the
+// other pages) and the hero chips land on that type.
+const bizSection = document.getElementById('setup');
+if (bizSection) {
+  const tabs = [...bizSection.querySelectorAll('.biz-tab')];
+  const panel = document.getElementById('biz-panel');
+  const blocks = [...panel.querySelectorAll('[data-for]')];
+  const types = tabs.map(t => t.dataset.type);
+  const showType = (type, focus) => {
+    tabs.forEach((t) => {
+      const on = t.dataset.type === type;
+      t.setAttribute('aria-selected', String(on));
+      t.tabIndex = on ? 0 : -1;
+      if (on) { panel.setAttribute('aria-labelledby', t.id); if (focus) t.focus(); }
+    });
+    blocks.forEach((b) => { b.hidden = !b.dataset.for.split(' ').includes(type); });
+    bizSection.dataset.type = type;
+  };
+  tabs.forEach((t, i) => {
+    t.addEventListener('click', () => {
+      showType(t.dataset.type);
+      history.replaceState(null, '', '#' + t.dataset.type);
+      // Switching from deep in a long panel: bring the new type's start up
+      // under the sticky tab row, and keep the chosen tab in view on a phone.
+      const bar = t.parentElement, barBottom = bar.getBoundingClientRect().bottom;
+      const top = panel.getBoundingClientRect().top;
+      if (top < barBottom) window.scrollTo({ top: window.scrollY + top - barBottom - 8, behavior: 'smooth' });
+      bar.scrollTo({ left: t.offsetLeft - bar.clientWidth / 2 + t.offsetWidth / 2, behavior: 'smooth' });
+    });
+    t.addEventListener('keydown', (e) => {
+      const d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
+      if (d) { e.preventDefault(); const n = tabs[(i + d + tabs.length) % tabs.length]; showType(n.dataset.type, true); history.replaceState(null, '', '#' + n.dataset.type); }
+    });
+  });
+  const fromHash = () => { const h = location.hash.slice(1); if (types.includes(h)) { showType(h); return true; } return false; };
+  if (!fromHash()) showType(types[0]);
+  window.addEventListener('hashchange', fromHash);
+}
+
+// ── Spreadsheet comparison: first four rows on phones (index.html) ─────────
+// The CSS hides rows 5+ only below 48rem, so on wider screens the class is
+// harmless and the button is hidden.
+const compareWrap = document.getElementById('compare-vs');
+const compareToggle = document.getElementById('compare-toggle');
+if (compareWrap && compareToggle) {
+  const rows = compareWrap.querySelectorAll('tbody tr').length;
+  const txt = compareToggle.querySelector('.compare-toggle-txt');
+  const closedLabel = `Show ${rows - 4} more`;
+  txt.textContent = closedLabel;
+  compareWrap.classList.add('is-collapsed');
+  compareToggle.addEventListener('click', () => {
+    const open = compareWrap.classList.toggle('is-collapsed') === false;
+    compareToggle.setAttribute('aria-expanded', String(open));
+    compareToggle.classList.toggle('is-open', open);
+    txt.textContent = open ? 'Show less' : closedLabel;
+    if (!open) compareWrap.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+  });
 }
 
 // Scroll reveal — visible by default; only hidden once `.js` is present (see the
