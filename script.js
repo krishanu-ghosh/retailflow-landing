@@ -21,37 +21,29 @@ document.addEventListener('click', (e) => {
   if (nav.classList.contains('open') && !nav.contains(e.target)) closeMenu();
 });
 
-// Counter animation — ease-out cubic
-function countUp(el, target, duration) {
-  const start = performance.now();
-  const fmt = (n) => Math.floor(n).toLocaleString('en-IN');
-  (function tick(now) {
-    const t = Math.min((now - start) / duration, 1);
-    const ease = 1 - Math.pow(1 - t, 3);
-    el.textContent = fmt(ease * target);
-    if (t < 1) requestAnimationFrame(tick);
-  })(start);
-}
-
-// Fire counters when stats enter view (stats-ticker only exists on index.html)
-const statsEl = document.getElementById('stats-ticker');
-if (statsEl) {
-  let counted = false;
-  new IntersectionObserver((entries) => {
-    if (entries[0].isIntersecting && !counted) {
-      counted = true;
-      countUp(document.getElementById('s-rev'),   84320, 1800);
-      countUp(document.getElementById('s-sales'),  1247,  1600);
-      countUp(document.getElementById('s-sku'),     892,  1400);
-    }
-  }, { threshold: 0.4 }).observe(statsEl);
-}
-
 // Contact form submission (contact-form only exists on index.html)
 const contactForm = document.getElementById('contact-form');
 const cfSubmit    = document.getElementById('cf-submit');
 const cfStatus    = document.getElementById('cf-status');
 const APPS_SCRIPT = 'https://script.google.com/macros/s/AKfycbxkP34rnMkmx9lzefeQh6ngo39kTa_C52g9dzQy0CEyHxdvsRVJB2islV07HJmnV8zs/exec';
+
+// 'sent' only when the script's own reply can be read. Apps Script's error pages
+// carry no CORS header, so a failure there rejects exactly like a dropped
+// connection; so does a script that saves the row but returns nothing. A plain
+// GET (which saves nothing) then tells "server reached" from "no connection".
+async function sendContact(body) {
+  try {
+    const res = await fetch(APPS_SCRIPT, { method: 'POST', body });
+    return res.ok ? 'sent' : 'failed';
+  } catch {
+    try {
+      await fetch(APPS_SCRIPT, { mode: 'no-cors' });
+      return 'unconfirmed';
+    } catch {
+      return 'failed';
+    }
+  }
+}
 
 if (contactForm) {
 contactForm.addEventListener('submit', async (e) => {
@@ -74,13 +66,18 @@ contactForm.addEventListener('submit', async (e) => {
 
   const body = new URLSearchParams({ Name: name, Phone: phone, AltPhone: altPhone, Message: message });
   try {
-    await fetch(APPS_SCRIPT, { method: 'POST', mode: 'no-cors', body });
-    cfStatus.className = 'form-status form-status--ok';
-    cfStatus.textContent = '✓ Message sent! We\'ll get back to you within one business day.';
-    contactForm.reset();
-  } catch {
-    cfStatus.className = 'form-status form-status--err';
-    cfStatus.textContent = 'Something went wrong. Please try again or reach out directly.';
+    const result = await sendContact(body);
+    if (result === 'sent') {
+      cfStatus.className = 'form-status form-status--ok';
+      cfStatus.textContent = '✓ Message sent! We’ll get back to you within one business day.';
+      contactForm.reset();
+    } else if (result === 'unconfirmed') {
+      // keep what they typed, so sending again is one tap
+      cfStatus.textContent = 'Thanks. We couldn’t confirm that your message arrived, so if you don’t hear from us within one business day, please send it again.';
+    } else {
+      cfStatus.className = 'form-status form-status--err';
+      cfStatus.textContent = 'Your message wasn’t sent. Check your internet connection and try again.';
+    }
   } finally {
     cfSubmit.disabled = false;
     cfSubmit.innerHTML = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg> Send message';
@@ -256,8 +253,8 @@ const revealIO = new IntersectionObserver((entries) => {
   });
 }, { threshold: 0.08, rootMargin: '0px 0px -10% 0px' });
 // The hero is above the fold, so it fades in on load rather than waiting on the
-// observer: on phones .hero-copy is taller than the space left under the invoice,
-// never reaches the 8% threshold, and sat blank until the page was scrolled.
+// observer: a tall block can miss the 8% threshold on a phone and sit blank until
+// the page is scrolled.
 const heroReveals = document.querySelectorAll('.hero [data-reveal]');
 requestAnimationFrame(() => requestAnimationFrame(() => {
   heroReveals.forEach((el) => el.classList.add('is-in'));

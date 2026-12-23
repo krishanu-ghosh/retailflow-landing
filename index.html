@@ -38,7 +38,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://api.fontshare.com/v2/css?f[]=general-sans@400,500,600&display=swap" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=2026122301">
+  <link rel="stylesheet" href="styles.css?v=2026122302">
 
   <script type="application/ld+json">
   {
@@ -215,6 +215,7 @@
           </a>
         </li>
       </ul>
+      <a href="https://app.retailflow.co.in/demo" class="nav-demo" target="_blank" rel="noopener">Try demo</a>
       <button class="nav-toggle" id="nav-toggle" aria-label="Toggle menu" aria-expanded="false" aria-controls="nav-menu">
         <svg class="ic-open" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
         <svg class="ic-close" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
@@ -230,51 +231,29 @@
   <div class="container hero-grid">
     <div class="hero-copy" data-reveal style="--i:0">
       <h1 class="hero-hl">Bill once. Stock, GST and books are already done.</h1>
-      <p class="lead hero-lede">No more matching counter bills against Tally or Excel at night. Every sale automatically updates your stock, GST and accounts as it’s completed. Billing, inventory and accounting work together in one system, not three.</p>
+      <p class="lead hero-lede">Every sale updates your stock, GST and accounts as you bill it. No more matching counter bills against Tally or Excel at night.</p>
       <div class="hero-actions">
-        <a href="https://app.retailflow.co.in/" class="btn btn--primary" target="_blank" rel="noopener">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
-          Open RetailFlow
-        </a>
-        <a href="https://app.retailflow.co.in/demo" class="btn btn--quiet" target="_blank" rel="noopener">
+        <a href="https://app.retailflow.co.in/demo" class="btn btn--primary" target="_blank" rel="noopener">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg>
-          Try live demo
+          Try the live demo
         </a>
+        <a href="#contact" class="btn btn--quiet">Get set up free</a>
       </div>
       <p class="hero-note">
         <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="2" width="14" height="20" rx="2" ry="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
-        Free during Early Access. No card needed. Works on your phone, tablet and computer.
+        No sign-up for the demo. Free during Early Access, on your phone, tablet or computer.
       </p>
-      <p class="hero-types">Built for
+      <p class="hero-types"><span class="hero-types-lbl">Built for</span>
         <a href="#retail">Retail / Industry</a>
         <a href="#cafe">Café</a>
         <a href="#bar">Bar</a>
         <a href="#cafe-bar">Café &amp; Bar</a>
       </p>
 
-      <div class="figrow" id="stats-ticker" data-reveal style="--i:1">
-        <div class="fig">
-          <div class="fig-num"><span class="cur">₹</span><span id="s-rev">0</span></div>
-          <div class="fig-lbl">Revenue tracked today</div>
-        </div>
-        <div class="fig">
-          <div class="fig-num" id="s-sales">0</div>
-          <div class="fig-lbl">Sales billed this month</div>
-        </div>
-        <div class="fig">
-          <div class="fig-num" id="s-sku">0</div>
-          <div class="fig-lbl">SKUs tracked in real time</div>
-        </div>
-      </div>
-      <p class="fig-note">Example data, animated for this page, once you’re billing, these are your own numbers, live.</p>
     </div>
 
     <div class="hero-stage" data-reveal style="--i:2">
       <div class="desk-plate">
-        <div class="card-peek stock" data-keep>
-          <b>Bosch Drill 500W</b>
-          28 units in stock, reorder below 30
-        </div>
         <div class="doc stock" data-slot="hero" data-alt="RetailFlow’s billing screen, mid-sale, with the GST invoice ready to print">
           <div class="doc-head">
             <span class="doc-title">Tax Invoice</span>
@@ -292,6 +271,11 @@
             <span class="stamp-paid">Paid</span>
           </div>
         </div>
+        <dl class="posted" aria-label="What this one bill updated">
+          <div><dt>Stock</dt><dd>Drill, 29 → 28 left</dd></div>
+          <div><dt>GST</dt><dd>₹1,301 recorded</dd></div>
+          <div><dt>Books</dt><dd>₹8,530 received</dd></div>
+        </dl>
       </div>
     </div>
   </div>
@@ -997,7 +981,7 @@
       </div>
     </div>
     <p class="swipe-hint" aria-hidden="true">Swipe for more →</p>
-    <p class="role-note" data-reveal>Need something more specific? Build a custom role with your own permission set, common requests like “Store Manager” or “Accountant” take a couple of minutes to set up.</p>
+    <p class="role-note role-note--c" data-reveal>Need something more specific? Build a custom role with its own permissions. A “Store Manager” or “Accountant” role takes a couple of minutes to set up.</p>
   </div>
   <div class="container split split--reverse team-security" id="security">
     <div data-reveal>
@@ -1029,24 +1013,24 @@
 <section class="section" id="early-access">
   <div class="container">
     <div class="hdr hdr--c" data-reveal>
-      <h2>Built with real businesses.</h2>
-      <p class="lead">We’re in our Early Access Program (EAP), every feature ships after it’s tested with real shop owners, and EAP customers get at least 50% off any tier for a minimum of 12 months once EAP ends.</p>
+      <h2>Free now. At least 50% off later.</h2>
+      <p class="lead">RetailFlow is in Early Access. Every module is unlocked, there’s nothing to pay, and you don’t need a card.</p>
     </div>
     <div class="trust-rows" data-reveal>
       <div class="trust-row">
-        <div class="trust-title">At least 50% off when EAP ends</div>
-        <p class="trust-desc">EAP customers get a minimum of 50% off any tier for at least 12 months once Early Access ends, locked in automatically, no action needed.</p>
+        <div class="trust-title">At least 50% off when it ends</div>
+        <p class="trust-desc">When Early Access ends, you get at least 50% off any plan for a minimum of 12 months. It’s applied automatically.</p>
       </div>
       <div class="trust-row">
-        <div class="trust-title">No telemetry, ever</div>
-        <p class="trust-desc">Zero background tracking or third-party data sharing, a commitment in the product, not just the privacy policy.</p>
+        <div class="trust-title">Your data stays yours</div>
+        <p class="trust-desc">No background tracking in the product and no sharing with third parties. Export your records to CSV at any time.</p>
       </div>
       <div class="trust-row">
         <div class="trust-title">Built with your feedback</div>
-        <p class="trust-desc">Early Access shapes the roadmap directly, features ship because real retailers asked for them.</p>
+        <p class="trust-desc">Tell us what slows you down at the counter. What shop owners ask for decides what we build next.</p>
       </div>
     </div>
-    <p class="role-note" data-reveal><a href="pricing.html" style="text-decoration:underline;">See Early Access pricing</a></p>
+    <div class="cta-actions" data-reveal><a href="pricing.html" class="btn btn--quiet">See plans and prices</a></div>
   </div>
 </section>
 
@@ -1098,14 +1082,13 @@
 <!-- CTA BAND -->
 <div class="cta-band board">
   <div class="container">
-    <h2 data-reveal>Your business deserves better software.</h2>
-    <p class="lead" data-reveal>Get started with RetailFlow in minutes, on the phone or computer you already have, no sales call, no lengthy trial, and nothing to pay upfront.</p>
+    <h2 data-reveal>See it with a full shop before you decide.</h2>
+    <p class="lead" data-reveal>Open a demo shop or café, make a sale, and watch the stock and reports change. When you’re ready, we’ll set up your own account.</p>
     <div class="cta-actions" data-reveal>
-      <a href="#features" class="btn btn--card">Explore all features</a>
-      <a href="https://app.retailflow.co.in/demo" class="btn btn--quiet" target="_blank" rel="noopener">Try live demo</a>
-      <a href="#contact" class="btn btn--quiet">Get in touch</a>
+      <a href="https://app.retailflow.co.in/demo" class="btn btn--card" target="_blank" rel="noopener"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg> Try the live demo</a>
+      <a href="#contact" class="btn btn--quiet">Get set up free</a>
     </div>
-    <p class="cta-note" data-reveal><span>No telemetry</span><span>No data mining</span><span>Built for Indian shops, cafés and bars</span></p>
+    <p class="cta-note" data-reveal><span>No sign-up for the demo</span><span>No card needed</span><span>Built for Indian shops, cafés and bars</span></p>
   </div>
 </div>
 
@@ -1113,8 +1096,8 @@
 <section class="section" id="contact">
   <div class="container">
     <div class="hdr hdr--c" data-reveal>
-      <h2>Talk to us. We’ll get back to you fast.</h2>
-      <p class="lead">Have a question about RetailFlow, want a demo, or need help getting set up? Drop us a message and we’ll respond within one business day.</p>
+      <h2>Tell us about your business. We’ll set you up.</h2>
+      <p class="lead">We create your account for you and send your sign-in details. Leave your number and we’ll reply within one business day. Questions are welcome too.</p>
     </div>
     <div class="contact-grid" data-reveal>
       <form id="contact-form" novalidate>
@@ -1134,18 +1117,18 @@
         </div>
         <div class="field">
           <label for="cf-message">Message</label>
-          <textarea id="cf-message" name="message" placeholder="Tell us about your business or what you’d like to know…" required></textarea>
+          <textarea id="cf-message" name="message" placeholder="What kind of shop, café or bar do you run, and what do you use for billing today?" required></textarea>
         </div>
         <button class="form-submit" type="submit" id="cf-submit">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
           Send message
         </button>
-        <div class="form-status" id="cf-status"></div>
+        <div class="form-status" id="cf-status" role="status"></div>
       </form>
       <div class="contact-facts">
         <div>
           <div class="cfact-lbl">Where we are</div>
-          <div class="cfact-val">India, serving retail businesses nationwide</div>
+          <div class="cfact-val">India, serving shops, cafés and bars nationwide</div>
         </div>
         <div>
           <div class="cfact-lbl">Response time</div>
@@ -1201,6 +1184,6 @@
   </div>
 </footer>
 
-<script src="script.js?v=2026121404"></script>
+<script src="script.js?v=2026122302"></script>
 </body>
 </html>
