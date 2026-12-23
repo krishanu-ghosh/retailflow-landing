@@ -38,7 +38,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://api.fontshare.com/v2/css?f[]=general-sans@400,500,600&display=swap" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=2026121408">
+  <link rel="stylesheet" href="styles.css?v=2026122301">
 
   <script type="application/ld+json">
   {
@@ -77,6 +77,8 @@
           "Suppliers & Purchases",
           "Supplier Price Comparison",
           "Scan Anywhere",
+          "Run Your Shop From Your Phone",
+          "Phone Alerts for Online Orders",
           "Batch & Expiry Tracking",
           "Bulk Product Import & Bulk Edits",
           "Purchase Returns & Supplier Ledger",
@@ -174,6 +176,14 @@
               "@type": "Answer",
               "text": "Yes. Cafés, bars and café-bars get tables, kitchen tickets, a QR menu, recipes and happy hours, all on the same GST, stock and accounts as a shop."
             }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I run RetailFlow from my phone?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. RetailFlow works in the browser on Android and iPhone, and you can add it to your home screen so it opens like any other app. Bill customers, check stock, accept online orders and see the day’s sales from anywhere. You’ll need an internet connection to complete a sale."
+            }
           }
         ]
       }
@@ -233,7 +243,7 @@
       </div>
       <p class="hero-note">
         <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="2" width="14" height="20" rx="2" ry="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
-        Free during Early Access. No card needed. Android app coming soon.
+        Free during Early Access. No card needed. Works on your phone, tablet and computer.
       </p>
       <p class="hero-types">Built for
         <a href="#retail">Retail / Industry</a>
@@ -362,7 +372,7 @@
     <!-- Retail: screenshots and who it fits -->
     <div class="biz-block" data-for="retail">
       <h3 class="biz-sub">See it on the counter and on your phone.</h3>
-      <p class="biz-sub-note">Real screenshots from our demo shop. The same app runs on a desktop, tablet or phone.</p>
+      <p class="biz-sub-note">RetailFlow’s own screens, shown with sample data. The same account works on a computer, tablet or phone.</p>
       <div class="demo" data-reveal>
       <div class="demo-tabs" role="tablist" aria-label="Product screenshots">
         <button class="demo-tab" role="tab" id="dt-bill" aria-controls="dp-bill" aria-selected="true"><span class="demo-n">1</span> Billing counter</button>
@@ -373,8 +383,8 @@
 
       <div class="demo-panel" id="dp-bill" role="tabpanel" aria-labelledby="dt-bill">
         <figure class="shot-pair">
-          <div class="shot-desk"><img src="shots/pos-desktop.webp" width="1600" height="1111" loading="lazy" decoding="async" alt="RetailFlow POS billing screen: a cart with besan sold by the kilo, copier paper, notebooks and pencils, each from its batch, with subtotal ₹339, GST ₹29.48 and total ₹368.48, and the Payment &amp; Complete (F4) button."></div>
-          <div class="shot-phone"><div class="iphone-screen"><img src="shots/pos-phone.webp" width="780" height="1688" loading="lazy" decoding="async" alt="The same POS cart on a phone, with search, barcode scan and bottom navigation."></div></div>
+          <div class="shot-desk"><img src="shots/pos-desktop.webp?v=2026122301" width="1600" height="1111" loading="lazy" decoding="async" alt="RetailFlow billing screen: a cart with basmati rice, sunflower oil, wheat atta and filter coffee, with subtotal ₹1,290.48, GST ₹64.52 and total ₹1,355, and the Payment &amp; Complete (F4) button."></div>
+          <div class="shot-phone"><div class="iphone-screen"><img src="shots/pos-phone.webp?v=2026122301" width="780" height="1688" loading="lazy" decoding="async" alt="Billing on a phone: recently sold products to tap, and a bar at the bottom with 4 items, ₹1,355 and a Pay button."></div></div>
         </figure>
         <div class="demo-notes">
           <h3>Billing that works at the counter.</h3>
@@ -383,7 +393,7 @@
           <ul class="checks">
             <li>USB scanner or phone-camera barcode scanning</li>
             <li>Fixed or percentage discounts, per item or entire bill</li>
-            <li>Hold a sale and resume it later, even after refreshing the page</li>
+            <li>Hold a sale and pick it up later, with the customer still on it</li>
             <li>Record voids and refunds with a reason, including cash refunds or store credit</li>
           </ul>
         </div>
@@ -391,16 +401,17 @@
 
       <div class="demo-panel" id="dp-pay" role="tabpanel" aria-labelledby="dt-pay">
         <figure class="shot-pair">
-          <div class="shot-desk"><img src="shots/pay-upi-desktop.webp" width="1600" height="1111" loading="lazy" decoding="async" alt="RetailFlow payment step for ₹368.48 with UPI selected, intra-state CGST and SGST chosen, and a UPI QR code generated for the exact amount."></div>
-          <div class="shot-phone"><div class="iphone-screen" style="--sb:#fff"><img src="shots/pay-upi-phone.webp" width="780" height="1688" loading="lazy" decoding="async" alt="The UPI payment step on a phone, with Cash, UPI, Card and Bank Transfer options and the Complete sale button."></div></div>
+          <div class="shot-desk"><img src="shots/pay-upi-desktop.webp?v=2026122301" width="1600" height="1111" loading="lazy" decoding="async" alt="RetailFlow payment step for ₹1,355 with UPI selected and a QR code generated for the exact amount."></div>
+          <div class="shot-phone"><div class="iphone-screen" style="--sb:#fff"><img src="shots/pay-upi-phone.webp?v=2026122301" width="780" height="1688" loading="lazy" decoding="async" alt="The UPI payment step on a phone, with the amount to collect at the top, the QR code, and a Complete sale button."></div></div>
         </figure>
         <div class="demo-notes">
           <h3>UPI payments, no amount to type.</h3>
-          <p>Pick UPI and RetailFlow generates a QR for the exact bill amount, so the customer scans and pays without typing anything. The QR is blurred here because it carries the demo store’s real UPI ID.</p>
+          <p>Pick UPI and RetailFlow generates a QR for the exact bill amount, so the customer scans and pays without typing anything. (We’ve blurred the QR in this picture.)</p>
           <ul class="checks">
             <li>Cash, UPI, card, bank transfer and customer credit</li>
             <li>Split one bill across methods, for example part cash and part UPI</li>
             <li>Intra-state (CGST + SGST) or inter-state (IGST) on the same screen</li>
+            <li>Share the bill from your phone as soon as it’s paid</li>
             <li>Coupons and the customer’s account applied before payment</li>
           </ul>
         </div>
@@ -408,8 +419,8 @@
 
       <div class="demo-panel" id="dp-stock" role="tabpanel" aria-labelledby="dt-stock">
         <figure class="shot-pair">
-          <div class="shot-desk"><img src="shots/products-desktop.webp" width="1600" height="1111" loading="lazy" decoding="async" alt="RetailFlow products list filtered to paper, showing stock, cost, selling price, margin, GST rate and status for each product, with filters for low stock, expiring soon and margin."></div>
-          <div class="shot-phone"><div class="iphone-screen"><img src="shots/products-phone.webp" width="780" height="1688" loading="lazy" decoding="async" alt="The products list on a phone, with stock, cost to selling price, margin and GST on each card."></div></div>
+          <div class="shot-desk"><img src="shots/products-desktop.webp?v=2026122301" width="1600" height="1111" loading="lazy" decoding="async" alt="RetailFlow products list showing stock, cost, selling price, margin, GST rate and status for each product, with a Purchase button beside an item running low."></div>
+          <div class="shot-phone"><div class="iphone-screen"><img src="shots/products-phone.webp?v=2026122301" width="780" height="1688" loading="lazy" decoding="async" alt="The products list on a phone, with price, stock and margin on each row."></div></div>
         </figure>
         <div class="demo-notes">
           <h3>Stock, cost and margin at a glance.</h3>
@@ -424,8 +435,8 @@
 
       <div class="demo-panel" id="dp-dash" role="tabpanel" aria-labelledby="dt-dash">
         <figure class="shot-pair">
-          <div class="shot-desk"><img src="shots/dashboard-desktop.webp" width="1600" height="1111" loading="lazy" decoding="async" alt="RetailFlow dashboard on a desktop: today’s sales and profit, monthly revenue and profit, a revenue trend chart, cash position, receivables and payables, and low-stock, reorder and expiry alerts."></div>
-          <div class="shot-phone"><div class="iphone-screen"><img src="shots/dashboard-phone.webp" width="780" height="1688" loading="lazy" decoding="async" alt="The same dashboard on a phone, with today’s sales and profit at the top and the alerts below."></div></div>
+          <div class="shot-desk"><img src="shots/dashboard-desktop.webp?v=2026122301" width="1600" height="1111" loading="lazy" decoding="async" alt="RetailFlow dashboard on a computer: today’s sales of ₹18,640 and profit, monthly revenue and profit, a 30-day sales trend, what is owed to you and what you owe, items to reorder, sales by category and top customers."></div>
+          <div class="shot-phone"><div class="iphone-screen"><img src="shots/dashboard-phone.webp?v=2026122301" width="780" height="1688" loading="lazy" decoding="async" alt="The same dashboard on a phone, with today’s and this month’s sales and profit at the top and the sales trend below."></div></div>
         </figure>
         <div class="demo-notes">
           <h3>Your day, summed up before you ask.</h3>
@@ -470,7 +481,7 @@
     <!-- Cafés and bars: screenshots, tools, live outlet -->
     <div class="biz-block" data-for="cafe bar cafe-bar">
       <h3 class="biz-sub">From the order to the kitchen to the bill.</h3>
-      <p class="biz-sub-note">Real screenshots from our demo café<span data-for="bar cafe-bar">. A bar runs on the same screens, with a bar station alongside the kitchen</span>.</p>
+      <p class="biz-sub-note">RetailFlow’s own screens, shown with sample data<span data-for="bar cafe-bar">. A bar runs on the same screens, with a bar station alongside the kitchen</span>.</p>
       <div class="demo" data-reveal>
       <div class="demo-tabs" role="tablist" aria-label="Café screenshots">
         <button class="demo-tab" role="tab" id="ct-kitchen" aria-controls="cp-kitchen" aria-selected="true"><span class="demo-n">1</span> Kitchen board</button>
@@ -481,8 +492,8 @@
 
       <div class="demo-panel" id="cp-kitchen" role="tabpanel" aria-labelledby="ct-kitchen">
         <figure class="shot-pair">
-          <div class="shot-desk"><img src="shots/cafe-kitchen-desktop.webp" width="1600" height="1111" loading="lazy" decoding="async" alt="RetailFlow kitchen board on a desktop: tabs for the kitchen, bar and coffee counter, counts of queued, preparing, ready and late tickets, and ticket cards per table with each dish’s status and a Mark ready button."></div>
-          <div class="shot-phone"><div class="iphone-screen"><img src="shots/cafe-kitchen-phone.webp" width="780" height="1688" loading="lazy" decoding="async" alt="The kitchen board on a phone: ticket counts at the top and the ticket for table 2, with a wagyu smash burger being prepared."></div></div>
+          <div class="shot-desk"><img src="shots/cafe-kitchen-desktop.webp?v=2026122301" width="1600" height="1111" loading="lazy" decoding="async" alt="RetailFlow kitchen board on a computer: counts of queued, preparing, ready and late orders, a ticket for each table or token with its dishes, and a list of everything still to make."></div>
+          <div class="shot-phone"><div class="iphone-screen"><img src="shots/cafe-kitchen-phone.webp?v=2026122301" width="780" height="1688" loading="lazy" decoding="async" alt="The kitchen board on a phone: the kitchen and coffee bar as tabs, and the ticket for table 7 with a Start button on each dish."></div></div>
         </figure>
         <div class="demo-notes">
           <h3>Every station sees only its own tickets.</h3>
@@ -497,8 +508,8 @@
 
       <div class="demo-panel" id="cp-bills" role="tabpanel" aria-labelledby="ct-bills">
         <figure class="shot-pair">
-          <div class="shot-desk"><img src="shots/cafe-bills-desktop.webp" width="1600" height="1111" loading="lazy" decoding="async" alt="RetailFlow open bills on a desktop: table cards showing guests, time seated, amount and waiter, one flagged as pickup waiting, one with its bill printed and one free, plus a takeaway token below."></div>
-          <div class="shot-phone"><div class="iphone-screen"><img src="shots/cafe-bills-phone.webp" width="780" height="1688" loading="lazy" decoding="async" alt="Open bills on a phone, with a card for every occupied table."></div></div>
+          <div class="shot-desk"><img src="shots/cafe-bills-desktop.webp?v=2026122301" width="1600" height="1111" loading="lazy" decoding="async" alt="RetailFlow open bills on a computer: table cards showing guests, time seated, amount and waiter, one flagged as pickup waiting and one with its bill printed, plus two takeaway tokens below."></div>
+          <div class="shot-phone"><div class="iphone-screen"><img src="shots/cafe-bills-phone.webp?v=2026122301" width="780" height="1688" loading="lazy" decoding="async" alt="Open bills on a phone, with a card for every table and the amount on each occupied one."></div></div>
         </figure>
         <div class="demo-notes">
           <h3>A bill for every table, open until they pay.</h3>
@@ -513,8 +524,8 @@
 
       <div class="demo-panel" id="cp-pos" role="tabpanel" aria-labelledby="ct-pos">
         <figure class="shot-pair">
-          <div class="shot-desk"><img src="shots/cafe-pos-desktop.webp" width="1600" height="1111" loading="lazy" decoding="async" alt="RetailFlow café billing on a desktop: menu tiles by category with veg and non-veg marks, a sold-out dish greyed out, and a takeaway cart of three items totalling ₹1,171 with Open bill and Payment buttons."></div>
-          <div class="shot-phone"><div class="iphone-screen"><img src="shots/cafe-pos-phone.webp" width="780" height="1688" loading="lazy" decoding="async" alt="Café billing on a phone: menu tiles with a View order bar showing three items for ₹1,171."></div></div>
+          <div class="shot-desk"><img src="shots/cafe-pos-desktop.webp?v=2026122301" width="1600" height="1111" loading="lazy" decoding="async" alt="RetailFlow café billing on a computer: menu tiles with veg and non-veg marks, a sold-out dish greyed out, and a takeaway cart totalling ₹920 with Open bill and Payment buttons."></div>
+          <div class="shot-phone"><div class="iphone-screen"><img src="shots/cafe-pos-phone.webp?v=2026122301" width="780" height="1688" loading="lazy" decoding="async" alt="Café billing on a phone: menu tiles, with a bar at the bottom showing 4 items, ₹920 and a Pay button."></div></div>
         </figure>
         <div class="demo-notes">
           <h3>Bill from the menu, for here or takeaway.</h3>
@@ -529,8 +540,8 @@
 
       <div class="demo-panel" id="cp-dash" role="tabpanel" aria-labelledby="ct-dash">
         <figure class="shot-pair">
-          <div class="shot-desk"><img src="shots/cafe-dashboard-desktop.webp" width="1600" height="1111" loading="lazy" decoding="async" alt="RetailFlow café dashboard on a desktop: today’s sales of ₹19,255 across 16 bills, today’s profit after recipe cost, this month’s sales, cash position, a chart of sales by hour, top items, and a food and drink cost of 20.5%."></div>
-          <div class="shot-phone"><div class="iphone-screen"><img src="shots/cafe-dashboard-phone.webp" width="780" height="1688" loading="lazy" decoding="async" alt="The café dashboard on a phone, with today’s sales and profit, this month’s total and cash position, then sales by hour."></div></div>
+          <div class="shot-desk"><img src="shots/cafe-dashboard-desktop.webp?v=2026122301" width="1600" height="1111" loading="lazy" decoding="async" alt="RetailFlow café dashboard on a computer: today’s sales of ₹10,360 across 30 bills, today’s profit after recipe cost, sales by hour, top items, and a food and drink cost of 28.4%."></div>
+          <div class="shot-phone"><div class="iphone-screen"><img src="shots/cafe-dashboard-phone.webp?v=2026122301" width="780" height="1688" loading="lazy" decoding="async" alt="The café dashboard on a phone, with today’s sales and profit, this month’s total and cash position, then sales by hour."></div></div>
         </figure>
         <div class="demo-notes">
           <h3>The day’s takings, hour by hour.</h3>
@@ -605,8 +616,42 @@
 
 <hr class="rule">
 
+<!-- ON YOUR PHONE · every business type -->
+<section class="section section--band" id="phone">
+  <div class="container">
+    <div class="hdr hdr--c" data-reveal>
+      <p class="eyebrow">Every business type</p>
+      <h2>Step away from the counter. Not from your business.</h2>
+      <p class="lead">At the wholesaler, at home or on the shop floor, your whole business is on your phone. Same account, same numbers, nothing left behind on the shop computer.</p>
+    </div>
+    <div class="pocket" data-reveal>
+      <figure class="pocket-item">
+        <div class="shot-phone"><div class="iphone-screen"><img src="shots/dashboard-phone.webp?v=2026122301" width="780" height="1688" loading="lazy" decoding="async" alt="RetailFlow on a phone: today’s sales of ₹18,640 and profit of ₹3,920, with this month’s figures below."></div></div>
+        <figcaption><h3>Know how today is going</h3><p>Sales, profit and what’s running low, without calling the shop.</p></figcaption>
+      </figure>
+      <figure class="pocket-item">
+        <div class="shot-phone"><div class="iphone-screen"><img src="shots/pos-cart-phone.webp?v=2026122301" width="780" height="1688" loading="lazy" decoding="async" alt="A bill on a phone: four items, each with its quantity and price, a total of ₹1,355 and a Pay button."></div></div>
+        <figcaption><h3>Bill from anywhere in the shop</h3><p>Scan with the camera, take UPI and share the bill, all from the phone in your hand.</p></figcaption>
+      </figure>
+      <figure class="pocket-item">
+        <div class="shot-phone"><div class="iphone-screen"><img src="shots/store-orders-phone.webp?v=2026122301" width="780" height="1688" loading="lazy" decoding="async" alt="Online orders on a phone: a delivery order for ₹1,110 and a pickup order for ₹615, each with Accept and Reject buttons."></div></div>
+        <figcaption><h3>Never miss an online order</h3><p>Your phone tells you when an order comes in. Accept it in one tap.</p></figcaption>
+      </figure>
+    </div>
+    <p class="swipe-hint" aria-hidden="true">Swipe for more →</p>
+    <ul class="checks outlet-checks" data-reveal>
+      <li>Add it to your home screen on Android or iPhone, with no app store needed</li>
+      <li>Approve a refund while you’re out, instead of holding up the counter</li>
+      <li>Each person sees the screens their job needs, from cashier to kitchen</li>
+      <li>Nothing extra to buy: the phones you and your staff already carry will do</li>
+    </ul>
+  </div>
+</section>
+
+<hr class="rule">
+
 <!-- ONE SYSTEM · zero reconciliation -->
-<section class="section section--band" id="one-system">
+<section class="section" id="one-system">
   <div class="container">
     <div class="hdr hdr--c" data-reveal>
       <p class="eyebrow">Every business type</p>
@@ -637,7 +682,7 @@
 <hr class="rule">
 
 <!-- VS EXCEL -->
-<section class="section" id="why-retailflow">
+<section class="section section--band" id="why-retailflow">
   <div class="container">
     <div class="hdr hdr--c" data-reveal>
       <h2>Your business runs on spreadsheets. It shouldn’t have to.</h2>
@@ -656,7 +701,7 @@
           <tr><td>Customer credit</td><td data-label="The spreadsheet way" class="cell-old">A separate ledger tab per customer. Balances drift, rows get deleted, and reconciliation eats your evening.</td><td data-label="With RetailFlow">Built-in ledger per customer, current outstanding, full transaction history, and printable statements. Always current.</td></tr>
           <tr><td>Reports</td><td data-label="The spreadsheet way" class="cell-old">SUMIF formulas and pivot tables that break when you rename a column. Monthly P&amp;L is a half-day job.</td><td data-label="With RetailFlow">Revenue, P&amp;L, top products, category breakdown, live charts, no formulas. Your full financials in one click.</td></tr>
           <tr><td>Multi-user</td><td data-label="The spreadsheet way" class="cell-old">Shared over WhatsApp or email. Two people edit and one overwrites the other, no access control, no audit trail.</td><td data-label="With RetailFlow">Owner, Manager, and Cashier roles. Each person has their own login, over 80 granular permissions, and every record shows who changed it and when.</td></tr>
-          <tr><td>Mobile</td><td data-label="The spreadsheet way" class="cell-old">Pinch-zooming a 30-column sheet on your phone. Every lookup is a frustrating exercise.</td><td data-label="With RetailFlow">Purpose-built mobile UI with bottom navigation and swipe actions. Scan a barcode to check stock from anywhere.</td></tr>
+          <tr><td>Mobile</td><td data-label="The spreadsheet way" class="cell-old">Pinch-zooming a 30-column sheet on your phone. Every lookup is a frustrating exercise.</td><td data-label="With RetailFlow">Bill, check stock and see the day’s sales from your phone, on screens made for it. Add RetailFlow to your home screen and it opens like any other app.</td></tr>
           <tr><td>Multi-store</td><td data-label="The spreadsheet way" class="cell-old">A separate workbook per outlet, emailed around. No one has a combined view until someone manually merges them.</td><td data-label="With RetailFlow">One login, every location. Stock per store updates in real time, and transfers between them are tracked end-to-end.</td></tr>
         </tbody>
       </table>
@@ -675,7 +720,7 @@
 <hr class="rule">
 
 <!-- MODULES (Index) -->
-<section class="section section--band" id="features">
+<section class="section" id="features">
   <div class="container">
     <div class="hdr hdr--c" data-reveal>
       <p class="eyebrow">Every business type</p>
@@ -708,8 +753,8 @@
       <div class="index-row">
         <div>
           <h3 class="index-name">Online storefront</h3>
-          <p class="index-desc">A branded online store on your live catalogue. Orders are packed and fulfilled from the same dashboard, with delivery fees applied automatically.</p>
-          <div class="index-facts"><span>Branded page</span><span>Online orders</span><span>Order fulfillment</span><span>Delivery fees</span></div>
+          <p class="index-desc">A branded online store on your live catalogue. New orders alert your phone, are packed from the same dashboard, and customers can follow theirs online. Delivery fees are added automatically.</p>
+          <div class="index-facts"><span>Branded page</span><span>Online orders</span><span>Phone alerts</span><span>Order tracking</span><span>Delivery fees</span></div>
         </div>
       </div>
       <div class="index-row">
@@ -772,7 +817,7 @@
 
     <div class="feat-more" id="feat-more">
       <button class="feat-toggle" id="feat-toggle" aria-expanded="false" aria-controls="feat-more-panel">
-        <span class="feat-toggle-txt">Show all 66 features</span>
+        <span class="feat-toggle-txt">Show all 71 features</span>
         <svg class="feat-toggle-ic" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
       </button>
 
@@ -793,6 +838,7 @@
               <div class="fmini"><div class="fmini-t">Void &amp; refund reasons</div><p class="fmini-d">Every void or refund records why, from a preset list or a note.</p></div>
               <div class="fmini"><div class="fmini-t">Cash or credit on void</div><p class="fmini-d">Pay a voided sale back from the till or onto the customer’s credit.</p></div>
               <div class="fmini"><div class="fmini-t">Cashier on every sale</div><p class="fmini-d">See who billed each sale, right in the sales list.</p></div>
+              <div class="fmini"><div class="fmini-t">Share the bill</div><p class="fmini-d">Send the bill from your phone the moment it’s paid.</p></div>
             </div>
           </div>
 
@@ -888,8 +934,12 @@
               <div class="fmini"><div class="fmini-t">Keyboard everywhere</div><p class="fmini-d">“/” to search any list, right-click or Shift+F10 for row actions, ? for the full list.</p></div>
               <div class="fmini"><div class="fmini-t">Undo, not “Are you sure?”</div><p class="fmini-d">Reversible actions happen at once, with an Undo button to take them back.</p></div>
               <div class="fmini"><div class="fmini-t">Remembers your last choice</div><p class="fmini-d">Last payment method at the counter and last supplier on a new order.</p></div>
-              <div class="fmini"><div class="fmini-t">Built for phones</div><p class="fmini-d">Bottom navigation, swipe to edit or delete, and full-screen forms.</p></div>
+              <div class="fmini"><div class="fmini-t">Made for your phone</div><p class="fmini-d">Large buttons and simple screens you can use with one hand.</p></div>
               <div class="fmini"><div class="fmini-t">Adjustable text size</div><p class="fmini-d">Make the whole app easier to read on any screen.</p></div>
+              <div class="fmini"><div class="fmini-t">On your home screen</div><p class="fmini-d">Opens like any other app on Android or iPhone.</p></div>
+              <div class="fmini"><div class="fmini-t">Alerts on your phone</div><p class="fmini-d">Hear about new online orders and refund requests while you’re out.</p></div>
+              <div class="fmini"><div class="fmini-t">Find anything, fast</div><p class="fmini-d">One search for products, customers, bills and screens.</p></div>
+              <div class="fmini"><div class="fmini-t">Guided first steps</div><p class="fmini-d">A short checklist takes you from a new account to your first sale.</p></div>
             </div>
           </div>
 
@@ -902,7 +952,7 @@
 <hr class="rule">
 
 <!-- TEAM & DATA · roles, then the audit trail -->
-<section class="section" id="team">
+<section class="section section--band" id="team">
   <div class="container">
     <div class="hdr hdr--c" data-reveal>
       <h2>The right access for every person in your business.</h2>
@@ -976,7 +1026,7 @@
 <hr class="rule">
 
 <!-- TRUST / EARLY ACCESS -->
-<section class="section section--band" id="early-access">
+<section class="section" id="early-access">
   <div class="container">
     <div class="hdr hdr--c" data-reveal>
       <h2>Built with real businesses.</h2>
@@ -1003,7 +1053,7 @@
 <hr class="rule">
 
 <!-- FAQ -->
-<section class="section" id="faq">
+<section class="section section--band" id="faq">
   <div class="container">
     <div class="hdr hdr--c" data-reveal>
       <h2>Questions, answered.</h2>
@@ -1037,6 +1087,10 @@
         <summary class="faq-q"><span class="faq-q-txt">Does RetailFlow work for cafés and bars?</span> <svg class="faq-chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></summary>
         <p class="faq-a">Yes. Cafés, bars and café-bars get tables, kitchen tickets, a QR menu, recipes and happy hours, all on the same GST, stock and accounts as a shop.</p>
       </details>
+      <details class="faq-item">
+        <summary class="faq-q"><span class="faq-q-txt">Can I run RetailFlow from my phone?</span> <svg class="faq-chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></summary>
+        <p class="faq-a">Yes. RetailFlow works in the browser on Android and iPhone, and you can add it to your home screen so it opens like any other app. Bill customers, check stock, accept online orders and see the day’s sales from anywhere. You’ll need an internet connection to complete a sale.</p>
+      </details>
     </div>
   </div>
 </section>
@@ -1045,7 +1099,7 @@
 <div class="cta-band board">
   <div class="container">
     <h2 data-reveal>Your business deserves better software.</h2>
-    <p class="lead" data-reveal>Get started with RetailFlow in minutes, no sales call, no lengthy trial, and nothing to pay upfront.</p>
+    <p class="lead" data-reveal>Get started with RetailFlow in minutes, on the phone or computer you already have, no sales call, no lengthy trial, and nothing to pay upfront.</p>
     <div class="cta-actions" data-reveal>
       <a href="#features" class="btn btn--card">Explore all features</a>
       <a href="https://app.retailflow.co.in/demo" class="btn btn--quiet" target="_blank" rel="noopener">Try live demo</a>
@@ -1119,6 +1173,7 @@
           <li><a href="#features">Features</a></li>
           <li><a href="#setup">Business types</a></li>
           <li><a href="#cafe">Cafés &amp; bars</a></li>
+          <li><a href="#phone">On your phone</a></li>
           <li><a href="pricing.html">Pricing</a></li>
           <li><a href="https://app.retailflow.co.in/demo" target="_blank" rel="noopener">Try live demo</a></li>
         </ul>

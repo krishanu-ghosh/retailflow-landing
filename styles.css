@@ -935,3 +935,21 @@ html:not(.js) .demo-panel + .demo-panel { margin-top: var(--space-3xl); }
   .js .compare-more { display: block; }
   .compare-wrap.is-collapsed .compare-table--vs tbody tr:nth-child(n+5) { display: none; }
 }
+
+/* ── ON YOUR PHONE (#phone, 2026-12-23) ───────────────────────────────────
+   Three phones side by side; on small screens a swipe row like the cards. */
+.pocket { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-2xl); max-width: 68rem; margin-inline: auto; }
+.pocket-item { margin: 0; text-align: center; }
+.pocket .shot-phone { position: relative; right: auto; bottom: auto; width: min(82%, 264px); margin: var(--space-md) auto var(--space-xl); }
+.pocket-item h3 { font-size: var(--text-lg); }
+.pocket-item p { margin: var(--space-xs) auto 0; max-width: 30ch; color: var(--color-ink-2); font-size: var(--text-sm); }
+@media (max-width: 60rem) { .pocket { gap: var(--space-lg); } }
+@media (max-width: 40rem) {
+  .pocket {
+    grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 78%; gap: var(--space-md);
+    overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none;
+    margin-inline: calc(-1 * var(--gutter)); padding-inline: var(--gutter); scroll-padding-inline: var(--gutter);
+  }
+  .pocket::-webkit-scrollbar { display: none; }
+  .pocket-item { scroll-snap-align: start; }
+}
