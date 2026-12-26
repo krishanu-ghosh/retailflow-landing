@@ -1,0 +1,162 @@
+<h4 class="flow-title">Finding a product</h4>
+<div class="flow">
+  <div class="flow-meta"><span class="badge perm">Requires: products.view</span></div>
+  <ol>
+    <li>Open <b>Products</b> and type in "Search products…", or scan a barcode.</li>
+    <li>Narrow the list with <span class="btn secondary">Filters</span> or a quick filter such as <b>Low stock</b>. Remove a filter with the × on its chip.</li>
+    <li>Click the row to open its details.</li>
+  </ol>
+  <p><b>System response:</b> The list updates as you go. Changing filters clears any products you had ticked.</p>
+</div>
+
+<h4 class="flow-title">Saving a view</h4>
+<div class="flow">
+  <div class="flow-meta"><span class="badge perm">Requires: products.view</span></div>
+  <ol>
+    <li>Set the filters and sorting you want.</li>
+    <li>Click <span class="btn secondary">+ Save view</span>, enter a <span class="field-label">Name</span> and click <span class="btn">Save</span>.</li>
+    <li>Click the view's chip to use it again, or its × to delete it.</li>
+  </ol>
+  <p><b>Validation:</b> Up to 10 views. After that: "You can save up to 10 views here. Remove one first."</p>
+</div>
+
+<h4 class="flow-title">Creating a product</h4>
+<div class="flow">
+  <div class="flow-meta"><span class="badge perm">Requires: products.create</span></div>
+  <ol>
+    <li>Click <span class="btn">+ New product</span>.</li>
+    <li>Cafés and bars: under <span class="field-label">What is it?</span> choose Ingredient or Sold as is. For an item made to order, create a <a href="#flow-menu">menu item</a> instead.</li>
+    <li>Add a photo if you like, and enter the <span class="field-label">Name</span>.</li>
+    <li>Set the category, GST rate, <span class="field-label">Unit</span> and <span class="field-label">Min. stock</span>.</li>
+    <li>Tick the options that apply: MRP, can expire, raw material, not for sale.</li>
+    <li>Type, scan or generate a <span class="field-label">Barcode</span>.</li>
+    <li>In <b>Opening batch</b>, enter the <span class="field-label">Purchase price (₹)</span> and <span class="field-label">Selling price (₹)</span>, and the <span class="field-label">Initial stock</span> if you already have some. Add dates if the product can expire.</li>
+    <li>Check the price line under the selling price, then click <span class="btn">Create</span>.</li>
+  </ol>
+  <p><b>Validation:</b> A name, a purchase price above 0 and a selling price above 0 are needed. Only a raw material marked not for sale can go without a selling price. SKU and barcode must not belong to another product. For expiry, enter either an expiry date, or a manufacturing date with best-before months.</p>
+  <p><b>System response:</b> The product is created. If you entered stock, batch B-1 is added at your current location. If your plan limits the number of products and you have reached it, the product isn't saved.</p>
+</div>
+
+<h4 class="flow-title">Editing a product</h4>
+<div class="flow">
+  <div class="flow-meta"><span class="badge perm">Requires: products.update</span></div>
+  <ol>
+    <li>Open the row's menu and choose <b>Edit</b> (active products only).</li>
+    <li>Change the details and click <span class="btn">Save</span>.</li>
+  </ol>
+  <p><b>Validation:</b> You can't untick <b>Raw material</b> while an active recipe uses the product.</p>
+  <p><b>System response:</b> "Product updated". New bills use the new details; old bills don't change. If someone else saved the same product meanwhile, you see "&lt;Name&gt; also changed this product …": your save replaced theirs where you both edited the same field.</p>
+</div>
+<div class="callout note"><span class="callout-title">Making a not-for-sale item sellable</span>Edit the product and untick <b>Not for sale</b>. If it has no price yet, a <b>Selling price</b> box appears. That price also goes on the stock you already have, wherever a batch had none.</div>
+
+<h4 class="flow-title">Changing photos</h4>
+<div class="flow">
+  <div class="flow-meta"><span class="badge perm">Requires: products.update</span></div>
+  <ol>
+    <li>Edit the product and click <span class="btn secondary">Add photo</span> or <span class="btn secondary">Change photo</span>, or open the camera.</li>
+    <li>To take it off, click <span class="btn danger">Remove</span> and confirm.</li>
+    <li>For the online store, add up to 6 photos under <b>Storefront gallery</b> and move them left or right to set the order. Removing one can be undone.</li>
+  </ol>
+</div>
+
+<h4 class="flow-title">Duplicating a product</h4>
+<div class="flow">
+  <div class="flow-meta"><span class="badge perm">Requires: products.create</span></div>
+  <ol>
+    <li>Open the row's menu and choose <b>Duplicate</b>.</li>
+    <li>Change the name ("Copy of …") and add a new SKU and barcode.</li>
+    <li>Fill in the opening batch and click <span class="btn">Create</span>.</li>
+  </ol>
+</div>
+
+<h4 class="flow-title">Adjusting stock</h4>
+<div class="flow">
+  <div class="flow-meta"><span class="badge perm">Requires: inventory.adjust</span></div>
+  <ol>
+    <li>Open the row's menu and choose <b>Stock</b>.</li>
+    <li>If the product has more than one batch in stock, pick a <span class="field-label">Batch</span>, or leave it on Automatic: a new batch when adding, oldest first when removing.</li>
+    <li>Enter the <span class="field-label">Adjustment</span>: plain to add, with a minus sign to remove (−3). Choose another unit if offered.</li>
+    <li>Cafés and bars, when adding to an ingredient with open <a href="#mod-shortfalls">shortfalls</a>: say what the stock is. "Count correction" (the default) sets stock to what's on the shelf and writes the shortfalls off. "New or found stock" is a delivery or stock that turned up, and settles them.</li>
+    <li>Enter a <span class="field-label">Reason</span>, check <b>New stock</b>, and click <span class="btn">Apply</span>.</li>
+  </ol>
+  <p><b>Validation:</b> The amount can't be zero, a reason is required, and stock can't go below zero.</p>
+  <p><b>System response:</b> Stock changes at once and is recorded in the product's activity. <span class="btn secondary">Undo</span> makes the opposite adjustment, so both stay in the history. There is no undo if shortfalls were settled or written off. The value of the change counts in your profit figures as stock gained or lost.</p>
+</div>
+<div class="callout tip"><span class="callout-title">Goods from a supplier</span>Don't add them with an adjustment. Receive them on a <a href="#flow-purchases">purchase</a>, so the cost and what you owe are recorded too. To check a whole shelf, use a <a href="#flow-audits">stock count</a>.</div>
+
+<h4 class="flow-title">Deactivating or reactivating a product</h4>
+<div class="flow">
+  <div class="flow-meta"><span class="badge perm">Requires: products.delete</span></div>
+  <ol>
+    <li>Open the row's menu and choose <b>Deactivate</b>.</li>
+    <li>Pick a reason if you like: Discontinued, Supplier stopped, Seasonal / off-season, Duplicate entry or Other. Add a note (up to 500 characters).</li>
+    <li>Confirm. To bring it back, use the <b>Inactive</b> quick filter and choose <b>Reactivate</b>.</li>
+  </ol>
+  <p><b>Validation:</b> A raw material used in an active recipe can't be deactivated. Reactivating counts towards your plan's product limit.</p>
+  <p><b>System response:</b> The product can't be sold or purchased until it's reactivated. Its stock and history stay. <span class="btn secondary">Undo</span> appears right after. Products can't be deleted.</p>
+</div>
+
+<h4 class="flow-title">Changing prices in bulk</h4>
+<div class="flow">
+  <div class="flow-meta"><span class="badge perm">Requires: products.update</span></div>
+  <ol>
+    <li>Tick the products. Your ticks are kept as you move between pages.</li>
+    <li>Choose <b>Price</b> in the bar that appears.</li>
+    <li>Choose the <span class="field-label">Price to change</span> (Selling price, Cost price or Both) and <span class="field-label">Change by</span> (percentage or ₹ amount). Use a minus sign for a decrease.</li>
+    <li>Choose how to round selling prices: no rounding, nearest ₹1, nearest ₹0.50, or ₹x.99.</li>
+    <li>Leave <b>Also update batches already in stock</b> ticked for the new price to apply at the till now. If you untick it, only stock received later uses the new price.</li>
+    <li>Preview the before and after, then click <span class="btn">Apply to N products</span>.</li>
+  </ol>
+  <p><b>Validation:</b> Up to 500 products at a time. Products that can't take the change are listed with the reason and skipped.</p>
+  <p><b>System response:</b> The rest change together. If something changed after the preview: "Some products changed since the preview — review and apply again". A cost change never touches batches in stock, because their cost is what you paid. There is no undo for price changes.</p>
+</div>
+
+<h4 class="flow-title">Other bulk changes</h4>
+<div class="flow">
+  <div class="flow-meta"><span class="badge perm">Requires: products.update</span> <span class="badge perm">Deactivate / Reactivate: products.delete</span> <span class="badge perm">Stock: inventory.adjust</span></div>
+  <ol>
+    <li>Tick the products and choose <b>Category</b>, <b>Deactivate</b>, <b>Reactivate</b> or <b>Stock</b>. <b>Set GST %</b> and <b>Set minimum stock</b> are under <b>More</b>.</li>
+    <li>For Stock, use one change for all with <span class="btn secondary">Fill all</span>, or type a change for each product, then give a <span class="field-label">Reason</span>.</li>
+    <li>For the others, fill in the new value, check the preview and apply.</li>
+  </ol>
+  <p><b>Validation:</b> A stock change that takes any product below zero is blocked.</p>
+  <p><b>System response:</b> Stock lines that fail stay on screen to fix and apply again. Stock and Deactivate offer <span class="btn secondary">Undo</span>. On a phone, only the first three actions show; the rest are under More.</p>
+</div>
+
+<h4 class="flow-title">Exporting products</h4>
+<div class="flow">
+  <div class="flow-meta"><span class="badge perm">Requires: products.view</span></div>
+  <ol>
+    <li>Tick the products and choose <b>Export CSV</b>.</li>
+  </ol>
+  <p><b>System response:</b> A CSV file downloads, which opens in Excel.</p>
+</div>
+
+<h4 class="flow-title">Printing labels</h4>
+<div class="flow">
+  <div class="flow-meta"><span class="badge perm">Requires: products.view</span></div>
+  <ol>
+    <li>Tick the products and choose <b>Labels</b>.</li>
+    <li>Choose the <span class="field-label">Sheet layout</span> (A4 sheet or Thermal label) and <span class="field-label">Barcode type</span> (Barcode or QR code).</li>
+    <li>Set <span class="field-label">Copies</span> for each product, 1 to 500.</li>
+    <li>Click <span class="btn">Generate PDF</span> and print the file that opens.</li>
+  </ol>
+  <p><b>Validation:</b> At most 1,000 labels at a time. A product needs a barcode or SKU; <span class="btn secondary">Generate barcode</span> makes one (needs <code>products.update</code>).</p>
+  <p><b>System response:</b> The PDF opens in a new tab. Letters outside the English alphabet, such as Hindi or Bengali, print as "?".</p>
+</div>
+
+<h4 class="flow-title">Importing products from a spreadsheet</h4>
+<div class="flow">
+  <div class="flow-meta"><span class="badge perm">Requires: products.create</span></div>
+  <ol>
+    <li>Open the <b>Import</b> tab and choose what it should do: <b>Add new products only</b>, <b>Update existing products and add new ones</b> or <b>Update existing products only</b>.</li>
+    <li>Click <span class="btn secondary">Download XLSX template</span> and fill it in, one product per row. Don't change the headings.</li>
+    <li>When updating, leave <b>New selling prices also apply to stock already on hand</b> ticked if the till should charge them now.</li>
+    <li>Click <span class="btn">Upload and preview</span> and choose your .xlsx or .csv file.</li>
+    <li>Check the preview. Rows matched by name say "check this is the right product".</li>
+    <li>Click <span class="btn">Apply N changes</span>.</li>
+  </ol>
+  <p><b>Validation:</b> Up to 1,000 products and 5 MB a file. A new product needs a name, unit, purchase price and selling price (not for raw materials). GST must be 0, 5, 12, 18, 28 or 40. The same name, SKU or barcode can't appear twice in the file.</p>
+  <p><b>System response:</b> Rows with errors are listed and skipped; the rest are saved. New categories and subcategories are created. Existing products are matched by SKU, then barcode, then name. A blank cell changes nothing. An update never changes the unit, stock, SKU, barcode or raw-material mark; the preview says so when the file differs.</p>
+</div>
+<div class="callout note"><span class="callout-title">Demo accounts</span>Imports, photo uploads and label printing are switched off in a demo.</div>

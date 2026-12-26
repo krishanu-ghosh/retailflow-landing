@@ -1,0 +1,59 @@
+<h4 class="flow-title">Adding or editing a supplier</h4>
+<div class="flow">
+  <div class="flow-meta"><span class="badge perm">Requires: suppliers.manage</span></div>
+  <ol>
+    <li>Click <span class="btn">+ New supplier</span>, or choose <b>Edit</b> in a supplier's menu.</li>
+    <li>Enter the <span class="field-label">Name</span>. Phone, email, contact person, GSTIN, address, city, state and notes are optional.</li>
+    <li>When editing, set <span class="field-label">Status</span> to INACTIVE to stop using a supplier.</li>
+    <li>Save.</li>
+  </ol>
+  <p><b>Validation:</b> A GSTIN already used by another supplier is refused.</p>
+  <p><b>System response:</b> "Supplier created" or "Supplier updated". Fill in the State: it decides whether tax on their purchases is recorded as within your state or from another state. You can also add a supplier from the purchase order form.</p>
+</div>
+
+<h4 class="flow-title">Importing suppliers</h4>
+<div class="flow">
+  <div class="flow-meta"><span class="badge perm">Requires: suppliers.manage</span></div>
+  <ol>
+    <li>Click <span class="btn secondary">Import</span> (in the top menu on a phone), then <span class="btn secondary">Download CSV template</span>.</li>
+    <li>Fill in one supplier per row. Only the name is required. <b>Opening Balance</b> is what you owed them; use a minus sign if they owed you.</li>
+    <li>Save it as CSV and click <span class="btn">Upload CSV</span>.</li>
+  </ol>
+  <p><b>Validation:</b> .csv files only, up to 1,000 rows and 5 MB, with the template's headings unchanged.</p>
+  <p><b>System response:</b> If a row can't be read, nothing is saved and the problems are listed: fix them and upload again. Suppliers whose name you already have are skipped. Imports are switched off in a demo.</p>
+</div>
+
+<h4 class="flow-title">Setting an opening balance</h4>
+<div class="flow">
+  <div class="flow-meta"><span class="badge perm">Requires: settings.manage</span></div>
+  <ol>
+    <li>Open the supplier's <b>Statement</b> tab and click <span class="btn secondary">Opening balance</span>.</li>
+    <li>Enter what you owed them before RetailFlow, or a minus amount if they owed you.</li>
+    <li>Click <span class="btn">Save</span>.</li>
+  </ol>
+  <p><b>System response:</b> If you change it later, only the difference is added, so the statement shows the correction.</p>
+</div>
+
+<h4 class="flow-title">Exporting a statement</h4>
+<div class="flow">
+  <div class="flow-meta"><span class="badge perm">Requires: purchases.view</span></div>
+  <ol>
+    <li>On the <b>Statement</b> tab, click <span class="btn secondary">Export</span>.</li>
+    <li>Choose Excel (.xlsx) or CSV, and dates if you want a period.</li>
+    <li>Click <span class="btn">Download</span>.</li>
+  </ol>
+  <p><b>System response:</b> A period starts with the balance brought forward on its first day.</p>
+</div>
+
+<h4 class="flow-title">Recording a refund from a supplier</h4>
+<div class="flow">
+  <div class="flow-meta"><span class="badge perm">Requires: purchases.update</span></div>
+  <ol>
+    <li>Open the <b>Statement</b> tab. If it says "Supplier owes you (credit)", click <span class="btn">Record refund received</span>.</li>
+    <li>Check the amount (it starts at the full credit) and choose the <span class="field-label">Method</span>: cash, UPI, card or bank transfer.</li>
+    <li>Click <span class="btn">Record refund</span>.</li>
+  </ol>
+  <p><b>Validation:</b> Not more than the credit available.</p>
+  <p><b>System response:</b> The credit goes down. A cash refund also shows as cash in on your <a href="#mod-cashbook">cashbook</a>.</p>
+</div>
+<p>To pay a supplier, record the payment on the purchase it is for: see <a href="#flow-purchases">Purchases</a>.</p>

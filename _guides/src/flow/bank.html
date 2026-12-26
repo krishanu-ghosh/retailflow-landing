@@ -1,0 +1,89 @@
+<h4 class="flow-title">Adding a bank account</h4>
+<div class="flow">
+  <div class="flow-meta"><span class="badge perm">Requires: bank_accounts.manage</span></div>
+  <ol>
+    <li>Click <span class="btn">+ Bank account</span>. On a phone, choose <b>Add bank account</b>.</li>
+    <li>Enter the <span class="field-label">Account name</span>, such as “Main current account”, and the <span class="field-label">Bank</span>.</li>
+    <li>If you like, add the <span class="field-label">Last 4 digits (optional)</span>.</li>
+    <li>Choose the <span class="field-label">Type</span>: Current or Savings.</li>
+    <li>Enter the <span class="field-label">Opening balance (₹)</span> and its <span class="field-label">As of (optional)</span> date if you want them on record.</li>
+    <li>Click <span class="btn">Save</span>.</li>
+  </ol>
+  <p><b>Validation:</b> “Enter the account name and the bank” if either is empty. “Enter exactly 4 digits” if the digits are incomplete.</p>
+  <p><b>System response:</b> “Bank account added”.</p>
+</div>
+
+<h4 class="flow-title">Editing a bank account</h4>
+<div class="flow">
+  <div class="flow-meta"><span class="badge perm">Requires: bank_accounts.manage</span></div>
+  <ol>
+    <li>Choose the account and click <span class="btn">Edit account</span>.</li>
+    <li>Change the details and click <span class="btn">Save</span>.</li>
+  </ol>
+  <p><b>System response:</b> “Bank account updated”. Its statements and matches don't change.</p>
+</div>
+
+<h4 class="flow-title">Uploading a statement</h4>
+<div class="flow">
+  <div class="flow-meta"><span class="badge perm">Requires: bank_accounts.manage</span></div>
+  <ol>
+    <li>Download the statement from your bank's website as <b>CSV</b>.</li>
+    <li>Open the file. The column headings must be on the first row. Delete any address lines above them, and any total or closing lines at the bottom.</li>
+    <li>In RetailFlow, choose the account and click <span class="btn">Upload statement</span>.</li>
+    <li>Choose the <span class="field-label">Statement file (CSV)</span>.</li>
+    <li>Check which column is the <b>Date</b>, <b>Description</b> and <b>Reference / cheque no.</b></li>
+    <li>For the money, choose both <b>Withdrawal</b> and <b>Deposit</b>. If your bank uses one signed column, choose only the single amount column; there, a negative amount is a withdrawal.</li>
+    <li>Choose the <span class="field-label">Date format</span> that fits your file, such as DD/MM/YYYY.</li>
+    <li>Click <span class="btn">Upload</span>.</li>
+  </ol>
+  <p><b>Validation:</b> At most 5 MB and 5,000 rows. You must pick the date and description columns, and either the withdrawal and deposit columns or one amount column, not both. If the first row's date doesn't fit the format, the app says so.</p>
+  <p><b>System response:</b> “Read … lines. Check them, then commit the statement.” If any row fails, you get a list of row numbers with reasons. Click <span class="btn">Change mapping</span> to try other columns, or fix the file and upload it again.</p>
+</div>
+<div class="callout note"><span class="callout-title">Demo accounts</span>Statement upload is switched off in a demo.</div>
+
+<h4 class="flow-title">Checking and committing a statement</h4>
+<div class="flow">
+  <div class="flow-meta"><span class="badge perm">Requires: bank_accounts.manage</span></div>
+  <ol>
+    <li>Open the <b>Statements</b> tab and click <span class="btn">View lines</span>.</li>
+    <li>Check a few dates and amounts against the bank's own statement. Make sure deposits and withdrawals are not swapped.</li>
+    <li>Click <span class="btn">Commit statement</span>, or <span class="btn">Commit</span> in the Statements list.</li>
+  </ol>
+  <p><b>Validation:</b> A statement marked <b>Has errors</b> can't be committed.</p>
+  <p><b>System response:</b> “Statement committed; its lines are ready to match”.</p>
+</div>
+
+<h4 class="flow-title">Confirming a suggested match</h4>
+<div class="flow">
+  <div class="flow-meta"><span class="badge perm">Requires: bank_accounts.manage</span></div>
+  <ol>
+    <li>On <b>Reconcile</b>, choose the <span class="field-label">Statement</span>.</li>
+    <li>Click the <b>Suggested</b> filter.</li>
+    <li>Compare each line with the Cashbook entry shown in the <b>Match</b> column.</li>
+    <li>If they are the same money, click <span class="btn">Confirm</span>. On a phone, tap the line and use <b>Confirm</b>, or <b>Skip</b> to move on.</li>
+  </ol>
+  <p><b>Validation:</b> A line can have one match, and a Cashbook entry can be used once. The same entry may be suggested for two lines; after you confirm one, the other can't use it.</p>
+  <p><b>System response:</b> “Matched”. The cards update. No balance changes.</p>
+</div>
+
+<h4 class="flow-title">Dealing with lines that don't match</h4>
+<div class="flow">
+  <div class="flow-meta"><span class="badge perm">Requires: bank_accounts.view</span></div>
+  <ol>
+    <li>Click the <b>Not matched</b> filter.</li>
+    <li>For daily card or UPI totals, and dues paid by UPI or bank transfer, compare the amount yourself with your sales and customer payments. The app can't match these.</li>
+    <li>For bank charges and automatic debits, add an <a href="#flow-expenses">expense</a> with Bank transfer as the method.</li>
+    <li>For a supplier payment that you never entered, record it on the <a href="#flow-purchases">purchase</a>.</li>
+  </ol>
+  <p><b>System response:</b> The line keeps saying “Nothing in the cashbook matches this entry.” even after you record the expense or payment, because expenses and payments made from the bank do not enter the Cashbook.</p>
+</div>
+
+<h4 class="flow-title">Removing a match</h4>
+<div class="flow">
+  <div class="flow-meta"><span class="badge perm">Requires: bank_accounts.manage</span></div>
+  <ol>
+    <li>Click the <b>Matched</b> filter and find the line.</li>
+    <li>Click <span class="btn">Unmatch</span>.</li>
+  </ol>
+  <p><b>System response:</b> “Match removed”. The line and the Cashbook entry can be matched again.</p>
+</div>

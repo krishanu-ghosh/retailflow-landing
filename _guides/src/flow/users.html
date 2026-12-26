@@ -1,0 +1,156 @@
+<h4 class="flow-title">Create a login</h4>
+<div class="flow">
+<div class="flow-meta"><span class="badge perm">Requires: users.manage</span></div>
+<ol>
+  <li>Open <b>Users</b> and click <span class="btn">+ New user</span>.</li>
+  <li>Fill in <span class="field-label">First name</span>, <span class="field-label">Last name</span> and <span class="field-label">Email</span>.</li>
+  <li>Type a temporary password in <span class="field-label">Password (min 8)</span>, or click <span class="btn secondary">Generate</span>. Note it down: you will tell it to the person yourself.</li>
+  <li>If you like, add <span class="field-label">Phone</span>, <span class="field-label">Called at work (optional)</span> and <span class="field-label">Designation (optional)</span>.</li>
+  <li>Choose a <span class="field-label">Role</span>. Only roles you may hand out are accepted.</li>
+  <li>For a cashier, switch on <span class="field-label">Handle refunds</span> if they may refund without approval. In a café or bar, check <span class="field-label">Also works as waiter</span> or <span class="field-label">Also works as cashier</span>.</li>
+  <li>With more than one location, choose where they may work. It starts with the location you are using now.</li>
+  <li>Type your own password in <span class="field-label">Your password (to confirm)</span> and click <span class="btn">Create user</span>.</li>
+</ol>
+<p><b>Validation:</b> Names, email and role are required. The email must not be in use already. The password needs 8 to 128 characters, with at least one letter and one number. A name at work can't be shared by two active people. A role that may use one location only can't be given two.</p>
+<p><b>System response:</b> “User created”. The person signs in with the email and temporary password, then must choose their own password before doing anything else. To record their attendance or salary, also add them under <a href="#flow-staff">Staff</a> and link this login.</p>
+</div>
+<h4 class="flow-title">Edit someone's details</h4>
+<div class="flow">
+<div class="flow-meta"><span class="badge perm">Requires: users.manage</span></div>
+<ol>
+  <li>Tap the person, then <span class="btn secondary">Edit</span>.</li>
+  <li>Change the name, phone, name at work, designation, refund switch or what else they work as.</li>
+  <li>Type your password and click <span class="btn">Save</span>.</li>
+</ol>
+<p><b>Validation:</b> The email can't be changed. If it is wrong, create a new login and deactivate the old one, keeping your account limit in mind.</p>
+<p><b>System response:</b> “User updated”. Changing what else they work as signs them out, so the new access starts at once.</p>
+</div>
+<h4 class="flow-title">Reset a password</h4>
+<div class="flow">
+<div class="flow-meta"><span class="badge perm">Requires: users.manage</span></div>
+<ol>
+  <li>In the person's ⋯ menu, choose <span class="btn secondary">Reset password</span>.</li>
+  <li>Type or generate a password in <span class="field-label">New password (min 8)</span>.</li>
+  <li>Type your password and click <span class="btn">Set password</span>.</li>
+  <li>Tell the person the new password yourself.</li>
+</ol>
+<p><b>Validation:</b> Same password rules as a new login. You can't reset your own here: use Settings → My account. Nobody but the Owner can change the Owner's password: for the Owner's login you see “Only the owner can change this login.”</p>
+<p><b>System response:</b> “Password updated for” their email. They are signed out on every device, and must choose their own password when they next sign in.</p>
+</div>
+<h4 class="flow-title">Change someone's role</h4>
+<div class="flow">
+<div class="flow-meta"><span class="badge perm">Requires: users.manage</span></div>
+<ol>
+  <li>In the ⋯ menu, choose <span class="btn secondary">Change role</span>.</li>
+  <li>Pick the new role. A person has one role, and the new one replaces the old.</li>
+  <li>Type your password and click <span class="btn">Save role</span>.</li>
+</ol>
+<p><b>Validation:</b> You can't change your own role, make someone an Owner, or hand out a role above your own. See <a href="#sec-5-3">Special Rules</a>.</p>
+<p><b>System response:</b> “Role updated”. They are signed out and get the new access when they sign in again. Anything set under “Also works as” is cleared, so set it again if needed. If the new role allows one location only, choose their location first.</p>
+</div>
+<h4 class="flow-title">Choose where someone may work</h4>
+<div class="flow">
+<div class="flow-meta"><span class="badge perm">Requires: users.manage</span></div>
+<ol>
+  <li>In the ⋯ menu, choose <span class="btn secondary">Locations</span>. It is there when you have more than one active location.</li>
+  <li>For a cashier, pick one location. For others, tick each one, or leave all empty for every location.</li>
+  <li>Type your password and click <span class="btn">Save locations</span>.</li>
+</ol>
+<p><b>Validation:</b> You can't change your own locations. A role without <code>locations.assign_multiple</code> can have one location only.</p>
+<p><b>System response:</b> “Locations updated”. It counts from the next thing they do, without signing them out.</p>
+</div>
+<h4 class="flow-title">Deactivate a login</h4>
+<div class="flow">
+<div class="flow-meta"><span class="badge perm">Requires: users.manage</span></div>
+<ol>
+  <li>In the ⋯ menu, choose <span class="btn danger">Deactivate</span>.</li>
+  <li>Type your password and confirm.</li>
+</ol>
+<p><b>Validation:</b> You can't deactivate your own login.</p>
+<p><b>System response:</b> “User deactivated”. They are signed out at once and can't sign in. Their past work stays. If the person has left the job, use <a href="#flow-staff">They're leaving</a> on their staff record instead: it stops their login, PIN and pay together.</p>
+</div>
+<h4 class="flow-title">Reactivate a login</h4>
+<div class="flow">
+<div class="flow-meta"><span class="badge perm">Requires: users.manage</span></div>
+<ol>
+  <li>Filter Status to Inactive and find the person.</li>
+  <li>In the ⋯ menu, choose <span class="btn secondary">Reactivate</span>, type your password and confirm.</li>
+</ol>
+<p><b>Validation:</b> There must be room: active logins must be below your plan's limit.</p>
+<p><b>System response:</b> “User reactivated”. They can sign in with their old password. A block from too many wrong passwords is cleared too. Their staff record isn't changed: bring them back under Staff as a separate step.</p>
+</div>
+<h4 class="flow-title">Make a custom role</h4>
+<div class="flow">
+<div class="flow-meta"><span class="badge perm">Requires: roles.manage</span></div>
+<ol>
+  <li>On Users, click <span class="btn secondary">Manage roles</span>, then <span class="btn">New role</span>.</li>
+  <li>Type a <span class="field-label">Name</span> and, if you like, a <span class="field-label">Description</span>.</li>
+  <li>Switch on what the role may do. Use All or Clear for a whole group.</li>
+  <li>Click <span class="btn">Create</span>.</li>
+</ol>
+<p><b>Validation:</b> You can only switch on permissions you hold yourself. The name must not match another role.</p>
+<p><b>System response:</b> “Role created”. It appears in the role list for new and existing users.</p>
+</div>
+<h4 class="flow-title">Edit or delete a custom role</h4>
+<div class="flow">
+<div class="flow-meta"><span class="badge perm">Requires: roles.manage</span></div>
+<ol>
+  <li>On the role's card, click <span class="btn secondary">Edit</span>, change it, and click <span class="btn">Save</span>.</li>
+  <li>To remove it, click <span class="btn danger">Delete</span> and confirm.</li>
+</ol>
+<p><b>Validation:</b> A role still given to someone can't be deleted. Move those people to another role first. Built-in roles can't be edited this way or deleted.</p>
+<p><b>System response:</b> “Role updated” or “Role deleted”. Taking a permission away signs out everyone with that role. A permission you add reaches them within 15 minutes, or when they next sign in.</p>
+</div>
+<h4 class="flow-title">Limit which roles a manager can hand out</h4>
+<div class="flow">
+<div class="flow-meta"><span class="badge perm">Owner only</span></div>
+<ol>
+  <li>Open Manage roles and edit the role that manages users.</li>
+  <li>Under <b>Can assign these roles</b>, tick the roles its people may give.</li>
+  <li>Click the <span class="btn">Save</span> in that part of the form.</li>
+</ol>
+<p><b>System response:</b> People with that role can give only the ticked roles. With nothing ticked, they can give any role that has no more access than their own.</p>
+</div>
+<h4 class="flow-title">Adjust the Manager or Cashier role</h4>
+<div class="flow">
+<div class="flow-meta"><span class="badge perm">Owner only</span></div>
+<ol>
+  <li>Open Manage roles. On the Manager or Cashier card, click <span class="btn secondary">Adjust</span>.</li>
+  <li>Switch permissions on or off. Each one saves as you tap it.</li>
+  <li>Click <span class="btn">Done</span>.</li>
+</ol>
+<p><b>Validation:</b> Only Manager and Cashier can be adjusted. The Owner always has everything.</p>
+<p><b>System response:</b> Changed ones are marked “changed for this business”. Switching one off signs out everyone with that role. Switching one on reaches them within 15 minutes.</p>
+</div>
+<h4 class="flow-title">Rename a built-in role</h4>
+<div class="flow">
+<div class="flow-meta"><span class="badge perm">Requires: roles.manage</span></div>
+<ol>
+  <li>On the Owner, Manager or Cashier card, click <span class="btn secondary">Rename</span>.</li>
+  <li>Type the <span class="field-label">Name in this business</span>, up to 50 letters, and save.</li>
+</ol>
+<p><b>System response:</b> The new name shows in place of the old one on most screens. Leave it blank to go back. What the role can do doesn't change.</p>
+</div>
+<h4 class="flow-title">Keep a list of designations</h4>
+<div class="flow">
+<div class="flow-meta"><span class="badge perm">Requires: users.manage</span></div>
+<ol>
+  <li>Open Manage roles and go to <b>Designations</b>.</li>
+  <li>Type a title, such as “Head chef”, and click <span class="btn secondary">Add</span>.</li>
+  <li>Use <span class="btn secondary">Rename</span>, <span class="btn secondary">Retire</span> or <span class="btn secondary">Bring back</span> on any title.</li>
+</ol>
+<p><b>Validation:</b> Up to 60 letters. Two can't have the same name.</p>
+<p><b>System response:</b> The title can be picked when you add or edit a user. It gives no access.</p>
+</div>
+<h4 class="flow-title">Put someone on a kitchen or bar station</h4>
+<div class="flow">
+<div class="flow-meta"><span class="badge perm">Requires: tables.manage</span> <span class="badge perm">kot.assign_staff</span> <span class="badge perm">Café / Bar only</span></div>
+<ol>
+  <li>Open Settings → <b>Tables &amp; kitchen</b>.</li>
+  <li>On the station, click <span class="btn secondary">Staff</span>.</li>
+  <li>For each person choose <b>Works here</b>, <b>Oversees</b> or <b>Picks up (ready only)</b>.</li>
+  <li>Click <span class="btn">Save</span>.</li>
+</ol>
+<p><b>Validation:</b> Someone without a login can be listed, but can't oversee.</p>
+<p><b>System response:</b> “Staff saved”. People with a login see tickets for their own stations only. See <a href="#mod-kitchen">Kitchen</a>.</p>
+</div>

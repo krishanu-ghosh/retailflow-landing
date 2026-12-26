@@ -1,0 +1,25 @@
+<p><b>Module overview.</b> A stock count compares what's on your shelves with what RetailFlow thinks you have, then corrects the difference. The loss report adds up those differences by reason, so you can see where stock goes missing.</p>
+<p><b>UI tour.</b> <b>Inventory Audit</b> in the sidebar has two tabs, <b>Counts</b> and <b>Loss report</b>. It needs <code>inventory.audit</code> and a plan that includes inventory audits.</p>
+<div class="table-scroll">
+<table>
+  <thead><tr><th>Status</th><th>What it means</th></tr></thead>
+  <tbody>
+    <tr><td>Open</td><td>Counting is going on. Stock hasn't been changed.</td></tr>
+    <tr><td>Completed</td><td>Stock was corrected. The count can't be changed any more.</td></tr>
+    <tr><td>Cancelled</td><td>Called off. Stock wasn't changed.</td></tr>
+  </tbody>
+</table>
+</div>
+<p><b>Micro-features:</b></p>
+<ul class="feature-list">
+  <li><b>One location at a time</b> — a count belongs to the location you were working at when you started it. It compares with, and corrects, only that location's stock.</li>
+  <li><b>Add products</b> — search by name, scan on a phone, or use <span class="btn secondary">Bulk add products</span> for a category or everything.</li>
+  <li><b>Saves as you type</b> — each counted number is saved when you leave its box, so you can stop and carry on later.</li>
+  <li><b>Other units</b> — count a KG product in grams, for example, where conversion is allowed.</li>
+  <li><b>Count in bottles</b> — bars can enter full bottles and the ml left in the open one.</li>
+  <li><b>Not counted flag</b> — shows lines you added but haven't counted. Completing leaves their stock as it is.</li>
+  <li><b>Summary</b> — how many lines are short or over, the net value, and how many are counted.</li>
+  <li><b>Reasons</b> — Damage, Theft / shrinkage, Expired, Counting error, Supplier shortage or Other.</li>
+  <li><b>Loss report</b> — by month or all time, filtered by reason. It shows the total value, the top three reasons, and either <b>Line items</b> or <b>By product</b>, with the products most often wrong at the top. Only completed counts are included.</li>
+</ul>
+<div class="callout tip"><span class="callout-title">Selling while you count</span>Each line is compared with the stock at the moment you saved its number, so sales made afterwards are kept. If the books say 12, you count 10 and then 2 sell, completing leaves 8. Save each number as soon as you count it. Something sold between counting and saving still shows as a difference.</div>

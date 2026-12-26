@@ -1,0 +1,152 @@
+<h4 class="flow-title">Changing checkout defaults</h4>
+<div class="flow">
+<div class="flow-meta"><span class="badge perm">Requires: settings.manage</span></div>
+<ol>
+<li>Go to <b>Settings → POS &amp; billing</b>.</li>
+<li>Under <b>Checkout defaults</b>, tick or untick a choice, or pick a <span class="field-label">Print format</span>.</li>
+</ol>
+<p><b>System response:</b> "Saved". The next new sale starts with your choice. A till that is already open may need the page refreshed.</p>
+</div>
+
+<h4 class="flow-title">Setting the void, refund and discount rules</h4>
+<div class="flow">
+<div class="flow-meta"><span class="badge perm">Requires: settings.manage</span></div>
+<ol>
+<li>Go to <b>Settings → POS &amp; billing → Sales rules</b>.</li>
+<li>Type the days and hours for <span class="field-label">Void window</span>, and the days for <span class="field-label">Refund window (days)</span>. Type 0 for no limit.</li>
+<li>To limit discounts, tick <b>Cap POS discounts</b> and type the <span class="field-label">Discount cap (%)</span>.</li>
+<li>Press <span class="btn">Save</span>.</li>
+</ol>
+<p><b>Validation:</b> The cap must be from 0 to 100.</p>
+<p><b>System response:</b> "Sales rules saved". The new windows also apply to sales already made, so a longer window lets you refund an older sale.</p>
+</div>
+
+<h4 class="flow-title">Setting up your bill</h4>
+<div class="flow">
+<div class="flow-meta"><span class="badge perm">Requires: settings.manage</span></div>
+<ol>
+<li>Go to <b>Settings → POS &amp; billing → Invoice template</b> (<b>Bill template</b> in a café or bar).</li>
+<li>Press <span class="btn secondary">Upload logo</span> and choose a picture. To change it later, press <span class="btn secondary">Replace logo</span>. To go without one, press <span class="btn secondary">Remove</span> and confirm.</li>
+<li>Pick an <span class="field-label">Accent colour</span> and <span class="field-label">Font</span>, and type your terms.</li>
+<li>Press <span class="btn">Save</span>.</li>
+</ol>
+<p><b>Validation:</b> The logo must be a JPEG or PNG, up to 5 MB. Terms can be up to 500 letters.</p>
+<p><b>System response:</b> "Logo uploaded" straight after you choose it, and "Invoice template saved" after Save. Open any sale's invoice to see the result.</p>
+</div>
+
+<h4 class="flow-title">Making this device a till</h4>
+<div class="flow">
+<div class="flow-meta"><span class="badge perm">Requires: settings.manage</span></div>
+<ol>
+<li>On the billing device, select the location it belongs to.</li>
+<li>Go to <b>Settings → POS &amp; billing → Tills and cash shifts</b>.</li>
+<li>Type a <span class="field-label">Till name</span>, such as "Counter 1", and press <span class="btn">Register this device</span>. If the till already exists, press <span class="btn secondary">Use on this device</span> next to it.</li>
+</ol>
+<p><b>Validation:</b> The name can be up to 60 letters.</p>
+<p><b>System response:</b> This device is now till "Counter 1". Anyone who signs in on this browser bills on that till.</p>
+</div>
+
+<h4 class="flow-title">Making shifts compulsory</h4>
+<div class="flow">
+<div class="flow-meta"><span class="badge perm">Requires: settings.manage</span></div>
+<ol>
+<li>Register every billing device as a till first. Otherwise those devices can't bill.</li>
+<li>Tick <b>Require an open shift to bill</b>.</li>
+</ol>
+<p><b>System response:</b> "Billing now needs an open shift". Untick it and you see "Billing no longer needs a shift".</p>
+</div>
+
+<h4 class="flow-title">Taking a till out of use</h4>
+<div class="flow">
+<div class="flow-meta"><span class="badge perm">Requires: settings.manage</span></div>
+<ol>
+<li>Close the till's shift.</li>
+<li>In the list of tills, press <span class="btn secondary">Retire</span>. To bring it back, press <span class="btn secondary">Reactivate</span>.</li>
+<li>To free only this device, press <span class="btn secondary">Stop using here</span> instead.</li>
+</ol>
+<p><b>Validation:</b> A till with an open shift can't be retired: "Close this till's shift before retiring it".</p>
+<p><b>System response:</b> Its past shifts and sales don't change.</p>
+</div>
+
+<h4 class="flow-title">Changing expiry and reorder settings</h4>
+<div class="flow">
+<div class="flow-meta"><span class="badge perm">Requires: settings.manage</span></div>
+<ol>
+<li>Go to <b>Settings → Inventory</b>.</li>
+<li>Under <b>Stock alerts</b>, type the <span class="field-label">Expiry warning (days before)</span>. Press <span class="btn">Save</span>.</li>
+<li>Under <b>Reordering &amp; dead stock</b>, if your plan has it, type the days and press its own <span class="btn">Save</span>.</li>
+</ol>
+<p><b>System response:</b> "Stock alerts saved" or "Reorder settings saved". Dashboard and report figures follow the new numbers. The low-stock threshold covers every product that has no minimum stock of its own. Set a minimum on a <a href="#mod-products">product</a> to give it a different level.</p>
+</div>
+
+<h4 class="flow-title">Allowing boxes, cartons and cases</h4>
+<div class="flow">
+<div class="flow-meta"><span class="badge perm">Requires: settings.manage</span></div>
+<ol>
+<li>Go to <b>Settings → Inventory → Packaging units</b>.</li>
+<li>Tick <b>Allow bulk purchase/sell</b> and press <span class="btn">Save</span>.</li>
+<li>Open a product and set how many pieces its box holds.</li>
+</ol>
+<p><b>System response:</b> "Packaging setting saved". If the switch is locked, your plan doesn't include it.</p>
+</div>
+
+<h4 class="flow-title">Setting the business day</h4>
+<div class="flow">
+<div class="flow-meta"><span class="badge perm">Requires: settings.manage</span></div>
+<ol>
+<li>In a café or bar, go to <b>Settings</b>, open the Cafe or Bar tab, then <b>Service hours</b>.</li>
+<li>Set <span class="field-label">The business day starts at</span>. Pick a time when you are always closed.</li>
+<li>Choose whether to ask for the number of guests, and how many minutes before the end of a happy hour to remind staff.</li>
+<li>Press <span class="btn">Save</span>.</li>
+</ol>
+<p><b>Validation:</b> The start can be from 00:00 to 11:59.</p>
+<p><b>System response:</b> "Saved".</p>
+</div>
+
+<h4 class="flow-title">Limiting when something can be ordered</h4>
+<div class="flow">
+<div class="flow-meta"><span class="badge perm">Requires: menu.manage</span></div>
+<ol>
+<li>In <b>Service hours</b>, press <span class="btn secondary">Add menu time</span>.</li>
+<li>Choose what it <span class="field-label">Applies to</span>: a category or an item. Add a name if you like, such as "Breakfast".</li>
+<li>Set <span class="field-label">From</span>, <span class="field-label">Until</span> and the days.</li>
+<li>Press <span class="btn">Save menu times</span>.</li>
+</ol>
+<p><b>Validation:</b> An end time earlier than the start runs past midnight.</p>
+<p><b>System response:</b> "Menu times saved". Outside those hours the item can't be ordered. Anything without a menu time is always available.</p>
+</div>
+
+<h4 class="flow-title">Turning a staff option on or off</h4>
+<div class="flow">
+<div class="flow-meta"><span class="badge perm">Requires: settings.manage</span></div>
+<ol>
+<li>Go to <b>Settings → Staff</b> and tick the option. More choices may open below it.</li>
+<li>For leave, use <span class="btn secondary">Add leave type</span> or <span class="btn secondary">Change</span>. Set the name, whether it is paid, how it is given, and what happens to unused days on 31 December.</li>
+<li>For <b>Only near the shop</b>, open Settings on a phone inside the shop and press <span class="btn secondary">I'm in this shop now</span>. Repeat at each shop.</li>
+<li>For joining and leaving lists, write one thing on each line and press <span class="btn">Save lists</span>.</li>
+</ol>
+<p><b>Validation:</b> A leave type needs a name, and whole or half days. The phone must allow its location for the shop's place: "Allow this device's location first".</p>
+<p><b>System response:</b> "Saved". A removed leave type can't be used for new leave. Until a shop's place is set, nobody there can clock in from their phone.</p>
+</div>
+
+<h4 class="flow-title">Changing your own password</h4>
+<div class="flow">
+<div class="flow-meta"><span class="badge cashier">Everyone</span></div>
+<ol>
+<li>Go to <b>Settings → My account → Change password</b>.</li>
+<li>Type your <span class="field-label">Current password</span>, then the new one twice.</li>
+<li>Press <span class="btn">Change password</span>.</li>
+</ol>
+<p><b>Validation:</b> 8 characters or more, with a letter and a number. It must differ from the current one. "New passwords do not match" means the two new ones differ. "Your password is incorrect" means the current one is wrong.</p>
+<p><b>System response:</b> "Password changed". You stay signed in here, and your other devices are signed out.</p>
+</div>
+
+<h4 class="flow-title">Changing language, profit display or kitchen sounds</h4>
+<div class="flow">
+<div class="flow-meta"><span class="badge cashier">Everyone</span></div>
+<ol>
+<li>Go to <b>Settings → My account</b>.</li>
+<li>Pick the <span class="field-label">Language</span>, or switch <b>Show profit in POS billing</b> or <b>Sound alerts for new kitchen tickets</b>.</li>
+</ol>
+<p><b>System response:</b> It changes at once. Language and sound are for this device. The profit choice follows your login, and doesn't change what others see.</p>
+</div>

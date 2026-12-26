@@ -1,0 +1,42 @@
+<p><b>Module overview.</b> A coupon is a code, such as FESTIVE10, that gives a discount at payment. You decide what it gives, when it works and how many times.</p>
+<p>Making and editing coupons needs <span class="badge perm">coupons.manage</span> (Owner and Manager). Applying one at the till needs <span class="badge perm">coupons.apply</span>, which cashiers have too. For discounts that apply by themselves at set times in a cafe or bar, use <a href="#mod-offers">Offers &amp; Happy Hours</a> instead.</p>
+<p><b>UI tour.</b> <b>Coupons</b> lists each Code, Scheme, minimum purchase, last valid date and Status. Search by code, filter by status, and press <span class="btn">+ New coupon</span> to add one. On a phone, tap a coupon to edit it.</p>
+
+<h4 class="flow-title">Kinds of coupon</h4>
+<div class="table-scroll">
+<table>
+  <thead><tr><th>Scheme type</th><th>What it gives</th></tr></thead>
+  <tbody>
+    <tr><td><b>Percentage off</b></td><td>A percentage of the bill, above 0 and up to 100. Set <b>Max discount cap</b> to limit it on large bills.</td></tr>
+    <tr><td><b>Flat amount off</b></td><td>A fixed ₹ amount. It never takes the bill below zero.</td></tr>
+    <tr><td><b>Buy X get Y</b></td><td>Free units of a product. If it is the same product, all units must be in the cart: "buy 2 get 1" needs 3. If it is a different product, add that product to the cart too; the coupon makes it free but doesn't add it.</td></tr>
+  </tbody>
+</table>
+</div>
+<p>A coupon works on the whole bill or on one product. It can't be limited to a category.</p>
+
+<h4 class="flow-title">Limits you can set</h4>
+<ul class="feature-list">
+  <li><b>Minimum purchase amount</b> — the bill must reach this before the coupon's own discount.</li>
+  <li><b>Max discount cap</b> — the most it can take off one bill.</li>
+  <li><b>Total redemption cap</b> — how many times it can be used in all.</li>
+  <li><b>Per-customer cap</b> — how many times one customer can use it. The sale then needs a saved customer.</li>
+  <li><b>Valid from and Valid until</b> — it works from the start of the first date to the <b>end</b> of the last. After that its status changes to Expired by itself, usually within the hour.</li>
+  <li><b>Single-use code</b> — the code works for one sale.</li>
+  <li><b>Not on items already on offer</b> — the coupon ignores items a happy hour has already discounted (cafes and bars).</li>
+</ul>
+<p>Voided and fully refunded sales don't count towards the caps. A partly refunded sale still does.</p>
+
+<h4 class="flow-title">Statuses</h4>
+<div class="table-scroll">
+<table>
+  <thead><tr><th>Status</th><th>Meaning</th></tr></thead>
+  <tbody>
+    <tr><td><b>Active</b></td><td>Can be used, within its dates and caps.</td></tr>
+    <tr><td><b>Paused</b></td><td>Refused at the till until you make it Active again.</td></tr>
+    <tr><td><b>Expired</b></td><td>Its last date has passed.</td></tr>
+  </tbody>
+</table>
+</div>
+<div class="callout note"><span class="callout-title">Coupons can't be deleted</span>Pause one you no longer want. Its history stays.</div>
+<div class="callout tip"><span class="callout-title">Coupons and the discount cap</span>If you cap POS discounts, a coupon counts towards the cap. A large one can ask for a manager's approval at every sale.</div>

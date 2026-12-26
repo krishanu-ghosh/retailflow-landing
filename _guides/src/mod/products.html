@@ -1,0 +1,92 @@
+<p><b>Module overview.</b> The master list of everything you sell or use: name, codes, category, GST rate, prices, suppliers and stock. Stock itself is held in <a href="#mod-batches">batches</a>, the separate lots you received, and the till charges the price saved on each batch.</p>
+<p><b>UI tour.</b> The page is <b>Products</b> in the sidebar (<b>Menu &amp; Products</b> in cafés and bars). Tabs across the top: <b>Products</b>, <b>Categories</b> and <b>Import</b>. Cafés and bars also get <b>Menu</b> and <b>Menu import</b>, and bars get <b>Drinks</b>; see <a href="#mod-menu">Menu</a> and <a href="#mod-drinks">Drinks</a>. Above the list are the search box, <span class="btn secondary">Filters</span>, sorting, quick filters, saved views, a barcode box and the <span class="btn secondary">All batches</span> button (on a phone it is in the menu at the top). <span class="btn">+ New product</span> starts a new item. Click any row to open its details.</p>
+<p>The list shows 50 products a page. Your tab, search, filters, sort and page survive a reload or the Back button.</p>
+
+<h4 class="flow-title">What the list shows</h4>
+<div class="table-scroll">
+<table>
+  <thead><tr><th>Column</th><th>What it tells you</th></tr></thead>
+  <tbody>
+    <tr><td>Name</td><td>Photo and name, with the main (primary) supplier under it.</td></tr>
+    <tr><td>SKU</td><td>Your own short code for the item.</td></tr>
+    <tr><td>Stock</td><td>Units in hand, and "~N days left" at the recent rate of sale. Red means out of stock, at half the minimum or less, or 3 days left or fewer. Amber means below the minimum, or 7 days left or fewer.</td></tr>
+    <tr><td>Cost, Selling</td><td>The product's current prices. "(MRP)" means GST is already inside the selling price.</td></tr>
+    <tr><td>Margin</td><td>Profit per unit in % and ₹, worked out without GST. Green is 30% or more, amber 15% to 30%, red below 15%. Needs <code>reports.profit</code>.</td></tr>
+    <tr><td>GST</td><td>The GST rate.</td></tr>
+    <tr><td>Status</td><td>Active or Inactive (with the reason and date), plus badges such as Ordered, raw material and Not for sale.</td></tr>
+  </tbody>
+</table>
+</div>
+
+<h4 class="flow-title">Finding products</h4>
+<ul class="feature-list">
+  <li><b>Search</b> — type a name, SKU or barcode in "Search products…".</li>
+  <li><b>Barcode</b> — type a code in "Scan / enter barcode" and press <b>Enter</b>, or use <span class="btn secondary">Scan</span> with the camera. An unknown code shows "No product for that barcode".</li>
+  <li><b>Filters</b> — Category, Subcategory (after you pick a category), Supplier (needs <code>suppliers.manage</code>), Location (with more than one location) and Raw materials (All, Only, Exclude). Cafés and bars also get Kind: All, Menu or Stocked. Each active filter shows as a chip you can remove.</li>
+  <li><b>Sort</b> — by name, newest or oldest, price, stock, or margin (needs <code>reports.profit</code>).</li>
+  <li><b>Quick filters</b> — one at a time: Low stock, Out of stock, Ordered, Expiring soon, Expired, Margin ≥ 30%, Margin &lt; 15%, Added in last 30 days and Inactive.</li>
+  <li><b>A–Z bar</b> — jumps to a letter. It shows only when sorted by name, A–Z.</li>
+  <li><b>Saved views</b> — keep a set of filters and sorting under a name (up to 10 views, 40 characters each). They are saved in this browser only, so they don't follow you to another device.</li>
+</ul>
+
+<h4 class="flow-title">Micro-features</h4>
+<ul class="feature-list">
+  <li><b>Details drawer</b> — the photo, codes and prices, open purchase orders with units pending, suppliers with last cost and date, batches in stock, and <b>Activity &amp; stock adjustments</b>: who changed what, and when.</li>
+  <li><b>Price preview</b> — under a selling price, a line shows price + GST = what the customer pays, before you save.</li>
+  <li><b>Low-stock Purchase button</b> — a low item with nothing on order shows <span class="btn secondary">Purchase</span>. It opens a new purchase order with the product, the quantity needed to go just above the minimum, and its primary supplier filled in. Needs <code>purchases.create</code>.</li>
+  <li><b>Ordered badge</b> — the product is on a purchase order that is Draft or Partially received, with units still to come.</li>
+  <li><b>Duplicate</b> — starts a new product from an existing one. SKU, barcode and photos are left out, because they must be its own. Suppliers are copied.</li>
+  <li><b>Photo</b> — JPEG, PNG or WebP. Large photos are shrunk before uploading.</li>
+  <li><b>Storefront gallery</b> — up to 6 more photos for your <a href="#mod-storefront">online store</a>, added after the product is created.</li>
+  <li><b>In-store barcode</b> — makes a new barcode for items that have none. A barcode already used by another product is refused.</li>
+  <li><b>Suppliers</b> — link up to 20 suppliers per product, each with "Their SKU", and mark one Primary. Receiving goods links the supplier by itself.</li>
+  <li><b>Labels</b> — barcode or QR labels on an A4 sheet (24 to a page) or a 50 x 25 mm thermal roll.</li>
+  <li><b>Bulk actions</b> — change prices, GST, minimum stock, category, stock or status for many products together, with a preview first.</li>
+  <li><b>Import</b> — add or update up to 1,000 products from a spreadsheet, with a preview first.</li>
+  <li><b>Export CSV</b> — the products you ticked, with codes, stock, prices, GST, supplier and status.</li>
+  <li><b>Edit-conflict notice</b> — if a teammate changed the same product while you had it open, your save goes through and a warning names them.</li>
+  <li><b>Undo</b> — offered right after a stock adjustment or a deactivation.</li>
+</ul>
+
+<h4 class="flow-title">Product fields</h4>
+<div class="table-scroll">
+<table>
+  <thead><tr><th>Field</th><th>What to enter</th></tr></thead>
+  <tbody>
+    <tr><td>Name</td><td>Required. Printed on bills.</td></tr>
+    <tr><td>Description</td><td>Optional. Not printed on invoices, but shown in your online store (or QR menu for cafés and bars).</td></tr>
+    <tr><td>SKU</td><td>Optional code of your own. Must be unique.</td></tr>
+    <tr><td>HSN code</td><td>Optional goods code, used in GST reports and exports.</td></tr>
+    <tr><td>Category, subcategory</td><td>Optional. <span class="btn secondary">+</span> adds a new one without leaving the form.</td></tr>
+    <tr><td>GST rate</td><td>Tick <b>Apply GST</b> and choose 5, 12, 18, 28 or 40%. A new product starts at 18%. Untick it for no GST. Check the right rate with your accountant.</td></tr>
+    <tr><td>Unit</td><td>What you stock and sell in: PCS, KG, GRAM, LITER, ML, BOX, PACK, DOZEN, METER, MG, QUINTAL, TON, MM, CM, INCH, FEET, GROSS, SQFT or SQM. Cafés and bars see the common eight: PCS, KG, GRAM, LITER, ML, PACK, BOX and DOZEN.</td></tr>
+    <tr><td>Min. stock</td><td>Below this, the product is flagged as low.</td></tr>
+    <tr><td>Allow automatic unit conversion to</td><td>Lets you enter quantities in related units, such as GRAM for a KG product or DOZEN for PCS. RetailFlow does the maths.</td></tr>
+    <tr><td>Packaging levels</td><td>Bigger packs, such as Strip = 10 or Box = 100 of the stocking unit. Shown only when <b>Allow bulk purchase/sell</b> is on. A pack's selling price is set on each batch.</td></tr>
+    <tr><td>Selling price is MRP</td><td>Tick if GST is already inside the price. Cafés and bars see "Price includes GST".</td></tr>
+    <tr><td>Can the product expire?</td><td>Turns on expiry dates for its batches.</td></tr>
+    <tr><td>Raw material</td><td>Marks an item used in <a href="#mod-manufacturing">recipes</a>. In shops it needs a plan with manufacturing and raw material tracking. Cafés and bars choose Ingredient or Sold as is instead.</td></tr>
+    <tr><td>Not for sale</td><td>Raw materials only. The item is used but never sold, so a selling price is optional.</td></tr>
+    <tr><td>Suppliers</td><td>Who you buy it from. Shown if you can manage suppliers and your plan includes them.</td></tr>
+    <tr><td>Barcode</td><td>Type, scan or generate it.</td></tr>
+    <tr><td>Opening batch</td><td>New products only: purchase price, selling price, stock you already have, and dates. Cafés and bars see "Stock you have now".</td></tr>
+  </tbody>
+</table>
+</div>
+<div class="callout note"><span class="callout-title">Prices are not on the edit form</span>Prices belong to batches. To change them, edit a <a href="#flow-batches">batch</a>, use the bulk <b>Price</b> action or import a file. Receiving goods at a new price also updates the product.</div>
+
+<h4 class="flow-title">Stock settings</h4>
+<p>These are in <a href="#mod-settings">Settings</a> → Inventory.</p>
+<div class="table-scroll">
+<table>
+  <thead><tr><th>Setting</th><th>Default</th><th>What it does</th></tr></thead>
+  <tbody>
+    <tr><td>Expiry warning (days before)</td><td>40</td><td>How early a batch counts as "Expiring soon".</td></tr>
+    <tr><td>Supplier lead time, Safety stock</td><td>7 and 3 days</td><td>Used by the Reorder report to suggest quantities. Needs a plan with advanced reports.</td></tr>
+    <tr><td>Dead stock after</td><td>90 days</td><td>Unsold for this long counts as dead stock in that report. Needs the same plan.</td></tr>
+    <tr><td>Allow bulk purchase/sell</td><td>Off</td><td>Turns on packaging levels. Not on every plan.</td></tr>
+    <tr><td>Low-stock threshold</td><td>0</td><td>The level for products with no minimum stock of their own. Below it they count as running low. A product's own minimum always wins. 0 leaves those products out of low-stock alerts.</td></tr>
+  </tbody>
+</table>
+</div>
+<div class="callout tip"><span class="callout-title">Who can do what</span>By default, owners and managers can do everything here. Cashiers can view products and print labels, but can't change products or stock.</div>

@@ -1,0 +1,40 @@
+<p><b>Module overview.</b> A <b>cash shift</b> covers one stretch of work at a till: you count the cash at the start, bill as usual, and count again at the end. RetailFlow compares your count with what should be there and records any difference. It answers the question "is the drawer right?" every day.</p>
+<p>Shops can bill without shifts until someone turns on <b>Require an open shift to bill</b>. New cafés and bars start with it on, so open a shift before the first bill.</p>
+<p><b>UI tour.</b> Shifts appear in three places: <b>Settings → Tills</b>, where a manager names each till; a shift bar on the billing screen; and <b>Cash shifts</b> in the menu, which lists past and open shifts.</p>
+
+<h4 class="flow-title">Tills</h4>
+<ul class="feature-list">
+  <li><b>A till is a browser</b> — registering names this browser on this device, such as "Counter 1". Another browser on the same computer isn't the same till. Clearing the browser's data forgets it; choose <span class="btn secondary">Use on this device</span> to link it again.</li>
+  <li><b>One location</b> — a till belongs to one store, never a warehouse.</li>
+  <li><b>The shift belongs to the till</b> — several cashiers can bill in the same shift.</li>
+  <li><b>Retiring a till</b> — stops it being used but keeps its history. <span class="btn secondary">Reactivate</span> brings it back.</li>
+</ul>
+
+<h4 class="flow-title">During a shift</h4>
+<ul class="feature-list">
+  <li><b>Shift bar</b> — shows the till, when the shift opened and who opened it, with <span class="btn secondary">Cash in / out</span>, <span class="btn secondary">X report</span> and <span class="btn secondary">Close shift</span>. On a phone these are in the <b>Shift</b> menu.</li>
+  <li><b>Only cash counts</b> — expected cash is the opening float plus cash sales and cash put in, less cash taken out. UPI, card and bank payments don't change it.</li>
+  <li><b>Cash in and out</b> — record petty cash, cash taken to the bank, or money the owner adds or takes. Each entry also goes to the <a href="#mod-cashbook">Cashbook</a>.</li>
+  <li><b>X report</b> — a summary of a shift that is still open. <b>Z report</b> is the final one, after closing.</li>
+</ul>
+
+<h4 class="flow-title">Closing</h4>
+<ul class="feature-list">
+  <li><b>Blind count</b> — you enter what you counted before the app shows what it expected. This gives an honest count.</li>
+  <li><b>Count by note</b> — enter how many of each note and coin, from ₹2000 to ₹1, and the app adds them up.</li>
+  <li><b>Over or short</b> — any difference is recorded in the cashbook as "Cash over/short at shift close". It never stops you closing.</li>
+  <li><b>Closing is final</b> — a closed shift can't be reopened or changed.</li>
+</ul>
+
+<h4 class="flow-title">Who sees what</h4>
+<div class="table-scroll">
+<table>
+  <thead><tr><th>Permission</th><th>Can do</th></tr></thead>
+  <tbody>
+    <tr><td><span class="badge perm">sales.create</span></td><td>Open and close a shift, move cash and print reports at this device's till. Payment and cash figures stay hidden until the shift closes: "Cash figures are shown after the shift closes."</td></tr>
+    <tr><td><span class="badge perm">accounting.manage</span></td><td>See every till's shifts and figures, including open ones, and close another till's shift.</td></tr>
+    <tr><td><span class="badge perm">settings.manage</span></td><td>Register, rename and retire tills, and require shifts.</td></tr>
+  </tbody>
+</table>
+</div>
+<p>The <b>Cash shifts</b> list shows Till, Opened, Closed, Float, Counted, Expected and <b>Over / short</b>, 25 to a page. Filter by status, opening date and, for managers, location.</p>

@@ -1,0 +1,61 @@
+<h4 class="flow-title">Checking cash for a period</h4>
+<div class="flow">
+  <div class="flow-meta"><span class="badge perm">Requires: payments.manage</span></div>
+  <ol>
+    <li>Open <b>Cashbook</b>.</li>
+    <li>Choose <b>Day</b>, <b>Range</b>, <b>Month</b> or <b>All time</b>, and pick the dates.</li>
+    <li>Read <b>Closing balance</b>. To compare it with cash in the drawer, first take away bills paid by UPI, card or bank transfer; the notes in <b>Entries</b> name the method.</li>
+  </ol>
+  <p><b>System response:</b> The cards, Entries and Summary all change to that period. A negative closing balance shows in red. It usually means some money coming in, or the opening balance, was never recorded.</p>
+</div>
+
+<h4 class="flow-title">Finding an entry</h4>
+<div class="flow">
+  <div class="flow-meta"><span class="badge perm">Requires: payments.manage</span></div>
+  <ol>
+    <li>On <b>Entries</b>, set <b>Type</b> and <b>Reference</b>.</li>
+    <li>If Reference is Manual adjustment, you can also choose a <b>Reason</b>.</li>
+    <li>Click <b>View</b> to open the record behind the entry. On a phone, tap the row.</li>
+  </ol>
+  <p><b>System response:</b> Matching entries are listed newest first, 50 to a page. If there are none, you see “No cash entries in this period”. The record opens only if you have permission to see it.</p>
+</div>
+
+<h4 class="flow-title">Reading the Summary</h4>
+<div class="flow">
+  <div class="flow-meta"><span class="badge perm">Requires: payments.manage</span></div>
+  <ol>
+    <li>Click the <b>Summary</b> tab.</li>
+    <li>Look at the two source cards for where cash came from and went, with the count and share of each.</li>
+    <li>Use the table below for each day's opening and closing cash.</li>
+  </ol>
+  <p><b>System response:</b> A card with nothing in it says “No movement in this period”.</p>
+</div>
+
+<h4 class="flow-title">Recording a cash adjustment</h4>
+<div class="flow">
+  <div class="flow-meta"><span class="badge perm">Requires: payments.manage</span></div>
+  <ol>
+    <li>Click <span class="btn">+ Adjustment</span>. On a phone, choose <b>Add adjustment</b> from the menu.</li>
+    <li>Choose the <span class="field-label">Type</span>: CASH IN or CASH OUT.</li>
+    <li>Choose a <span class="field-label">Reason</span>.</li>
+    <li>Enter the <span class="field-label">Amount (₹)</span> and, ideally, <span class="field-label">Notes</span>.</li>
+    <li>Click <span class="btn">Record</span>.</li>
+  </ol>
+  <p><b>Validation:</b> “Enter an amount” or “Select a reason” if either is missing. The app does not check that the reason suits the type, so take care with Bank deposit (CASH OUT) and Bank withdrawal (CASH IN).</p>
+  <p><b>System response:</b> “Adjustment recorded”. The entry can't be edited. To undo it, record the same amount with the opposite type.</p>
+</div>
+
+<h4 class="flow-title">Setting the opening balance</h4>
+<div class="flow">
+  <div class="flow-meta"><span class="badge perm">Requires: payments.manage</span> <span class="badge perm">and settings.manage</span></div>
+  <ol>
+    <li>Count the cash you had before you began using RetailFlow.</li>
+    <li>Click <span class="btn">Set opening balance</span>. On a phone it is in the menu.</li>
+    <li>Read the warning and enter the <span class="field-label">Opening balance (₹)</span>.</li>
+    <li>Once you change the amount, a tick box appears. Tick <b>I understand this changes past balances, and I know what I'm doing</b>.</li>
+    <li>Click <span class="btn">Save</span>.</li>
+  </ol>
+  <p><b>Validation:</b> The amount can't be below 0. Save stays off until you change the amount and tick the box.</p>
+  <p><b>System response:</b> “Opening balance set”. Every past day's opening and closing balance, and every running balance, is worked out again.</p>
+</div>
+<div class="callout danger"><span class="callout-title">Set it once, not every morning</span>This is the starting cash from before you used the app. It is not today's opening cash. The box shows the figure you last saved, whatever period is on screen.</div>

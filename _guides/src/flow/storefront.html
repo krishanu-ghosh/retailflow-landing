@@ -1,0 +1,72 @@
+<h4 class="flow-title">Creating your store</h4>
+<div class="flow">
+<div class="flow-meta"><span class="badge perm">Requires: storefront.manage</span></div>
+<ol>
+<li>Click <b>Online Store</b> in the menu. You see <b>Create your online store</b>.</li>
+<li>Enter the <span class="field-label">Store URL slug</span>, for example <i>my-shop</i>, and the <span class="field-label">Display name</span>.</li>
+<li>Click <span class="btn">Create store</span>.</li>
+<li>Set the branding, delivery and hidden products (below) before you open.</li>
+<li>Turn on <b>Store is live (visible to shoppers)</b> and click <span class="btn">Save</span>.</li>
+</ol>
+<p><b>Validation:</b> <i>"slug must be 3-64 lowercase letters, numbers, and hyphens"</i>; <i>"this storefront url is already taken"</i>.</p>
+<p><b>System response:</b> <i>"Online store created"</i>. It starts switched off, so nobody can see it until you make it live.</p>
+</div>
+<h4 class="flow-title">Sharing the store</h4>
+<div class="flow">
+<div class="flow-meta"><span class="badge perm">Requires: storefront.manage</span></div>
+<ol>
+<li>In <b>Store details</b>, use the copy button next to the web address.</li>
+<li>Paste it in WhatsApp, Instagram or Google. The button beside it opens your store so you can check it.</li>
+</ol>
+</div>
+<h4 class="flow-title">Branding the store</h4>
+<div class="flow">
+<div class="flow-meta"><span class="badge perm">Requires: storefront.manage</span></div>
+<ol>
+<li>Click <span class="btn secondary">Upload banner</span> and <span class="btn secondary">Upload logo</span> and choose pictures.</li>
+<li>In <b>Branding</b>, pick an accent colour and fill in the tagline and your links. <b>Reset to default</b> removes the colour.</li>
+<li>Look at <b>Preview</b>, then click <span class="btn">Save</span>.</li>
+</ol>
+<p><b>Validation:</b> <i>"Please select a JPEG, PNG or WebP image"</i>; <i>"accent color must be a hex value like #4f46e5"</i>.</p>
+<p><b>System response:</b> <i>"Banner uploaded"</i> and <i>"Logo uploaded"</i> are saved at once. The rest is saved with <i>"Online store saved"</i>. A banner or logo can be replaced but not removed.</p>
+</div>
+<h4 class="flow-title">Setting delivery charges</h4>
+<div class="flow">
+<div class="flow-meta"><span class="badge perm">Requires: storefront.manage</span></div>
+<ol>
+<li>In <b>Delivery</b>, enter the <span class="field-label">Delivery fee</span>, or leave it empty for no charge.</li>
+<li>Enter <span class="field-label">Free delivery above</span> if large orders go free.</li>
+<li>Click <span class="btn">Save</span>.</li>
+</ol>
+<p><b>System response:</b> New delivery orders use it. Orders already placed keep the charge the shopper saw. To stop charging later, enter 0 instead of emptying the box.</p>
+</div>
+<h4 class="flow-title">Hiding and showing products</h4>
+<div class="flow">
+<div class="flow-meta"><span class="badge perm">Requires: storefront.manage</span></div>
+<ol>
+<li>In <b>Product visibility</b>, search for the product.</li>
+<li>Turn its switch <b>on to hide it</b>. Turn it off to show it again.</li>
+<li>Click <span class="btn">Save visibility</span>.</li>
+</ol>
+<p><b>System response:</b> <i>"Product visibility saved"</i>. Someone opening a hidden product's old link sees <i>"This product isn't available any more."</i></p>
+</div>
+<h4 class="flow-title">Closing the store for a while</h4>
+<div class="flow">
+<div class="flow-meta"><span class="badge perm">Requires: storefront.manage</span></div>
+<ol>
+<li>Turn off <b>Store is live (visible to shoppers)</b> and click <span class="btn">Save</span>.</li>
+</ol>
+<p><b>System response:</b> Shoppers can't open the store or check their order's status. Orders you already have stay in Online Orders. The store can't be deleted, only switched off.</p>
+</div>
+<h4 class="flow-title">How a shopper places an order</h4>
+<div class="flow">
+<div class="flow-meta"><span class="badge">Anyone with the link</span></div>
+<ol>
+<li>They open the link and tap <span class="btn">Add</span> on products.</li>
+<li>They open <b>View cart</b>, check quantities and go on to <b>Checkout</b>.</li>
+<li>They enter <span class="field-label">Your name</span> and <span class="field-label">Phone number</span>, and choose Pickup or Delivery. Delivery asks for the address.</li>
+<li>They tap <span class="btn">Place order</span>.</li>
+</ol>
+<p><b>Validation:</b> <i>"please enter a valid phone number"</i>; <i>"please enter the delivery address"</i>. One phone number can place 3 orders in an hour, and an order can have up to 50 different items.</p>
+<p><b>System response:</b> <i>"Order placed!"</i> with <b>Track this order</b>. No stock is held and no bill is made until you <a href="#flow-store-orders">pack the order</a>.</p>
+</div>

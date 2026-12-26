@@ -1,0 +1,26 @@
+<p>Every business has three built-in roles. You can add as many of your own as you need, and cafés and bars start with a few more.</p>
+<div class="table-scroll"><table>
+<thead><tr><th>Role</th><th>What it is for</th></tr></thead>
+<tbody>
+<tr><td><span class="badge owner">Owner</span></td><td>Everything, always. The role can't be limited, and nobody can hand it out in the app. To change the owner, contact RetailFlow support.</td></tr>
+<tr><td><span class="badge manager">Manager</span></td><td>Runs the shop: products, stock, purchases, customers, staff and salaries, accounts, and all reports including profit. Out of the box a manager can't manage logins or roles, change business settings, see the audit log, or force-cancel a stuck stock transfer.</td></tr>
+<tr><td><span class="badge cashier">Cashier</span></td><td>Works the counter: makes and voids sales, takes payments, adds customers, makes quotations, proformas, challans and transfers, applies coupons and loyalty points, and clocks in. Can't see costs, profit or reports. Works at one location.</td></tr>
+</tbody></table></div>
+<h4 class="flow-title">Café and bar starter roles</h4>
+<p>These are made for you in Cafe, Bar and Cafe &amp; Bar businesses. They are ordinary custom roles: edit, rename or delete them as you like. A role that comes with your business type only is marked.</p>
+<div class="table-scroll"><table>
+<thead><tr><th>Role</th><th>What it is for</th><th>Permissions it starts with</th></tr></thead>
+<tbody>
+<tr><td>Waiter</td><td>Takes orders at tables and serves them</td><td>orders.take, orders.track</td></tr>
+<tr><td>Captain</td><td>Senior waiter who can also settle and fix bills</td><td>orders.take, orders.settle, orders.track, orders.merge, orders.void_sent, orders.reassign, orders.comp</td></tr>
+<tr><td>Floor manager</td><td>Runs the floor and its logins. Can create captains and waiters</td><td>users.manage, orders.take, orders.settle, orders.track, orders.merge, orders.reopen, orders.void_sent, orders.reassign, orders.comp, kot.oversee, reports.sales</td></tr>
+<tr><td>Cook</td><td>Makes food from the kitchen board</td><td>kot.view, kot.update, menu.availability, production.record</td></tr>
+<tr><td>Kitchen manager</td><td>Head chef. Can create cooks</td><td>users.manage, kot.view, kot.update, kot.oversee, kot.assign_staff, orders.track, menu.manage, menu.availability, production.record, inventory.adjust, inventory.audit, purchases.view</td></tr>
+<tr><td>Barista (Cafe, Cafe &amp; Bar)</td><td>Makes drinks and takes counter orders</td><td>sales.create, orders.take, orders.settle, kot.view, kot.update, menu.availability, production.record</td></tr>
+<tr><td>Bartender (Bar, Cafe &amp; Bar)</td><td>Makes drinks and takes counter orders</td><td>The same as Barista</td></tr>
+<tr><td>Bar manager (Bar, Cafe &amp; Bar)</td><td>Runs the bar. Can create bartenders and baristas</td><td>users.manage, sales.create, orders.take, orders.settle, kot.view, kot.update, kot.oversee, kot.assign_staff, menu.manage, menu.availability, production.record, purchases.view, inventory.audit</td></tr>
+</tbody></table></div>
+<h4 class="flow-title">Custom roles</h4>
+<p>Need something in between, such as a store keeper who handles stock but not sales? Make a role and switch on only what it needs. You can also adjust what Manager and Cashier can do in your business. See <a href="#flow-users">the steps</a>.</p>
+<p>A cashier can also work as a waiter, and a waiter as a cashier, in a café or bar. That person then has both roles' access.</p>
+<div class="callout tip"><span class="callout-title">People who only clock in</span>Someone who never uses the app doesn't need a login. Add them under <a href="#mod-staff">Staff</a> and give them a kiosk PIN, or <a href="#mod-staff-page">their own page on their phone</a>.</div>

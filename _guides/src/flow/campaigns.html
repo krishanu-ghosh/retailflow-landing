@@ -1,0 +1,24 @@
+<h4 class="flow-title">Creating or editing a customer segment</h4>
+<div class="flow">
+<div class="flow-meta"><span class="badge perm">Requires: campaigns.manage</span></div>
+<ol>
+<li>Go to <b>Campaigns</b>, open the <b>Customer segments</b> tab and click <span class="btn">+ New segment</span>, or <span class="btn secondary">Edit</span> on an existing one.</li>
+<li>Enter a <span class="field-label">Name</span>, for example "Big spenders".</li>
+<li>Fill in the rules you need and leave the rest empty.</li>
+<li>Check the count of matching customers, then click <span class="btn">Save</span>.</li>
+</ol>
+<p><b>Validation:</b> <i>"Segment name is required"</i>; <i>"Enter both the minimum spend and the number of days, or neither"</i>.</p>
+<p><b>System response:</b> <i>"Segment created"</i> or <i>"Segment updated"</i>. Campaigns that use the segment follow the new rules.</p>
+</div>
+<h4 class="flow-title">Creating or editing a campaign</h4>
+<div class="flow">
+<div class="flow-meta"><span class="badge perm">Requires: campaigns.manage</span></div>
+<ol>
+<li>On the <b>Campaigns</b> tab click <span class="btn">+ New campaign</span>. If you have no segment yet, you are taken to make one first.</li>
+<li>Enter the <span class="field-label">Name</span> (up to 200 characters) and choose the <span class="field-label">Customer segment</span>.</li>
+<li>Set <span class="field-label">Scheduled for (optional)</span> as a note to yourself, and the <span class="field-label">Status</span>.</li>
+<li>Click <span class="btn">Save</span>.</li>
+</ol>
+<p><b>Validation:</b> <i>"Campaign name is required"</i>; <i>"Pick a customer segment"</i>.</p>
+<p><b>System response:</b> <i>"Campaign created"</i> or <i>"Campaign updated"</i>. No message goes to anyone, now or at the scheduled time.</p>
+</div>

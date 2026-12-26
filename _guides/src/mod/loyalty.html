@@ -1,0 +1,28 @@
+<p><b>Module overview.</b> Loyalty points reward customers who come back. They earn points on what they spend and use them as a discount later. The programme is off until you turn it on, and it may be locked on your plan. There is no separate loyalty page: you set it up in Settings, and points are earned and used while billing.</p>
+<p><b>UI tour.</b> The rules are on the <b>Loyalty program</b> card in <a href="#mod-settings">Settings</a>, in the Business section. A customer's balance is on their <b>Customer Details</b> tab as <b>Loyalty points balance</b>, and on the payment screen when you bill them.</p>
+<div class="table-scroll"><table>
+<thead><tr><th>Setting</th><th>What it does</th><th>To begin with</th></tr></thead>
+<tbody>
+<tr><td><b>Enable loyalty points</b></td><td>Turns earning and using points on or off.</td><td>Off</td></tr>
+<tr><td><b>Points per ₹100 spent</b></td><td>Points earned on the bill's final total. Rounded down: at 3 points per ₹100, a ₹149 bill earns 4.</td><td>0, so nothing is earned until you set it</td></tr>
+<tr><td><b>Minimum sale to earn (₹)</b></td><td>Smaller bills earn nothing. 0 means every bill earns.</td><td>0</td></tr>
+<tr><td><b>Redemption value (paise per point)</b></td><td>What a point is worth. 100 paise is ₹1.</td><td>100</td></tr>
+<tr><td><b>Points expiry (months, 0 = never)</b></td><td>How long points last after they are earned. 0 means they never expire.</td><td>0</td></tr>
+</tbody></table></div>
+<h4 class="flow-title">How points expire</h4>
+<ul class="feature-list">
+<li><b>Each batch has its own age</b> — points earned on 10 January with 6 months set stop working on 10 July.</li>
+<li><b>Oldest first</b> — a customer always spends their oldest points before newer ones.</li>
+<li><b>Refunds and voids</b> — points given back keep their original date, so they don't get a fresh start.</li>
+</ul>
+<div class="callout warn"><span class="callout-title">A change covers old points too</span><p>Setting or shortening the months applies at once to points customers already have, so older points can stop working the same day. Tell your customers first. Setting it back to 0 or to more months brings unspent points back.</p></div>
+<p><b>Micro-features:</b></p>
+<ul class="feature-list">
+<li><b>Saved customers only</b> — a walk-in bill earns nothing. Choose the customer before you take payment.</li>
+<li><b>Points are a discount</b> — they lower the bill and can't be worth more than the bill. They count with line discounts and coupons towards your maximum discount, so a large use may need a manager's approval.</li>
+<li><b>Refunds and voids</b> — earned points are taken back and used points are returned, in proportion to what was refunded.</li>
+<li><b>Bills with food and alcohol together</b> — points, coupons and credit notes can't be used on them. See <a href="#mod-drinks">Drinks and alcohol rules</a>.</li>
+<li><b>No manual changes</b> — there is no screen to add or remove points by hand, and no list of a customer's points history.</li>
+<li><b>Turning it off</b> — nobody earns or uses points while it is off. Balances are kept.</li>
+</ul>
+<div class="callout note"><span class="callout-title">Who can do what</span><p>Setting the rules needs <b>loyalty.configure</b> (Owners and Managers by default). Seeing and using points needs <b>loyalty.redeem</b> (Owners, Managers and Cashiers).</p></div>

@@ -1,0 +1,22 @@
+<p><b>Module overview.</b> A proforma invoice is a "bill in advance": it shows a customer exactly what they will pay, usually so they can arrange payment or approval before the goods move. It is not a tax invoice and changes nothing in your stock or accounts until you convert it to a sale. It is under <b>Sales &amp; Billing</b> as <b>Proforma Invoices</b>, for shops only (not cafés and bars), and hidden while you are working in a warehouse.</p>
+<p><b>UI tour.</b> The list has a search box, Status and Date filters and <span class="btn">+ New proforma invoice</span>, 50 to a page. Opening one shows the lines with rate, discount and GST, the totals, and buttons for the PDF, Send and Convert to Sale.</p>
+<div class="table-scroll"><table>
+<thead><tr><th>Status</th><th>What it means</th><th>What you can do next</th></tr></thead>
+<tbody>
+<tr><td><b>Draft</b></td><td>Saved.</td><td>Send, Convert to Sale</td></tr>
+<tr><td><b>Sent</b></td><td>You marked it as given to the customer.</td><td>Convert to Sale</td></tr>
+<tr><td><b>Expired</b></td><td>Its valid-until date passed before it was converted.</td><td>Nothing. Make a new one.</td></tr>
+<tr><td><b>Converted</b></td><td>It became a sale.</td><td>Open the sale</td></tr>
+</tbody></table></div>
+<p><b>Micro-features:</b></p>
+<ul class="feature-list">
+<li><b>Numbering</b> — the next number for the year, like PROF-2026-000001.</li>
+<li><b>No acceptance step</b> — unlike a <a href="#mod-quotations">quotation</a>, a proforma can be converted straight from Draft or Sent.</li>
+<li><b>Send only marks it</b> — <span class="btn secondary">Send</span> changes the status to Sent. It doesn't open WhatsApp or email anyone. Download the PDF and share it yourself.</li>
+<li><b>No editing or cancelling</b> — once saved, a proforma can't be changed, cancelled or deleted. Make a new one with the right details; an old one with a valid-until date expires by itself.</li>
+<li><b>Automatic expiry</b> — about once a day, drafts and sent proformas past their date become Expired. Without a date they stay open.</li>
+<li><b>Prices</b> — the rate is the product's current selling price. Give a line discount in ₹ or % to charge less.</li>
+<li><b>Export</b> — tick rows and choose <span class="btn secondary">Export CSV</span>.</li>
+</ul>
+<div class="callout note"><span class="callout-title">Taking an advance against a proforma</span><p>A proforma can't hold a payment. If a saved customer pays early, record it with <b>Collect payment</b> on the customer as an amount not linked to an invoice. It stays as their credit and can be used when the sale is made. See <a href="#flow-customers">Customer flows</a>.</p></div>
+<div class="callout note"><span class="callout-title">Who can do what</span><p>By default Owners, Managers and Cashiers can view and create proformas. The Send and Convert buttons need <b>proforma.update</b>, which only Owners and Managers have.</p></div>

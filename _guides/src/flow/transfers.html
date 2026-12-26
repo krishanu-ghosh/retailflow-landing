@@ -1,0 +1,65 @@
+<h4 class="flow-title">Creating a transfer</h4>
+<div class="flow">
+  <div class="flow-meta"><span class="badge perm">Requires: stock_transfers.create</span></div>
+  <ol>
+    <li>Open <b>Stock Transfers</b> and click <span class="btn">+ New transfer</span>.</li>
+    <li>Choose the <span class="field-label">Source location</span> and <span class="field-label">Destination location</span>. Set a date and notes if you like.</li>
+    <li>Search for a product, then pick the batch to send from. Only batches in stock at the source are listed.</li>
+    <li>Enter the quantity. Add more products the same way.</li>
+    <li>Click <span class="btn">Create Stock Transfer</span>.</li>
+  </ol>
+  <p><b>Validation:</b> The two locations must differ, at least one item is needed, and you can't send more than the batch holds. Changing the source clears the items.</p>
+  <p><b>System response:</b> A Draft is saved with its own number. No stock moves yet.</p>
+</div>
+
+<h4 class="flow-title">Dispatching</h4>
+<div class="flow">
+  <div class="flow-meta"><span class="badge perm">Requires: stock_transfers.update</span></div>
+  <ol>
+    <li>Open the draft and check it against the goods you're sending.</li>
+    <li>Click <span class="btn">Dispatch</span>.</li>
+  </ol>
+  <p><b>Validation:</b> Every batch must still hold enough. If some was sold since, cancel this draft and create a new one.</p>
+  <p><b>System response:</b> Stock is taken off the source at once.</p>
+</div>
+
+<h4 class="flow-title">Receiving</h4>
+<div class="flow">
+  <div class="flow-meta"><span class="badge perm">Requires: stock_transfers.update</span></div>
+  <ol>
+    <li>Count the goods that arrived.</li>
+    <li>Open the transfer and click <span class="btn">Receive</span>.</li>
+  </ol>
+  <p><b>System response:</b> The full quantity is added at the destination, in new batches. There is no undo.</p>
+</div>
+
+<h4 class="flow-title">When goods arrive short or damaged</h4>
+<div class="flow">
+  <div class="flow-meta"><span class="badge perm">Requires: stock_transfers.update</span> <span class="badge perm">Adjustment: inventory.adjust</span></div>
+  <ol>
+    <li>Receive the transfer as it is.</li>
+    <li>On <b>Products</b>, open the item's <b>Stock</b> and choose the new TRF- batch.</li>
+    <li>Remove the missing or damaged quantity, with a reason such as "Short on transfer" and the transfer number.</li>
+  </ol>
+  <p><b>System response:</b> The loss is recorded at the destination and stays in the product's activity.</p>
+</div>
+
+<h4 class="flow-title">Cancelling a draft</h4>
+<div class="flow">
+  <div class="flow-meta"><span class="badge perm">Requires: stock_transfers.update</span></div>
+  <ol>
+    <li>Open the draft and click <b>Cancel</b> (<b>Cancel transfer</b> on a phone). It isn't asked twice.</li>
+  </ol>
+  <p><b>System response:</b> The transfer is Cancelled. Stock was never touched.</p>
+</div>
+
+<h4 class="flow-title">Force-cancelling a dispatched transfer</h4>
+<div class="flow">
+  <div class="flow-meta"><span class="badge perm">Requires: stock_transfers.force</span></div>
+  <ol>
+    <li>First make sure the goods never left, or have come back.</li>
+    <li>Open the transfer, click <span class="btn danger">Force cancel</span> and confirm.</li>
+  </ol>
+  <p><b>System response:</b> The stock goes back to the batches it came from. The destination gets nothing.</p>
+</div>
+<div class="callout note"><span class="callout-title">Closing a location</span>You can't deactivate a location while a transfer to or from it is on the way. Receive or force-cancel it first.</div>

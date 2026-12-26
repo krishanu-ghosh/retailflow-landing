@@ -1,0 +1,24 @@
+<p><b>Module overview.</b> Online Orders is the inbox for orders placed on your <a href="#mod-storefront">online store</a>. Each one waits for you to accept it, then moves through packing to pickup or delivery. The bill and the stock change happen when you pack, not when the order arrives.</p>
+<p><b>UI tour.</b> Orders are cards in tabs: <b>Pending</b>, <b>Accepted</b>, <b>Packed</b>, <b>Completed</b>, <b>Rejected &amp; cancelled</b> and <b>All</b>, each with a count. A card shows the shopper's name and phone, how long ago it came, Pickup or Delivery, the first 3 items, notes and the total. The button for the next step is on the card. Click the card for the address and full details.</p>
+<div class="table-scroll"><table>
+<thead><tr><th>Status</th><th>What it means</th><th>Stock and money</th><th>Next step</th></tr></thead>
+<tbody>
+<tr><td><b>Pending</b></td><td>New, waiting for you.</td><td>Nothing changes</td><td>Accept or Reject</td></tr>
+<tr><td><b>Accepted</b></td><td>You will supply it. The shopper is linked to a saved customer.</td><td>Nothing changes; stock isn't held</td><td>Order is packed, or Cancel</td></tr>
+<tr><td><b>Packed</b></td><td>Ready to hand over.</td><td>A sale on credit is made and stock goes down</td><td>Mark picked up or Mark delivered; Cancel while money is due</td></tr>
+<tr><td><b>Picked up</b> / <b>Delivered</b></td><td>The shopper has it. Final.</td><td>No change; collect any money still due</td><td>View sale</td></tr>
+<tr><td><b>Rejected</b></td><td>You turned it down. Final.</td><td>None</td><td>None</td></tr>
+<tr><td><b>Cancelled</b></td><td>Stopped after you accepted it. Final.</td><td>If it was packed, the sale is voided and stock returns</td><td>None</td></tr>
+</tbody></table></div>
+<p><b>Micro-features:</b></p>
+<ul class="feature-list">
+<li><b>New order alerts</b> — while RetailFlow is open you get a message, <i>"New order from …"</i>, with <b>View</b>, and the bell lists it. It checks about every 30 seconds. The menu shows a count of pending orders. On a phone it also makes a sound and buzzes, if Sound alerts are on in your account.</li>
+<li><b>Alerts when the app is closed</b> — turn on <b>Notifications on this phone</b> from the bell or your account settings, where your system offers it. The alert shows only the amount, never a name or number. See <a href="#mod-phone">RetailFlow on a Phone</a>.</li>
+<li><b>Customer made for you</b> — accepting matches the phone number to a saved customer, or adds a new one.</li>
+<li><b>Price</b> — the card shows the prices the shopper saw. The sale is priced from your stock when you pack, so it can differ. You are warned if a product's price has changed.</li>
+<li><b>Which location</b> — stock comes from the location where the person packing is working.</li>
+<li><b>Search and filters</b> — search by shopper name or phone, and filter by Pickup or Delivery and by date.</li>
+<li><b>Last 30 days line</b> — shows accepted, rejected and accept rate. Orders you have since packed or handed over still count as accepted.</li>
+</ul>
+<div class="callout warn"><span class="callout-title">The shopper isn't told</span><p>RetailFlow sends the shopper no message when you accept, reject, pack or cancel. They see it only if they open their order's status page. Call them, above all when you reject or cancel.</p></div>
+<div class="callout note"><span class="callout-title">Who can do what</span><p>Everything here needs <b>storefront.manage_orders</b> (Owners and Managers by default) and a plan with the online store.</p></div>

@@ -1,0 +1,54 @@
+<p><b>What it is:</b> screens that replace paper kitchen tickets. When an order is placed, each item goes to the <b>station</b> that makes it, such as Kitchen, Bar or Coffee counter. A ticket, often called a <b>KOT</b> (kitchen order ticket), shows what to make. It is for Cafe, Bar and Cafe &amp; Bar businesses.</p>
+<div class="callout note"><span class="callout-title">Tickets are on screen only</span>The app doesn't print kitchen tickets. Put a tablet, phone or computer at each station.</div>
+<h4 class="flow-title">The screens</h4>
+<div class="table-scroll"><table><thead><tr><th>Screen</th><th>For</th><th>Permission</th></tr></thead><tbody>
+<tr><td>Kitchen board</td><td>Cooks and baristas, at one or more stations</td><td>kot.view to see, kot.update to act</td></tr>
+<tr><td>Kitchen overview</td><td>Whoever runs the kitchen or floor</td><td>kot.oversee</td></tr>
+<tr><td>Token screen</td><td>Guests waiting at the counter</td><td>Opened from the Kitchen board</td></tr>
+</tbody></table></div>
+<h4 class="flow-title">Stations</h4>
+<p>New cafes and bars start with a <b>Kitchen</b> station. Cafes also get <b>Coffee counter</b>, and bars get <b>Bar</b>. You can rename them and add more in <b>Settings → Tables &amp; kitchen</b>, separately for each location.</p>
+<ul class="feature-list">
+  <li><b>Default station</b> — Gets every menu item that has no rule of its own. There must always be one.</li>
+  <li><b>Target minutes</b> — How long an item should take. A ticket turns amber at 70% of it and red, marked <b>Late</b>, when it is reached. With no target, a ticket is late after 15 minutes.</li>
+  <li><b>Pickup alert after (min)</b> — How long ready food may wait before it is flagged as <b>Pickup waiting</b>. Starts at 3.</li>
+  <li><b>Where items are made</b> — A station for each category, with exceptions for single items. <b>No ticket (handed over)</b> is for things nobody has to make.</li>
+</ul>
+<h4 class="flow-title">Who works at a station</h4>
+<div class="table-scroll"><table><thead><tr><th>Access</th><th>What it allows</th></tr></thead><tbody>
+<tr><td>Works here</td><td>Sees and works the station's tickets</td></tr>
+<tr><td>Oversees</td><td>As above, plus the station on Kitchen overview. Needs a login</td></tr>
+<tr><td>Picks up (ready only)</td><td>Sees only what is ready to collect</td></tr>
+</tbody></table></div>
+<p>Everyone on your staff list can be added, even without a login (<b>No login</b>). They can then be named as the cook.</p>
+<h4 class="flow-title">Ticket stages</h4>
+<div class="table-scroll"><table><thead><tr><th>Stage</th><th>Meaning</th></tr></thead><tbody>
+<tr><td>Queued</td><td>Sent, not started. On the overview it is called <b>Pending</b>, and a guest sees "Sent to the kitchen"</td></tr>
+<tr><td>Preparing</td><td>Someone tapped <b>Start</b>. Ingredients leave stock at this moment. A phone calls it <b>Cooking</b></td></tr>
+<tr><td>Ready</td><td>Waiting to be served or collected</td></tr>
+<tr><td>Served / Collected</td><td>Done; it leaves the board</td></tr>
+</tbody></table></div>
+<h4 class="flow-title">UI tour: Kitchen board</h4>
+<ul class="feature-list">
+  <li><b>Station tabs</b> — <b>All my stations</b> or one at a time. A phone shows one station and one stage at a time.</li>
+  <li><b>Counters</b> — Tickets, Queued, Preparing, Ready and Late.</li>
+  <li><b>Ticket</b> — Table or token, minutes waiting, order type, ticket number, station, waiter, "2 of 5 ready", and <b>Paid</b> if the guest has already paid.</li>
+  <li><b>Changed and Remake strips</b> — Show that an item was changed or is being made again.</li>
+  <li><b>Item lines</b> — Size, choices, notes, <b>Parcel</b> and the cook.</li>
+  <li><b>All day</b> — "Still to make, every ticket together": total quantities, so you can cook in batches. A phone shows it under the <b>Queued</b> stage, for one station.</li>
+  <li><b>Sound</b> — A short sound for new tickets. It is on by default for each user on each device; turn it off in <b>Settings → My account</b>. The same switch covers guest requests on Open bills. After opening the board, tap once so the browser allows sound.</li>
+  <li><b>Sleep notice</b> — Appears if the app can't keep the screen awake. Set the device's screen timeout to Never.</li>
+</ul>
+<p>The board checks for tickets every 5 seconds, or every 15 when it's in the background. A locked phone gets no alert, so keep the board open.</p>
+<h4 class="flow-title">UI tour: Kitchen overview</h4>
+<ul class="feature-list">
+  <li><b>Station columns</b> — Pending, Preparing and Ready for pickup, for every station you oversee.</li>
+  <li><b>Waiter filter</b> — Shows one waiter's orders, or <b>Everyone</b>.</li>
+  <li><b>Station screen offline</b> — A warning that a station's board hasn't checked for tickets in 2 minutes. Look at the device or its internet.</li>
+  <li><b>Sound</b> — Beeps when an item becomes late.</li>
+</ul>
+<h4 class="flow-title">UI tour: Token screen</h4>
+<p>A big display with <b>Preparing</b> and <b>Ready to collect</b>, showing only numbers, never names or items. A number is ready when everything in that order is ready. It leaves when the order is marked Collected, or after 20 minutes. New ready numbers flash, with a chime if you turn it on. A public link opens the same display on a TV with no login.</p>
+<h4 class="flow-title">Paid tickets</h4>
+<p>Counter orders are often paid before they're made. Those tickets carry a <b>Paid</b> mark and stay until the food is collected or someone clears them. Paid tickets left over from an earlier business day are removed by themselves.</p>
+<div class="callout note"><span class="callout-title">Finding it in Settings</span><b>Tables &amp; kitchen</b> is in the Settings section named after your business: <b>Cafe</b>, <b>Bar</b> or <b>Cafe &amp; bar</b>.</div>

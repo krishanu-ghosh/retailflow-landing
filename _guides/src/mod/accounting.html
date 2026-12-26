@@ -1,0 +1,69 @@
+<p><b>Module overview.</b> Accounting turns your daily work into formal books: a list of accounts, journal entries, a profit and loss statement and a balance sheet. It works in two ways. In <b>simple mode</b>, where every business starts, the statements are worked out from your sales, purchases and expenses. In <b>double-entry mode</b>, every transaction is posted to two or more accounts so that debits equal credits, which is how accountants keep books. Moving to double-entry is optional.</p>
+<p><b>UI tour.</b> Open <b>Finance → Accounting</b>. There are four tabs: <b>Chart of Accounts</b>, <b>Journal Entries</b>, <b>Profit &amp; Loss</b> and <b>Balance Sheet</b>. A badge shows <b>Simple mode</b> or <b>Double-entry mode</b>. Your plan must include Accounting.</p>
+<div class="table-scroll"><table>
+  <thead><tr><th>To do this</th><th>Permission</th><th>Who has it by default</th></tr></thead>
+  <tbody>
+    <tr><td>Open the page, see its mode, accounts and entries</td><td>accounting.view</td><td>Owner, Manager</td></tr>
+    <tr><td>Opt in, add or edit accounts, post or void entries</td><td>accounting.manage</td><td>Owner, Manager</td></tr>
+    <tr><td>See Profit &amp; Loss and Balance Sheet figures</td><td>reports.profit</td><td>Owner, Manager</td></tr>
+  </tbody>
+</table></div>
+<p><b>Micro-features:</b></p>
+<ul class="feature-list">
+  <li><b>One-step opt in</b> — creates a standard set of accounts and brings in your past sales, purchases, expenses, payments and salaries on their own dates. Your existing records are not changed.</li>
+  <li><b>Automatic posting</b> — after opting in, daily work posts itself. You add manual entries only for things outside the app, such as a loan or depreciation.</li>
+  <li><b>Chart of accounts</b> — search by name or code, and filter by Assets, Liabilities, Equity, Income or Expenses. Accounts marked <b>SYSTEM</b> are used by automatic posting and can't be changed.</li>
+  <li><b>Journal list</b> — shows the date, reference, narration, source (Manual, System or Payroll) and status (Posted or Voided). It lists the latest 50 entries only, and search looks within those. Choose a shorter date range to reach older entries.</li>
+  <li><b>Voiding</b> — a manual entry is never deleted. Voiding posts an equal and opposite entry dated today.</li>
+  <li><b>Profit &amp; Loss</b> — Revenue, COGS (cost of the goods you sold), Gross profit, Expenses and Net profit, with margins and expenses by category.</li>
+  <li><b>Balance Sheet</b> — what you own (assets), what you owe (liabilities) and the owner's share (equity) on the date you choose.</li>
+  <li><b>Whole business</b> — these statements combine all locations. For one location's profit, use the <b>Financial</b> tab in <a href="#mod-reports">Reports</a>.</li>
+</ul>
+<h4 class="flow-title">The standard accounts</h4>
+<div class="table-scroll"><table>
+  <thead><tr><th>Type</th><th>Accounts</th></tr></thead>
+  <tbody>
+    <tr><td>Assets</td><td>1000 Cash &amp; Bank, 1100 Accounts Receivable, 1200 Inventory, 1300 Input Tax Credit. Added when first needed: 1310 GST on Goods Not Received, 1400 Staff Advances.</td></tr>
+    <tr><td>Liabilities</td><td>2000 Accounts Payable, 2100 GST Payable. Added when first needed: 2150 VAT Payable (bars), 2200 Salary Payable, 2210 PF, ESI and Staff Tax Payable.</td></tr>
+    <tr><td>Equity</td><td>3000 Owner's Equity, 3100 Suspense (money whose purpose is not yet clear).</td></tr>
+    <tr><td>Income</td><td>4000 Sales Revenue.</td></tr>
+    <tr><td>Expenses</td><td>5000 Cost of Goods Sold, and one account for each expense category, from 5100 up. Added when first needed: 5050 Wasted Food, 5060 Stock Gain or Loss, 5900 Salary Expense.</td></tr>
+  </tbody>
+</table></div>
+<h4 class="flow-title">What posts by itself in double-entry mode</h4>
+<div class="table-scroll"><table>
+  <thead><tr><th>When this happens</th><th>What the books record</th></tr></thead>
+  <tbody>
+    <tr><td>A sale</td><td>Money received goes to Cash &amp; Bank and any balance to Accounts Receivable, against revenue before tax and the GST or VAT you owe. The cost of the goods moves from Inventory to Cost of Goods Sold.</td></tr>
+    <tr><td>A void, refund or used credit note</td><td>The sale, or the part given back, is reversed. Food already made is charged to Wasted Food.</td></tr>
+    <tr><td>A customer payment, or credit paid back</td><td>Cash &amp; Bank against Accounts Receivable.</td></tr>
+    <tr><td>A purchase</td><td>Inventory rises and you owe the supplier. Its GST waits in GST on Goods Not Received.</td></tr>
+    <tr><td>Goods arrive</td><td>That GST moves to Input Tax Credit.</td></tr>
+    <tr><td>A purchase is returned, closed short or cancelled</td><td>The matching part of the purchase is reversed.</td></tr>
+    <tr><td>A supplier payment or refund</td><td>Accounts Payable against Cash &amp; Bank.</td></tr>
+    <tr><td>Opening stock, opening dues, opening cash, owner deposits and withdrawals</td><td>Owner's Equity.</td></tr>
+    <tr><td>A stock adjustment or stock count difference</td><td>Stock Gain or Loss.</td></tr>
+    <tr><td>Wasted food (cafés and bars)</td><td>Wasted Food.</td></tr>
+    <tr><td>An expense</td><td>Its category's account against Cash &amp; Bank.</td></tr>
+    <tr><td>Salaries, advances, PF, ESI and staff tax</td><td>Salary Expense, Salary Payable, Staff Advances, and PF, ESI and Staff Tax Payable.</td></tr>
+    <tr><td>Cash adjustment for Petty cash or Other, shift over or short</td><td>Suspense. Move it to the right account with a manual entry.</td></tr>
+  </tbody>
+</table></div>
+<div class="callout note"><span class="callout-title">Cash and bank are one account</span>Cash, UPI, card and bank transfer all post to <b>Cash &amp; Bank</b>. So taking cash to the bank posts nothing.</div>
+<h4 class="flow-title">Simple mode and double-entry mode compared</h4>
+<div class="table-scroll"><table>
+  <thead><tr><th></th><th>Simple mode</th><th>Double-entry mode</th></tr></thead>
+  <tbody>
+    <tr><td>Profit &amp; Loss</td><td>Worked out from your records, with a note saying so</td><td>Added up from posted entries, including your manual ones</td></tr>
+    <tr><td>Balance Sheet</td><td>An estimate. Equity is simply assets minus liabilities. Cash &amp; Bank is the <a href="#mod-cashbook">Cashbook</a> balance on that date, so it is not your real bank balance. Money owed to you, stock and money you owe are today's figures, even if you pick a past date.</td><td>Added up from posted entries up to the chosen date</td></tr>
+    <tr><td>Accounts and journal entries</td><td>Not available</td><td>Available</td></tr>
+  </tbody>
+</table></div>
+<h4 class="flow-title">What Accounting does not do</h4>
+<ul class="feature-list">
+  <li><b>No trial balance or single-account ledger</b> — neither report exists on this page.</li>
+  <li><b>No period lock</b> — nothing stops an entry being dated in a month you have already filed.</li>
+  <li><b>No export</b> — for your accountant, use the exports and the Tally file in <a href="#mod-reports">Reports</a>.</li>
+  <li><b>No switch back</b> — there is no button to return to simple mode.</li>
+</ul>
+<div class="callout tip"><span class="callout-title">Should you opt in?</span>If you only need profit, dues and tax figures, simple mode with Reports is enough. Opt in when you or your accountant want proper books. Check with your accountant before you use these statements for a loan or a tax return.</div>

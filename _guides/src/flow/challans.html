@@ -1,0 +1,60 @@
+<h4 class="flow-title">Creating a challan without an invoice</h4>
+<div class="flow">
+<div class="flow-meta"><span class="badge perm">Requires: challans.create</span></div>
+<ol>
+<li>Go to <b>Sales &amp; Billing → Delivery Challans</b> and click <span class="btn">+ New challan</span>.</li>
+<li>Choose the <span class="field-label">Customer</span>, or leave <i>No customer (e.g. branch transfer)</i> and type a walk-in name if useful.</li>
+<li>Choose the <span class="field-label">Purpose</span>.</li>
+<li>For a saved customer choose <b>Use a saved address</b> or <b>Deliver to another address</b>. Otherwise fill in <span class="field-label">Delivery address</span> and <span class="field-label">Delivery landmark</span>. You can add a Google Maps link and notes.</li>
+<li>Add products, set quantities and, if you want, the declared value.</li>
+<li>Click <span class="btn">Create Delivery Challan</span>.</li>
+</ol>
+<p><b>Validation:</b> <i>"Delivery address is required"</i> and <i>"Delivery landmark is required"</i> apply to every challan, including branch transfers. At least one item is needed.</p>
+<p><b>System response:</b> The challan is saved as Draft. Stock doesn't change.</p>
+</div>
+<h4 class="flow-title">Creating a challan from an invoice</h4>
+<div class="flow">
+<div class="flow-meta"><span class="badge perm">Requires: challans.create and sales.view</span></div>
+<ol>
+<li>On the new challan form, use <span class="field-label">Create from an existing invoice (optional)</span> and search the invoice number.</li>
+<li>Pick the invoice. Its customer and undelivered items fill in. Click <b>Change / remove</b> to choose another.</li>
+<li>Lower the quantities if you are sending only part. Each line shows how many remain on the invoice.</li>
+<li>Fill in the delivery address and landmark, then click <span class="btn">Create Delivery Challan</span>.</li>
+</ol>
+<p><b>Validation:</b> <i>"This invoice has already been fully delivered"</i>; <i>"This invoice can no longer have a delivery challan created against it"</i> for a voided or fully refunded sale; <i>"requested quantity exceeds what remains undelivered on the invoice"</i>.</p>
+<p><b>System response:</b> A Draft with the purpose Against Invoice, and a <b>View source invoice →</b> link.</p>
+</div>
+<h4 class="flow-title">Dispatching, delivering, returning and cancelling</h4>
+<div class="flow">
+<div class="flow-meta"><span class="badge perm">Requires: challans.update</span></div>
+<ol>
+<li>Open the challan and print the PDF for the delivery person.</li>
+<li>Click <span class="btn secondary">Dispatch</span> when the goods leave.</li>
+<li>Click <span class="btn secondary">Mark Delivered</span> when they arrive, or <span class="btn secondary">Mark Returned</span> if they come back.</li>
+<li>To stop a draft, click <span class="btn secondary">Cancel</span> (<b>Cancel challan</b> on a phone).</li>
+</ol>
+<p><b>Validation:</b> Steps can't be skipped backwards: for example <i>"only a draft delivery challan can be cancelled"</i>. After dispatch, use Mark Returned.</p>
+<p><b>System response:</b> The status changes at once, with no confirmation and no undo. Cancelling a draft made from an invoice frees its quantity for another challan. Marking it returned doesn't.</p>
+</div>
+<h4 class="flow-title">Collecting an advance</h4>
+<div class="flow">
+<div class="flow-meta"><span class="badge perm">Requires: challans.update</span></div>
+<ol>
+<li>On a Draft, Dispatched or Delivered challan for a saved customer, click <span class="btn secondary">Collect Advance</span>.</li>
+<li>Enter the amount, choose Cash, UPI, Card or Bank Transfer, and add notes.</li>
+<li>Click <span class="btn">Collect</span>.</li>
+</ol>
+<p><b>Validation:</b> <i>"an advance payment requires a delivery challan with a registered customer"</i>.</p>
+<p><b>System response:</b> The challan shows <b>Advance collected</b>, the customer's account gains that credit, and cash also goes into the <a href="#mod-cashbook">Cashbook</a>.</p>
+</div>
+<h4 class="flow-title">Turning a challan into a sale</h4>
+<div class="flow">
+<div class="flow-meta"><span class="badge perm">Requires: challans.update</span></div>
+<ol>
+<li>On a Dispatched or Delivered challan, click <span class="btn">Invoice to Sale</span>.</li>
+<li>Enter the amount collected now. Leave 0 to bill it on credit, for saved customers only. For a walk-in enter the full bill amount.</li>
+<li>Choose the payment method and click <span class="btn">Convert to Sale</span>.</li>
+</ol>
+<p><b>Validation:</b> <i>"a customer is required for a credit sale"</i> if a walk-in doesn't pay in full. Stock, the customer's credit limit and your plan's customer credit are checked as in billing.</p>
+<p><b>System response:</b> The invoice is made at today's selling prices, not the declared values. Stock goes down, any advance is used, and the sale opens. The challan becomes Invoiced and can't be changed back; void or refund the sale if needed.</p>
+</div>

@@ -1,0 +1,39 @@
+<h4 class="flow-title">Setting up the programme</h4>
+<div class="flow">
+<div class="flow-meta"><span class="badge perm">Requires: loyalty.configure</span></div>
+<ol>
+<li>Go to <b>Settings → Business</b> and find the <b>Loyalty program</b> card.</li>
+<li>Turn on <b>Enable loyalty points</b>.</li>
+<li>Set <span class="field-label">Points per ₹100 spent</span>, <span class="field-label">Minimum sale to earn (₹)</span> and <span class="field-label">Redemption value (paise per point)</span>.</li>
+<li>Work out the cost: at 2 points per ₹100 and 100 paise a point, you give back ₹2 for every ₹100 spent.</li>
+<li>Click <span class="btn">Save</span>.</li>
+</ol>
+<p><b>Validation:</b> Points and the minimum sale can't be negative. The redemption value must be at least 1 paisa.</p>
+<p><b>System response:</b> <i>"Loyalty program saved"</i>. New bills follow the new rules. Points already earned stay, and are worth the new value.</p>
+</div>
+<h4 class="flow-title">Earning points</h4>
+<div class="flow">
+<div class="flow-meta"><span class="badge perm">Requires: sales.create</span></div>
+<ol>
+<li>Choose the customer on the bill and complete the sale as usual.</li>
+</ol>
+<p><b>System response:</b> Points are added by themselves if the final total reaches your minimum.</p>
+</div>
+<h4 class="flow-title">Using points on a bill</h4>
+<div class="flow">
+<div class="flow-meta"><span class="badge perm">Requires: loyalty.redeem and sales.create</span></div>
+<ol>
+<li>Choose the customer and go to the payment screen. <b>Points available</b> is shown if they have any.</li>
+<li>Click <span class="btn">Redeem max</span> to use the most this bill allows, then lower the number if the customer wants to keep some. The screen shows how much comes off.</li>
+<li>Complete the sale. The full payment steps are in <a href="#flow-pos">Billing flows</a>.</li>
+</ol>
+<p><b>Validation:</b> <i>"customer does not have enough points for this redemption"</i>; <i>"the loyalty points program is not enabled for this business"</i>.</p>
+<p><b>System response:</b> The points leave the balance and appear as a discount on the bill.</p>
+</div>
+<h4 class="flow-title">Checking a customer's points</h4>
+<div class="flow">
+<div class="flow-meta"><span class="badge perm">Requires: customers.manage and loyalty.redeem</span></div>
+<ol>
+<li>Open the customer and look at <b>Loyalty points balance</b> on the <b>Customer Details</b> tab.</li>
+</ol>
+</div>

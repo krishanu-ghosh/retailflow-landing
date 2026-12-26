@@ -1,0 +1,23 @@
+<p><b>Module overview.</b> For anything you make in batches from raw materials: sweets, pickles, packed gift sets, cold brew. You save a recipe once. Each production run then uses up the materials and adds the finished product to stock, with its cost worked out for you.</p>
+<p><b>UI tour.</b> <b>Manufacturing</b> in the sidebar is called <b>Brewing / Prep</b> in cafés and bars. It has three tabs: <b>Bills of Materials</b> (<b>Batch recipes</b> in cafés and bars), <b>Production</b> and <b>Raw Materials</b>. A bill of materials is simply a recipe. You need <code>manufacturing.manage</code> and a plan with manufacturing. The permission <code>production.record</code>, which cooks and baristas have, doesn't open this page by itself. The Raw Materials tab can need a higher plan.</p>
+<div class="callout note"><span class="callout-title">Cafés and bars</span>Use this for things you prepare ahead. For dishes and drinks made when a guest orders, put the recipe on the <a href="#mod-menu">menu item</a> instead.</div>
+<p><b>Micro-features:</b></p>
+<ul class="feature-list">
+  <li><b>Recipes</b> — how much of each raw material goes into one unit of the finished product. A product can have more than one recipe, and an old one can be made Inactive.</li>
+  <li><b>Shelf life</b> — optional, in hours (1 to 87600). Each finished batch gets an expiry date that many hours after you complete it. Expiry is kept by day, so a 6-hour brew normally expires the same day.</li>
+  <li><b>Stock check before completing</b> — Required, Available and Shortfall for each material, at that run's location.</li>
+  <li><b>Actual output</b> — enter what really came out if it differs from the plan. Cost per unit is the materials used divided by the actual output, so a poor yield costs more per unit.</li>
+  <li><b>Wastage</b> — materials spoiled during the run come off stock but aren't added to the product's cost.</li>
+  <li><b>Recipes inside recipes</b> — a finished product can be a material in another recipe, but two recipes can't depend on each other.</li>
+  <li><b>Raw materials list</b> — unit, stock on hand, minimum, how many recipes use each, and selling price.</li>
+</ul>
+<div class="table-scroll">
+<table>
+  <thead><tr><th>Production status</th><th>What it means</th></tr></thead>
+  <tbody>
+    <tr><td>Draft</td><td>Planned. No stock has moved.</td></tr>
+    <tr><td>Completed</td><td>Materials are used up and the finished product is in stock, in a PROD- batch.</td></tr>
+  </tbody>
+</table>
+</div>
+<div class="callout warn"><span class="callout-title">Drafts stay as they are</span>A draft can't be edited, cancelled or deleted. If the quantity is wrong, leave it as Draft and make a new one. Drafts never change stock.</div>

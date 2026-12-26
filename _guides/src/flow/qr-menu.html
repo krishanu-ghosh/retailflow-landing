@@ -1,0 +1,102 @@
+<h4 class="flow-title">Turning on the QR menu</h4>
+<div class="flow">
+  <div class="flow-meta"><span class="badge perm">Requires: settings.manage</span></div>
+  <ol>
+    <li>Go to <b>Settings → QR menu</b>. If you have several outlets, pick the <span class="field-label">Location</span>.</li>
+    <li>Under <b>What guests see</b>, click the setting you want. It saves at once.</li>
+    <li>In a bar, choose whether <b>Guests can order alcohol from the table</b>. This shows only for the two ordering settings.</li>
+  </ol>
+  <p><b>System response:</b> <i>"QR menu is live"</i>. Choosing <b>Off</b> gives <i>"QR menu turned off"</i> and stops every table code and the menu link. Table codes work only if table service is on for that location; the menu link works either way.</p>
+</div>
+
+<h4 class="flow-title">Printing table codes</h4>
+<div class="flow">
+  <div class="flow-meta"><span class="badge perm">Requires: settings.manage</span></div>
+  <ol>
+    <li>Add your tables first. See <a href="#flow-open-bills">Open bills flows</a>.</li>
+    <li>In <b>Settings → QR menu</b>, card <b>Table codes</b>, click <span class="btn secondary">Print codes</span>.</li>
+    <li>Print on A4. Each sheet has four cards with cut lines.</li>
+  </ol>
+  <p><b>System response:</b> Each card has your business name, logo, table name and code, with <b>Scan to order</b> or <b>Scan for the menu</b>. The colour and logo come from your invoice settings. Print again if you change between showing the menu and taking orders, so the wording matches.</p>
+</div>
+
+<h4 class="flow-title">Previewing what guests see</h4>
+<div class="flow">
+  <div class="flow-meta"><span class="badge perm">Requires: settings.manage</span></div>
+  <ol>
+    <li>Click the preview button under a table's code, or <span class="btn secondary">Preview</span> on the <b>Menu link</b> card.</li>
+  </ol>
+  <p><b>System response:</b> The guest page opens in a new tab. A preview of a table's code can send real orders.</p>
+</div>
+
+<h4 class="flow-title">Replacing a table's code</h4>
+<div class="flow">
+  <div class="flow-meta"><span class="badge perm">Requires: settings.manage and tables.manage</span></div>
+  <ol>
+    <li>Click the new-code button under the table and then <span class="btn secondary">Make new code</span>.</li>
+  </ol>
+  <p><b>System response:</b> <i>"New code for T4. Print and replace its sticker."</i> The old sticker stops working at once.</p>
+</div>
+
+<h4 class="flow-title">Sharing the menu link</h4>
+<div class="flow">
+  <div class="flow-meta"><span class="badge perm">Requires: settings.manage</span></div>
+  <ol>
+    <li>On the <b>Menu link</b> card, click <span class="btn secondary">Copy link</span>, or print the code shown there.</li>
+    <li>To stop an old link, click <span class="btn secondary">New link</span> and confirm.</li>
+  </ol>
+  <p><b>System response:</b> The link shows the menu but can't take orders.</p>
+</div>
+
+<h4 class="flow-title">Showing the menu on a TV</h4>
+<div class="flow">
+  <div class="flow-meta"><span class="badge perm">Requires: settings.manage</span></div>
+  <ol>
+    <li>On the <b>Menu display (TV)</b> card, click <span class="btn secondary">Copy link</span> and open it in the TV's browser.</li>
+    <li>Tap or click once for full screen.</li>
+  </ol>
+  <p><b>System response:</b> The menu turns its own pages and keeps up with prices, sold-out items and menu times. If you click <span class="btn secondary">New link</span>, the TV shows "This link has expired" until you open the new one.</p>
+</div>
+
+<h4 class="flow-title">How a guest orders</h4>
+<div class="flow">
+  <ol>
+    <li>The guest scans the table's code with the phone camera.</li>
+    <li>They tap an item, choose a size and options, set the quantity and add a note if needed.</li>
+    <li>They tap <span class="btn secondary">Add · ₹120</span>, and then <b>View order</b>.</li>
+    <li>They can add their name (up to 40 characters) and a note, and tap <span class="btn secondary">Send to staff · ₹240</span>.</li>
+  </ol>
+  <p><b>System response:</b> <i>"Sent. Staff will confirm it shortly."</i> They can follow the order on the same page. Tapping <b>Call waiter</b> or <b>Ask for the bill</b> sends a request without items.</p>
+</div>
+
+<h4 class="flow-title">Accepting a guest's order</h4>
+<div class="flow">
+  <div class="flow-meta"><span class="badge perm">Requires: orders.take</span></div>
+  <ol>
+    <li>On <b>Open bills</b>, find the card under <b>Guest requests</b>. On a phone, open <b>Requests</b>.</li>
+    <li>To change quantities, click <span class="btn secondary">Edit</span> and use − and +. Taking a line to 0 removes it.</li>
+    <li>If the table is free and you're asked, choose the number of guests. If parties share the table, choose whose bill it is.</li>
+    <li>Click <span class="btn">Accept</span> or <span class="btn">Accept edited</span>.</li>
+  </ol>
+  <p><b>System response:</b> <i>"T1: sent to the kitchen"</i>. The items go on the table's bill, or a bill is opened with you as the waiter. Prices are worked out again at this point.</p>
+</div>
+
+<h4 class="flow-title">Rejecting a guest's order</h4>
+<div class="flow">
+  <div class="flow-meta"><span class="badge perm">Requires: orders.take</span></div>
+  <ol>
+    <li>Click <span class="btn secondary">Reject</span>.</li>
+    <li>Tap a quick reason (<b>Sold out</b>, <b>Kitchen is closing</b>, <b>Please ask your server</b>) or type one, up to 200 characters.</li>
+  </ol>
+  <p><b>System response:</b> The guest sees "Not accepted" with your reason.</p>
+</div>
+
+<h4 class="flow-title">Answering a call or bill request</h4>
+<div class="flow">
+  <div class="flow-meta"><span class="badge perm">Requires: orders.take</span></div>
+  <ol>
+    <li>Go to the table, or print its bill.</li>
+    <li>Click <span class="btn">Dismiss</span> on the card.</li>
+  </ol>
+  <p><b>System response:</b> The guest sees "Someone's on the way". Dismissing doesn't print the bill by itself.</p>
+</div>

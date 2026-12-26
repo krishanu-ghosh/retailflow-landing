@@ -1,0 +1,119 @@
+<p><b>Module overview.</b> Reports answers the bigger questions: what sold, what made money, what is stuck on the shelf, how much tax you collected, and who owes you. It reads your existing records and changes nothing. The <a href="#mod-dashboard">Dashboard</a> is for today; Reports is for any period.</p>
+<p><b>UI tour.</b> Open <b>Reports</b> in the sidebar. Each report is a tab, and you see only the tabs your role, plan and business type allow. At the top is a location filter, shown if you have more than one location, and most tabs have their own period picker. On a phone, Reports opens as a list; tap a report to open it, and go back to return to the list. You need <span class="badge perm">reports.sales</span> to open the page at all. Owners and Managers have all the report permissions by default. Cashiers have none. In cafés and bars, Floor Managers have reports.sales.</p>
+
+<h4 class="flow-title">Every tab at a glance</h4>
+<div class="table-scroll"><table>
+  <thead><tr><th>Tab (phone name)</th><th>What it shows</th><th>Permission, besides reports.sales</th><th>Who sees it</th><th>Period</th><th>Download</th></tr></thead>
+  <tbody>
+    <tr><td><b>Overview</b></td><td>Revenue, orders, average order value, growth and revenue by category. Profit cards and profit by category too, if allowed.</td><td>None. Profit figures need reports.profit.</td><td>All</td><td>Month, All time</td><td>CSV</td></tr>
+    <tr><td><b>Food &amp; drink</b></td><td>Eleven café and bar reports, listed below</td><td>Depends on the report</td><td>Café, Bar, Café &amp; Bar</td><td>Today, Yesterday, Last 7 days, This month, Last month, Custom range (up to 366 days)</td><td>CSV</td></tr>
+    <tr><td><b>Inventory</b></td><td>Low stock, reorder suggestions, dead stock, expiring batches, stock value</td><td>reports.inventory</td><td>All. No dead stock list for cafés and bars.</td><td>As of now</td><td>CSV for each list</td></tr>
+    <tr><td><b>Rankings</b></td><td>Top customers, top suppliers, ABC analysis, fast-moving products</td><td>None. Suppliers and fast-moving need reports.inventory.</td><td>All. No ABC for cafés and bars.</td><td>Month, All time</td><td>CSV for each list</td></tr>
+    <tr><td><b>Sales</b> (Sales by product)</td><td>Quantity and revenue for each product</td><td>None</td><td>All</td><td>Day, Range</td><td>CSV</td></tr>
+    <tr><td><b>Purchase</b> (Purchases by product)</td><td>What suppliers delivered and what it cost</td><td>purchases.view</td><td>All</td><td>Day, Range, All time</td><td>CSV</td></tr>
+    <tr><td><b>Financial</b> (Financial summary)</td><td>Profit, Cashbook balance, money owed to you and by you</td><td>reports.profit</td><td>All</td><td>Day, Range, Month, All time</td><td>CSV</td></tr>
+    <tr><td><b>Tax</b></td><td>GST on sales and purchases by rate, CGST, SGST and IGST, HSN summary, TDS and TCS</td><td>reports.profit</td><td>All</td><td>Day, Range, All time</td><td>One CSV with every section</td></tr>
+    <tr><td><b>Labour</b> (Labour cost)</td><td>Piece work and contract worker cost</td><td>staff.payroll and staff.manage</td><td>Only if piece work or contract workers are on in Staff settings</td><td>Range, Month (up to 400 days)</td><td>None</td></tr>
+    <tr><td><b>Aging</b></td><td>Who owes you and whom you owe, by age of the bill</td><td>sales.view for customers, purchases.view for suppliers</td><td>All</td><td>As of now, whole business</td><td>CSV for each table</td></tr>
+    <tr><td><b>Exports</b></td><td>Ready-made files and the Tally file</td><td>reports.inventory. Some files need reports.profit.</td><td>All</td><td>Day, Range, Month, All time</td><td>CSV, Excel, Tally XML</td></tr>
+  </tbody>
+</table></div>
+<div class="callout note"><span class="callout-title">Plan-locked reports</span>Reorder, dead stock, expiring batches, stock value, fast and slow-moving products, TDS and TCS, Aging, and the files on the Exports tab need a plan with <b>Advanced Reports &amp; Exports</b>. <!--business-->See <a href="#mod-subscription">Subscription</a> or contact RetailFlow support.<!--/business--><!--manual-->The plan can include the feature, or it can be opened for one business. See <a href="#mod-platform">the admin console</a>.<!--/manual--></div>
+
+<p><b>Micro-features:</b></p>
+<ul class="feature-list">
+  <li><b>Growth</b> — compares revenue with the period of the same length just before. If that period had no sales, growth shows 100%.</li>
+  <li><b>Revenue &amp; profit by category</b> — bar or pie chart, with a table. The pie shows the top seven categories and groups the rest as Other.</li>
+  <li><b>Remembered periods</b> — each tab keeps its own period while you switch tabs, and a copied link keeps it too.</li>
+  <li><b>Location filter</b> — works on every tab except Aging. TDS and TCS, cash position and outstanding balances always cover the whole business.</li>
+  <li><b>Logins limited to certain locations</b> — if no location is picked, reports show only the location the person is working at.</li>
+  <li><b>Export CSV</b> — downloads what is on screen. CSV files open in Excel or Google Sheets.</li>
+  <li><b>Remind</b> — on Aging, sends a customer a WhatsApp reminder about their dues.</li>
+</ul>
+
+<h4 class="flow-title">Inventory lists</h4>
+<div class="table-scroll"><table>
+  <thead><tr><th>List</th><th>How a product gets there</th></tr></thead>
+  <tbody>
+    <tr><td>Low stock</td><td>Its stock is below its own minimum, or below the low-stock threshold in Settings if it has none.</td></tr>
+    <tr><td>Reorder suggestions</td><td>Average daily sales over the last 30 days × (supplier lead time + safety stock days) − current stock, rounded up. Lead time starts at 7 days and safety stock at 3.</td></tr>
+    <tr><td>Dead stock</td><td>It is in stock but has not sold for the number of days in your settings, 90 to start with. “Never” means it has never sold.</td></tr>
+    <tr><td>Expiring &amp; expired batches</td><td>A batch with stock left that has expired or will soon, within your expiry warning days (40 to start with).</td></tr>
+    <tr><td>Inventory valuation</td><td>Stock at cost. The screen lists the top 50 products; the CSV has all of them.</td></tr>
+  </tbody>
+</table></div>
+<p>Change these day counts in <a href="#mod-settings">Settings</a>, under Inventory.</p>
+
+<h4 class="flow-title">Rankings</h4>
+<ul class="feature-list">
+  <li><b>Top customers</b> and <b>Top suppliers</b> — the ten largest by revenue and by purchase value.</li>
+  <li><b>ABC analysis</b> — sorts products by revenue. <b>A</b> products bring in the first 80%, <b>B</b> the next 15% and <b>C</b> the rest. Never run out of A products.</li>
+  <li><b>Fast-moving products</b> — the ten that sold the most units.</li>
+  <li><b>Slow-moving</b> — products that sold only 1 to 5 units in the period. This one is a file on the Exports tab.</li>
+</ul>
+
+<h4 class="flow-title">Food &amp; drink reports</h4>
+<div class="table-scroll"><table>
+  <thead><tr><th>Report</th><th>What it tells you</th><th>Permission</th></tr></thead>
+  <tbody>
+    <tr><td><b>Item sales &amp; food cost</b></td><td>What sold, what it cost to make and the cost %, by item or by category. A cost above 35% is red. Also shows menu against packaged sales, and the cost of comps (free items) and staff meals.</td><td>reports.profit</td></tr>
+    <tr><td><b>Sales by hour</b></td><td>A grid of days and hours showing when you are busy, with bills, average bill and busiest hour.</td><td>reports.sales</td></tr>
+    <tr><td><b>Modifiers</b></td><td>How often each add-on or swap is chosen and the extra money it brings.</td><td>reports.sales</td></tr>
+    <tr><td><b>Offers &amp; happy hours</b></td><td>The discount each offer gave, by hour, and the sales on it. Margin and <b>Below cost</b> show only with reports.profit.</td><td>reports.sales</td></tr>
+    <tr><td><b>Last-call tab loading</b></td><td>Offer items added to open bills in the last minutes of a happy hour, who added them, and how long until they were served. The minutes come from your last-call setting. At most 500 items are listed.</td><td>reports.sales</td></tr>
+    <tr><td><b>Kitchen timings</b></td><td>Wait to start, prep time and pickup wait, by station, hour or waiter. “p90” means 9 in 10 items were at or under that time.</td><td>reports.sales</td></tr>
+    <tr><td><b>Bills &amp; walk-outs</b></td><td>Time from opening a bill to payment, bills left unpaid and cancelled bills.</td><td>reports.sales</td></tr>
+    <tr><td><b>Ingredient usage</b></td><td>What recipes used, what was used before it was in stock, and what was wasted.</td><td>reports.inventory</td></tr>
+    <tr><td><b>Variance</b></td><td>Recipe usage against completed <a href="#mod-audits">stock counts</a>. Stock that keeps going missing points to over-pouring, unrecorded waste or theft.</td><td>reports.inventory</td></tr>
+    <tr><td><b>Shortfalls</b></td><td>Ingredients sold before they were in stock, and the cost difference once settled. See <a href="#mod-shortfalls">Shortfalls</a>.</td><td>reports.inventory</td></tr>
+    <tr><td><b>VAT register</b></td><td>Every liquor invoice on the VAT series, with VAT by rate after refunds. Shown only to bars.</td><td>reports.sales</td></tr>
+  </tbody>
+</table></div>
+<p>These reports follow your business day. If your day starts at 4 am, a bill at 1:30 am counts for the night before. The VAT register is the exception and uses the invoice date. Amounts are before tax and after refunds. Item, category and offer figures leave out coupons, points and extra charges, because those belong to the whole bill.</p>
+
+<h4 class="flow-title">How profit is worked out</h4>
+<div class="table-scroll"><table>
+  <thead><tr><th>Figure</th><th>What counts</th></tr></thead>
+  <tbody>
+    <tr><td>Revenue</td><td>Bills after discounts, coupons and points, with extra charges, but without tax. Credit sales count on the bill date, paid or not.</td></tr>
+    <tr><td>Refunds</td><td>A part refund lowers the figures of the <b>original sale's day</b>, not the day you refunded. A voided or fully refunded bill drops out completely.</td></tr>
+    <tr><td>Credit notes</td><td>Lower revenue on the day the credit note is used.</td></tr>
+    <tr><td>COGS</td><td>The cost of the units the customer kept, at the cost when they were sold. A later price change does not alter it.</td></tr>
+    <tr><td>Gross profit</td><td>Revenue minus COGS.</td></tr>
+    <tr><td>Expenses</td><td>Everything in <a href="#mod-expenses">Expenses</a> by expense date, plus wasted food and stock lost in adjustments and counts, less stock found.</td></tr>
+    <tr><td>Salaries</td><td>Count as an expense on the last day of the period worked, whenever they are paid. An advance is not a cost by itself.</td></tr>
+    <tr><td>Net profit</td><td>Gross profit minus expenses. Income tax, loans and equipment wear are not included unless you enter them.</td></tr>
+  </tbody>
+</table></div>
+<p>Because of the refund rule, last month's figures can change after the month ends. Product and category totals may also differ a little from Revenue, since they leave out whole-bill items such as extra charges. If you filter by location, only expenses tagged with that location count.</p>
+
+<h4 class="flow-title">GST in the Tax tab</h4>
+<ul class="feature-list">
+  <li><b>Output tax (sales)</b> — GST you collected, including on taxed extra charges, less refunds.</li>
+  <li><b>Input tax (purchases)</b> — GST on goods, counted from the day they <b>arrived</b>, less returns. Purchases still on the way are left out, and so is GST on expenses.</li>
+  <li><b>Net tax payable</b> or <b>Net ITC balance</b> — output minus input. ITC is input tax credit: GST you paid that you may be able to set off.</li>
+  <li><b>Sales tax by kind</b> — CGST and SGST for sales in your state, IGST for sales to other states. Use it for GSTR-3B.</li>
+  <li><b>HSN-wise summary (GSTR-1)</b> — sales by HSN code and rate. Items without an HSN code are left out, and a warning counts them.</li>
+  <li><b>TDS withheld, by supplier</b> and <b>TCS collected, by customer</b> — shown only if there are any.</li>
+  <li><b>Liquor VAT</b> — not GST, so it is not here. Use the VAT register.</li>
+</ul>
+<div class="callout warn"><span class="callout-title">RetailFlow does not file returns</span>These are working figures for you and your accountant. There is no complete GSTR-1 or GSTR-3B file for the GST portal. Whether you can claim a credit depends on the law and your supplier's filing, so check with your accountant.</div>
+
+<h4 class="flow-title">Aging</h4>
+<p>Unpaid bills are grouped by age: 0–30, 31–60, 61–90 and 90+ days. Age is counted from the <b>bill date</b>, not from a due date. The cards show <b>Total receivable</b>, <b>Total payable</b>, <b>Credit &amp; advance balances</b> and <b>90+ days overdue</b>. A customer in credit has a <b>Credit balance</b> badge and a supplier you paid early has <b>Advance paid</b>. The tables add up bills only. Opening balances and manual adjustments are not included, so a party's statement can show a different total.</p>
+
+<h4 class="flow-title">Files on the Exports tab</h4>
+<div class="table-scroll"><table>
+  <thead><tr><th>File (CSV or Excel)</th><th>Uses the period?</th><th>Permission, besides reports.inventory</th></tr></thead>
+  <tbody>
+    <tr><td>Low stock, Reorder, Expiring &amp; expired batches, Inventory valuation</td><td>No, as of now</td><td>None</td></tr>
+    <tr><td>Dead stock (not cafés and bars)</td><td>No, as of now</td><td>None</td></tr>
+    <tr><td>Fast-moving</td><td>Yes</td><td>reports.profit</td></tr>
+    <tr><td>Slow-moving (not cafés and bars)</td><td>Yes</td><td>reports.profit</td></tr>
+    <tr><td>ABC analysis (not cafés and bars), Sales, Top suppliers</td><td>Yes</td><td>None</td></tr>
+    <tr><td>Category performance, Top customers</td><td>Yes</td><td>reports.profit</td></tr>
+    <tr><td>Tax summary, HSN-wise summary (GSTR-1)</td><td>Yes</td><td>reports.profit</td></tr>
+    <tr><td>Tally export (XML)</td><td>Yes</td><td>reports.profit</td></tr>
+  </tbody>
+</table></div>
+<p>Files that need reports.profit are listed only for people who have it. Exports are recorded in the <a href="#mod-auditlog">Audit Log</a>.</p>

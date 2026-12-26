@@ -1,0 +1,45 @@
+<p><b>What it is:</b> price offers the app applies by itself, such as a happy hour on beer or "buy 2 get 1 free" on cookies. Nobody types a code. It is for Cafe, Bar and Cafe &amp; Bar businesses, under <b>Sales &amp; Billing → Offers</b>. For codes a customer gives you, use <a href="#mod-coupons">Coupons</a>.</p>
+<h4 class="flow-title">Kinds of deal</h4>
+<div class="table-scroll"><table><thead><tr><th>Deal</th><th>Example</th></tr></thead><tbody>
+<tr><td>Percent off</td><td>20% off all mocktails</td></tr>
+<tr><td>Amount off each</td><td>₹50 off each pitcher</td></tr>
+<tr><td>Fixed price</td><td>Any filter coffee at ₹49</td></tr>
+<tr><td>Buy X get Y free</td><td>Buy 2 get 1 free. The cheapest ones are free, counted across the whole bill</td></tr>
+</tbody></table></div>
+<h4 class="flow-title">How an offer decides to run</h4>
+<ul class="feature-list">
+  <li><b>Days and times</b> — Pick days, a start and an end time. No days ticked means every day, and no times means all day. An end before the start runs past midnight.</li>
+  <li><b>Dates</b> — Optional first and last date.</li>
+  <li><b>Order types</b> — For here, Takeaway, Delivery. None ticked means all.</li>
+  <li><b>What it covers</b> — Items, a single size of an item ("30 ml only"), or whole categories.</li>
+  <li><b>Clock</b> — Always Indian time, whatever the device says.</li>
+  <li><b>Business day</b> — Days and dates follow your business day. If your day starts at 04:00, an offer on Friday from 22:00 to 02:00 runs through to 2 am on Friday's setting. If your day starts at midnight, the part after midnight counts as Saturday. The form warns you when an offer runs past the start of your next business day.</li>
+  <li><b>Locations</b> — An offer runs at every location. You can end, run or pause it at one location.</li>
+</ul>
+<h4 class="flow-title">Rules on the bill</h4>
+<ul class="feature-list">
+  <li><b>One offer per item</b> — The highest <span class="field-label">Priority</span> wins. If two are equal, the better deal for the guest is used.</li>
+  <li><b>Price is fixed at ordering</b> — On an open bill, items ordered during happy hour keep the offer price when the bill is paid later.</li>
+  <li><b>Buy X get Y on open bills</b> — Each round counts on its own, so add the full set in one round.</li>
+  <li><b>Discount limits</b> — Offers don't count towards a cashier's discount limit.</li>
+  <li><b>Coupons</b> — Can still be used on a bill with offers, unless the coupon itself says otherwise.</li>
+  <li><b>Price changes at checkout</b> — If an offer ends while the cashier is taking payment, the new total is shown first, for example "Prices changed — new total ₹480".</li>
+</ul>
+<h4 class="flow-title">UI tour</h4>
+<ul class="feature-list">
+  <li><b>Offer cards</b> — What the deal is, when it runs, what it covers and its state.</li>
+  <li><b>State</b> — <b>On now</b>, "Run now · until 7:30 pm", "Ended · back 5:00 pm", "Paused · back 12:00 am" or <b>Stopped</b>.</li>
+  <li><b>Show stopped offers</b> — Adds old offers to the list.</li>
+  <li><b>On the POS</b> — Items on offer have a badge with the old price struck out, and a chip in the header counts down, for example "Happy hour · 25 min left". In the last 10 minutes it turns amber and says <b>Last call</b>. You can change the 10 in <b>Settings → Service hours</b>; 0 turns it off.</li>
+  <li><b>On the bill</b> — The offer's name and the amount taken off.</li>
+  <li><b>On the QR menu</b> — Guests see running dine-in offers and offer prices.</li>
+</ul>
+<h4 class="flow-title">Liquor offers</h4>
+<p>Some states restrict them. Each outlet has a setting, <b>Offers on liquor</b>, in its Food settings: allowed, allowed but not shown to guests, or not allowed. Ask your excise adviser which applies to you.</p>
+<h4 class="flow-title">Who can do what</h4>
+<div class="table-scroll"><table><thead><tr><th>Action</th><th>Permission</th></tr></thead><tbody>
+<tr><td>See offers</td><td>products.view</td></tr>
+<tr><td>Create, edit, stop</td><td>menu.manage</td></tr>
+<tr><td>Run now, extend, end, pause</td><td>offers.run</td></tr>
+</tbody></table></div>
+<p>Owners and Managers have all three. No starter role has offers.run, so give it to a shift lead if you want. A new permission can take up to 15 minutes to reach them.</p>

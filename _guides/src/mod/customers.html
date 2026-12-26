@@ -1,0 +1,45 @@
+<p><b>Module overview.</b> Customers is your customer book: who they are, what they bought, what they owe you and what you owe them. A saved customer is needed for selling on credit, store credit, loyalty points and credit notes. A quick walk-in sale doesn't need one. It is in the <b>Customers</b> group of the menu, which is hidden while you are working in a warehouse.</p>
+<p><b>UI tour.</b> The list shows Name, Phone, City, Balance and Status, 50 to a page. Above it are the search box, Filters, <span class="btn secondary">Import</span> and <span class="btn">+ New customer</span>. Each row's menu has Details, Collect payment, Edit and, when you owe the customer, Pay out credit. Details opens the customer's own page with tabs.</p>
+<div class="table-scroll"><table>
+<thead><tr><th>Balance shows</th><th>What it means</th></tr></thead>
+<tbody>
+<tr><td>A red amount</td><td>The customer owes you this much.</td></tr>
+<tr><td>An amber <b>Credit ₹…</b></td><td>You owe the customer: an advance, an overpayment or a credit not used yet.</td></tr>
+<tr><td>A green <b>Settled</b></td><td>Nothing is owed either way.</td></tr>
+</tbody></table></div>
+<h4 class="flow-title">The customer's page</h4>
+<div class="table-scroll"><table>
+<thead><tr><th>Tab</th><th>What it shows</th><th>Who sees it</th></tr></thead>
+<tbody>
+<tr><td><b>Customer Details</b></td><td>Code, phone, email, GSTIN, address details, credit limit, and the loyalty points balance if you may redeem points.</td><td>customers.manage</td></tr>
+<tr><td><b>Addresses</b></td><td>Saved delivery addresses, each with a label, landmark and map link. One is the default.</td><td>customers.manage</td></tr>
+<tr><td><b>Statement</b></td><td>The balance, and every payment, advance, refund, credit and opening balance, newest first, 15 to a page. Bills are not listed here but the running balance counts them.</td><td>sales.view</td></tr>
+<tr><td><b>Invoices</b></td><td>Their bills with Total, Paid and Status. A <b>Not fully paid</b> badge marks the ones with money due.</td><td>sales.view</td></tr>
+<tr><td><b>Credit Notes</b></td><td>Their <a href="#mod-credit-notes">credit notes</a>.</td><td>credit_notes.view</td></tr>
+<tr><td><b>Products Bought</b></td><td>Product, SKU, unit, quantity bought, number of purchases and last purchase date, for one month or for all time.</td><td>sales.view</td></tr>
+</tbody></table></div>
+<p>There is no separate activity tab. Changes to customers are in the <a href="#mod-auditlog">Audit Log</a>.</p>
+<p><b>Micro-features:</b></p>
+<ul class="feature-list">
+<li><b>Search and filters</b> — search by name, code, phone or email. Filter by Status (Active, Inactive) or Balance: <b>Receivable</b> lists those who owe you and <b>Payable</b> those you owe, largest first.</li>
+<li><b>Customer code</b> — given automatically, like CUST-000001.</li>
+<li><b>One phone, one customer</b> — two customers can't share a phone number. Phone is required for a new customer.</li>
+<li><b>Credit limit</b> — the most a customer may owe you. Empty means no limit; 0 means no credit at all. A bill that would take them over the limit is refused.</li>
+<li><b>Store credit</b> — money you hold for the customer. It can pay a later bill or old dues, or be paid back to them.</li>
+<li><b>Payment reminders</b> — the green <b>Remind</b> button opens WhatsApp with the amount due and, if your business has a UPI ID, a payment link. RetailFlow never sends it for you.</li>
+<li><b>Opening balance</b> — bring in what a customer owed you, or you owed them, before you started with RetailFlow.</li>
+<li><b>Import</b> — add up to 1,000 customers from one CSV file.</li>
+<li><b>Export</b> — tick rows to export the customer list as CSV, or export one customer's statement to Excel or CSV.</li>
+<li><b>Two people editing</b> — if someone else changed the customer while you had the form open, you are told instead of overwriting their work.</li>
+<li><b>No delete</b> — customers with history must stay. Set the Status to Inactive instead.</li>
+<li><b>On a phone</b> — the balance is above the tabs (<b>Owes you</b>, <b>Credit balance</b> or <b>Nothing owed</b>) and <b>Collect payment</b> is a floating button. Import is in the menu at the top.</li>
+</ul>
+<h4 class="flow-title">What the customer sees on the payment link</h4>
+<p>The link in a reminder opens a simple page with no sign-in. It shows your shop's name, <b>You owe</b> with the amount, a <b>Pay with a UPI app</b> button on phones, a QR code to scan, and your UPI ID with a Copy button. The customer's name is not shown.</p>
+<ul class="feature-list">
+<li><b>Always today's balance</b> — the same link keeps working and shows what is owed now. When nothing is owed it says <b>Nothing is due</b>.</li>
+<li><b>Paid straight to you</b> — the money goes to your UPI ID through the customer's own app. RetailFlow doesn't handle it and isn't told about it. When the money reaches you, record it with Collect payment.</li>
+<li><b>If the button is refused</b> — some UPI apps don't accept link payments to a personal UPI ID. The customer can scan the QR code or copy the UPI ID instead.</li>
+<li><b>Needs a UPI ID</b> — it is shown under <b>Settings → Business</b>, in Business details, and can only be changed for you by <!--business-->RetailFlow support<!--/business--><!--manual-->the platform admin<!--/manual-->. Without one, reminders go out with the amount but no link.</li>
+</ul>
+<div class="callout note"><span class="callout-title">Customer credit depends on your plan</span><p>If your plan doesn't include customer credit, every bill must be paid in full and you can't collect more than is due. Credit a customer already holds can still be used.</p></div>

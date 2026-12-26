@@ -1,0 +1,167 @@
+<h4 class="flow-title">Adding a menu item</h4>
+<div class="flow">
+  <div class="flow-meta"><span class="badge perm">Requires: menu.manage</span></div>
+  <ol>
+    <li>Go to <b>Products → Menu</b> and click <span class="btn">New menu item</span>.</li>
+    <li>Add a photo if you have one. It shows on the POS tile and the QR menu.</li>
+    <li>Enter the <span class="field-label">Name</span>, choose <b>Veg or non-veg</b>, and enter the <span class="field-label">Price (₹)</span>.</li>
+    <li>Choose the <span class="field-label">Category</span>, <span class="field-label">Subcategory</span> and <span class="field-label">GST rate</span>. Leave <b>Price includes GST</b> on if the price is what the guest pays.</li>
+    <li>Under <span class="field-label">Prepared at (kitchen station)</span>, keep <b>Automatic</b> to follow your station settings, or pick a station. Choose <b>No kitchen ticket (served from the counter)</b> for things you simply hand over.</li>
+    <li>Under <b>Recipe</b>, add each ingredient and the quantity for one serving.</li>
+    <li>Under <b>Packaging</b>, add cups, lids or boxes used for takeaway, delivery or parcels.</li>
+    <li>Fill in <b>Price by order type</b> only if a price differs.</li>
+    <li>Click <span class="btn">Add menu item</span>.</li>
+  </ol>
+  <p><b>Validation:</b> Name and price are needed (<i>"Enter a name"</i>, <i>"Enter a price"</i>). Names can be up to 255 characters. Every ingredient needs a quantity: <i>"Every recipe and packaging line needs a quantity"</i>.</p>
+  <p><b>System response:</b> The item is added and the form stays open, so you can add sizes, modifier groups or make it a combo. The POS and QR menu pick it up on their next refresh.</p>
+</div>
+
+<h4 class="flow-title">Editing a menu item</h4>
+<div class="flow">
+  <div class="flow-meta"><span class="badge perm">Requires: menu.manage</span></div>
+  <ol>
+    <li>On the <b>Menu</b> tab, tap the item, then <span class="btn secondary">Edit</span>.</li>
+    <li>Change what you need and click <span class="btn">Save</span>. Sizes, modifier groups and combos each have their own save button.</li>
+  </ol>
+  <p><b>System response:</b> New sales use the new price and recipe. Items already on an open bill keep the price they were ordered at.</p>
+</div>
+
+<h4 class="flow-title">Setting up sizes</h4>
+<div class="flow">
+  <div class="flow-meta"><span class="badge perm">Requires: menu.manage</span></div>
+  <ol>
+    <li>Open the item for editing and go to <b>Sizes</b>.</li>
+    <li>Click <span class="btn secondary">Add size</span>. Enter the <span class="field-label">Name</span>, <span class="field-label">Price</span> and <span class="field-label">Recipe ×</span>.</li>
+    <li>Fill in prices per order type if they differ.</li>
+    <li>Mark one as the <span class="field-label">Default size</span>. Its price becomes the menu price.</li>
+    <li>Click <span class="btn">Save sizes</span>.</li>
+  </ol>
+  <p><b>Validation:</b> Names must be different, up to 30 characters. Prices can't be negative, the recipe figure must be above zero, and exactly one size is the default.</p>
+  <p><b>System response:</b> The POS and QR menu ask for a size, with the default already chosen.</p>
+</div>
+
+<h4 class="flow-title">Creating a modifier group</h4>
+<div class="flow">
+  <div class="flow-meta"><span class="badge perm">Requires: menu.manage</span></div>
+  <ol>
+    <li>Go to <b>Modifier groups</b> and click <span class="btn">New group</span>.</li>
+    <li>Enter a <span class="field-label">Name</span> (up to 80 characters), <span class="field-label">Pick at least</span> (0 = optional) and <span class="field-label">Pick at most</span>.</li>
+    <li>Add each <span class="field-label">Modifier</span> with its <span class="field-label">Price change</span>. Tick <b>Default</b> if it should be chosen already.</li>
+    <li>If a choice changes the recipe, add an effect: <b>Adds</b>, <b>Uses less</b>, <b>Swaps</b> or <b>Scales the recipe</b>. Then pick the ingredient and quantity.</li>
+    <li>Save the group.</li>
+  </ol>
+  <p><b>Validation:</b> A group needs at least one modifier. The maximum must be 1 or more and not below the minimum, and you can't have more defaults than the maximum.</p>
+  <p><b>System response:</b> The group can now be ticked on any menu item.</p>
+</div>
+
+<h4 class="flow-title">Putting modifier groups on an item</h4>
+<div class="flow">
+  <div class="flow-meta"><span class="badge perm">Requires: menu.manage</span></div>
+  <ol>
+    <li>Open the item for editing and go to <b>Modifier groups</b>.</li>
+    <li>Tick the groups in the order they should be asked.</li>
+    <li>Click <span class="btn">Save modifier groups</span>.</li>
+  </ol>
+  <p><b>System response:</b> The POS and QR menu show the choices when the item is picked.</p>
+</div>
+
+<h4 class="flow-title">Editing or removing a modifier group</h4>
+<div class="flow">
+  <div class="flow-meta"><span class="badge perm">Requires: menu.manage</span></div>
+  <ol>
+    <li>In <b>Modifier groups</b>, click <span class="btn secondary">Edit</span> to change a group, or <span class="btn danger">Remove</span> and confirm.</li>
+  </ol>
+  <p><b>System response:</b> Every item using the group follows the change. A removed group is no longer asked, and past bills keep what was chosen.</p>
+</div>
+
+<h4 class="flow-title">Making a combo</h4>
+<div class="flow">
+  <div class="flow-meta"><span class="badge perm">Requires: menu.manage</span></div>
+  <ol>
+    <li>Add a menu item with the combo's name and price. Don't give it a recipe, sizes or modifier groups.</li>
+    <li>Open it for editing and go to <b>Combo</b>.</li>
+    <li>Under <b>Always included</b>, add the fixed items, with a size and quantity if needed.</li>
+    <li>Add a choice for each thing the guest picks, such as "Choose a drink". Give it a name (up to 60 characters), a minimum and a maximum, then its options. An option can carry an upgrade price.</li>
+    <li>Click <span class="btn">Save combo</span>.</li>
+  </ol>
+  <p><b>Validation:</b> A combo can't contain another combo. Parts must be your own products, with their own sizes.</p>
+  <p><b>System response:</b> The combo sells at its own price plus any upgrades. Each part uses its own recipe or stock and goes to its own station.</p>
+</div>
+
+<h4 class="flow-title">Marking an item sold out or available</h4>
+<div class="flow">
+  <div class="flow-meta"><span class="badge perm">Requires: menu.availability</span></div>
+  <ol>
+    <li>On the <b>Menu</b> tab, use the item's Available / Sold out switch. You can also use <span class="btn secondary">Mark sold out</span> in the item's form.</li>
+    <li>From the POS, right-click a tile (press and hold on a touch screen) and choose <b>Mark sold out</b> or <b>Mark available again</b>.</li>
+  </ol>
+  <p><b>System response:</b> <i>"Masala Chai marked sold out"</i> or <i>"Masala Chai is available again"</i>. The POS and QR menu catch up within about a minute, and an order for a sold-out item is refused at once. Stocked drinks have no such switch: they follow their stock.</p>
+</div>
+
+<h4 class="flow-title">Hiding an item without deleting it</h4>
+<div class="flow">
+  <div class="flow-meta"><span class="badge perm">Requires: menu.manage</span></div>
+  <ol>
+    <li>Edit the item, turn off <b>Show on the POS</b> and click <span class="btn">Save</span>.</li>
+  </ol>
+  <p><b>System response:</b> The item leaves the POS, the QR menu and the TV display, and gets a <b>Hidden</b> badge in the Menu tab.</p>
+</div>
+
+<h4 class="flow-title">Changing the order of the menu</h4>
+<div class="flow">
+  <div class="flow-meta"><span class="badge perm">Requires: menu.manage</span></div>
+  <ol>
+    <li>Clear any search or veg filter. Dragging is off while one is on.</li>
+    <li>Drag an item by its handle to its new place.</li>
+  </ol>
+  <p><b>System response:</b> The new order saves by itself and is used on the POS and the QR menu.</p>
+</div>
+
+<h4 class="flow-title">Setting menu times</h4>
+<div class="flow">
+  <div class="flow-meta"><span class="badge perm">Requires: menu.manage</span></div>
+  <ol>
+    <li>Go to <b>Settings → Service hours</b>, then the <b>Menu times</b> card.</li>
+    <li>Click <span class="btn secondary">Add menu time</span>. It starts as 07:00 to 11:00.</li>
+    <li>Under <span class="field-label">Applies to</span>, choose a category or a single item. Give it a <span class="field-label">Name (optional)</span> such as "Breakfast".</li>
+    <li>Set <span class="field-label">From</span> and <span class="field-label">Until</span>, and pick the days.</li>
+    <li>Click <span class="btn">Save menu times</span>.</li>
+  </ol>
+  <p><b>Validation:</b> Each row needs a category or item, both times and valid days. An end before the start runs past midnight. Names can be up to 60 characters.</p>
+  <p><b>System response:</b> <i>"Menu times saved"</i>. Outside the time, the POS greys the item out and it can't be ordered. An item's own times beat its category's. With no menu times, everything is on all day.</p>
+</div>
+
+<h4 class="flow-title">Recalculating an item's cost</h4>
+<div class="flow">
+  <div class="flow-meta"><span class="badge perm">Requires: menu.manage</span></div>
+  <ol>
+    <li>Open the item for editing and look under <b>Recipe</b>.</li>
+    <li>If <b>At today's ingredient costs</b> differs from <b>Saved cost</b>, click <span class="btn secondary">Recalculate saved cost</span>. If you changed the recipe, save it first.</li>
+  </ol>
+  <p><b>System response:</b> The saved cost, and the margin shown in the Menu tab, are updated. Past sales keep the cost they were made at.</p>
+</div>
+
+<h4 class="flow-title">Importing a menu from a spreadsheet</h4>
+<div class="flow">
+  <div class="flow-meta"><span class="badge perm">Requires: menu.manage</span></div>
+  <ol>
+    <li>Go to <b>Products → Menu import</b> and click <span class="btn secondary">Download XLSX template</span>.</li>
+    <li>Fill in one row per item. In <b>Station</b>, write a station's name, or <b>None</b> for no kitchen ticket.</li>
+    <li>Tick <b>Update items already on the menu</b> if rows should change items you already have. They are matched by name.</li>
+    <li>Click <span class="btn">Upload and preview</span> and choose the file.</li>
+    <li>Read the counts, <b>Rows with errors (skipped)</b> and <b>Warnings</b>, then click <span class="btn">Import N items</span>.</li>
+  </ol>
+  <p><b>Validation:</b> .xlsx or .csv, up to 5 MB. Otherwise <i>"Please select a .csv or .xlsx file"</i> or <i>"File is too large — imports are limited to 5MB"</i>.</p>
+  <p><b>System response:</b> Good rows are imported and rows with errors are skipped. Items with sizes keep their prices, and drinks are changed on the Drinks tab instead. Demo businesses can't import.</p>
+</div>
+
+<h4 class="flow-title">Adding an ingredient or a packaged item</h4>
+<div class="flow">
+  <div class="flow-meta"><span class="badge perm">Requires: products.create</span></div>
+  <ol>
+    <li>Go to <b>Products → Products</b> and click <span class="btn secondary">New product</span>.</li>
+    <li>Under <b>What is it?</b>, choose <b>Ingredient</b> (used in recipes, not sold on its own) or <b>Sold as is</b> (sold straight from stock).</li>
+    <li>Fill in the rest as for any product. See <a href="#flow-products">Product flows</a>.</li>
+  </ol>
+  <p><b>System response:</b> Ingredients can be picked in recipes. Items sold as is can be found on the POS by search or barcode.</p>
+</div>

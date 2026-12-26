@@ -1,0 +1,71 @@
+<h4 class="flow-title">Creating a quotation</h4>
+<div class="flow">
+<div class="flow-meta"><span class="badge perm">Requires: quotations.create</span></div>
+<ol>
+<li>Go to <b>Sales &amp; Billing → Quotations</b> and click <span class="btn">+ New quotation</span>.</li>
+<li>Pick a <span class="field-label">Customer</span>, or leave <i>Walk-in / no customer</i> and fill in <span class="field-label">Walk-in name (optional)</span>.</li>
+<li>Set <span class="field-label">Valid until (optional)</span> and <span class="field-label">Notes (optional)</span> if you want them on the document.</li>
+<li>Under <span class="field-label">Add product</span>, search and click a product. On a phone, tap <span class="btn secondary">Add items</span>, pick products, then tap <span class="btn">Done</span>.</li>
+<li>Set the quantity and, if needed, a line discount in ₹ or %.</li>
+<li>Click <span class="btn">Save as draft</span>.</li>
+<li>Open the quotation and use <span class="btn secondary">Send</span> when it is ready.</li>
+</ol>
+<p><b>Validation:</b> <i>"Add at least one item"</i>; <i>"Valid until can't be in the past"</i>. The smallest quantity is 0.001.</p>
+<p><b>System response:</b> A Draft is saved with the next number. Stock and accounts don't change.</p>
+</div>
+<div class="callout note"><span class="callout-title">Save &amp; send</span><p>It saves the quotation, opens it and sends it straight away, as if you had pressed Send there. If the customer has no phone number, the quotation stays saved as a Draft. Add the number, then press Send on the same quotation.</p></div>
+<h4 class="flow-title">Editing a quotation</h4>
+<div class="flow">
+<div class="flow-meta"><span class="badge perm">Requires: quotations.update</span></div>
+<ol>
+<li>Open a Draft or Sent quotation and click <span class="btn secondary">Edit</span>.</li>
+<li>Change the customer, dates, items, quantities or discounts.</li>
+<li>Click <span class="btn">Save changes</span>.</li>
+</ol>
+<p><b>Validation:</b> An accepted, rejected, expired or converted quotation can't be edited.</p>
+<p><b>System response:</b> Every line is priced again at the product's current selling price. If it was already sent, you see <i>"Edited since it was last sent — re-send to share the latest version with the customer."</i></p>
+</div>
+<h4 class="flow-title">Sending a quotation on WhatsApp</h4>
+<div class="flow">
+<div class="flow-meta"><span class="badge perm">Requires: quotations.create and quotations.update</span></div>
+<ol>
+<li>Open the quotation and click <span class="btn secondary">Send</span> (<span class="btn secondary">Re-send</span> if it was sent before).</li>
+<li>If the customer has no phone number saved, type one when asked.</li>
+<li>WhatsApp opens with the message written. Check it and press send there.</li>
+<li>To share the document as well, click <span class="btn secondary">Download PDF</span> and attach the file in WhatsApp.</li>
+</ol>
+<p><b>System response:</b> The status becomes Sent (<i>"Marked as sent"</i>) and a line is added to Sent History. After the quotation is accepted, rejected, expired or converted, you can still open the WhatsApp message from the WhatsApp button (<b>Send on WhatsApp</b> on a phone) when the customer has a phone number; that is not added to the history.</p>
+</div>
+<h4 class="flow-title">Accepting, rejecting or cancelling</h4>
+<div class="flow">
+<div class="flow-meta"><span class="badge perm">Requires: quotations.update</span></div>
+<ol>
+<li>Open the quotation.</li>
+<li>Click <span class="btn">Accept</span> when the customer agrees, or <span class="btn danger">Reject</span> when they don't.</li>
+<li>If an accepted deal falls through, click <span class="btn danger">Cancel</span> (<b>Cancel quotation</b> on a phone).</li>
+</ol>
+<p><b>Validation:</b> A quotation past its date can't be accepted: <i>"this quotation is past its validity date"</i>. If it hasn't been marked Expired yet, edit the date first.</p>
+<p><b>System response:</b> The change is immediate, with no confirmation. A cancelled quotation shows as Rejected and can't be reopened.</p>
+</div>
+<h4 class="flow-title">Converting to a sale: saved customer</h4>
+<div class="flow">
+<div class="flow-meta"><span class="badge perm">Requires: quotations.update</span></div>
+<ol>
+<li>Open an Accepted quotation and click <span class="btn">Convert to Sale</span>.</li>
+<li>Enter the amount you collected. Leave it at 0 to put the whole bill on the customer's account.</li>
+<li>Choose the payment method (Cash, UPI, Card or Bank Transfer) and add notes if needed.</li>
+<li>Click <span class="btn">Convert to Sale</span>. If the discounts are above your limit, a manager enters their email and password to approve.</li>
+</ol>
+<p><b>Validation:</b> There must be enough stock. An unpaid part needs customer credit on your plan and room in the customer's <a href="#flow-customers">credit limit</a>.</p>
+<p><b>System response:</b> A real invoice is made, stock goes down at the location where the quotation was raised, and the sale opens. The sale uses today's prices, so if a price moved the message says <i>"note the price changed since this quote"</i> with both totals. It can't be undone from here; void or refund the sale instead (see <a href="#flow-sales">Sales flows</a>).</p>
+</div>
+<h4 class="flow-title">Converting to a sale: walk-in</h4>
+<div class="flow">
+<div class="flow-meta"><span class="badge perm">Requires: quotations.update and sales.create</span></div>
+<ol>
+<li>Open the Accepted quotation and click <span class="btn">Convert to Sale</span>. The billing screen opens with the items loaded.</li>
+<li>If another bill was in progress, choose <span class="btn">Hold &amp; continue</span> to keep it aside.</li>
+<li>Check the items, choose a customer if you now know who it is, and take payment as usual (see <a href="#flow-pos">Billing flows</a>).</li>
+</ol>
+<p><b>System response:</b> When the sale is completed the quotation becomes Converted. A product that is no longer active or for sale is skipped, and you are told which one.</p>
+</div>

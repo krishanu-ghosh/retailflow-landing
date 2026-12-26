@@ -1,0 +1,37 @@
+<p><b>What it is:</b> a list of ingredients that were used without enough stock on record. Suppose your books say 0 litres of milk but you sell a latte. The sale goes through, because the milk was clearly there, and the app notes that 0.2 litres is unexplained. That note is a <b>shortfall</b>. It is for Cafe, Bar and Cafe &amp; Bar businesses, in <b>Catalog &amp; Inventory → Ingredient shortfalls</b>. Viewing needs inventory.view.</p>
+<h4 class="flow-title">Why shortfalls happen</h4>
+<ul class="feature-list">
+  <li><b>A delivery was used before it was entered</b> — The most common reason. Receive the purchase and it clears itself.</li>
+  <li><b>A recipe uses too much</b> — For example 200 ml when you pour 150.</li>
+  <li><b>Waste or staff use wasn't recorded</b> — Record it as wastage or as a comp.</li>
+  <li><b>The stock count was wrong</b> — Count the shelf and correct it.</li>
+</ul>
+<div class="callout note"><span class="callout-title">Not for bottled drinks</span>Drinks from the Drinks tab are refused when the bottle is short, so they don't make shortfalls. See <a href="#mod-drinks">Drinks</a>.</div>
+<h4 class="flow-title">How they close</h4>
+<div class="table-scroll"><table><thead><tr><th>Status</th><th>Meaning</th></tr></thead><tbody>
+<tr><td>Open</td><td>Nothing has covered it yet</td></tr>
+<tr><td>Part settled</td><td>Some of it has been covered</td></tr>
+<tr><td>Settled</td><td>Stock covered all of it. That stock is taken off your count</td></tr>
+<tr><td>Written off</td><td>Closed without using stock. The cost stays in your sales figures</td></tr>
+</tbody></table></div>
+<ul class="feature-list">
+  <li><b>On their own</b> — When stock of that ingredient arrives at the same location, open shortfalls are settled from it first.</li>
+  <li><b>By a count</b> — Raising stock by hand asks why. <b>Count correction: setting stock to what's on the shelf</b> writes the shortfall off. <b>New or found stock: a delivery, or stock that turned up</b> settles it.</li>
+  <li><b>When a sale is reversed</b> — The sale's shortfalls are closed too.</li>
+  <li><b>By you</b> — Settle or write off the ones you select.</li>
+</ul>
+<h4 class="flow-title">UI tour</h4>
+<ul class="feature-list">
+  <li><b>Filters</b> — Status, location (if you have several) and ingredient.</li>
+  <li><b>Figures</b> — The number of shortfalls, and <b>Open value</b>, their cost.</li>
+  <li><b>Age buttons</b> — Today, 1–3 days, 3–7 days and Older. Old ones usually mean something was never entered.</li>
+  <li><b>Columns</b> — Ingredient, Open qty, Value, Age, Sale, Location and Status. A written-off row also shows why: stock count, count correction, sale reversed, location closed or manual.</li>
+  <li><b>Record wastage</b> — Top right. It is for food thrown away outside a sale.</li>
+</ul>
+<p>The list shows 50 to a page.</p>
+<h4 class="flow-title">Who can do what</h4>
+<div class="table-scroll"><table><thead><tr><th>Action</th><th>Permission</th></tr></thead><tbody>
+<tr><td>See shortfalls</td><td>inventory.view</td></tr>
+<tr><td>Settle, write off, record wastage</td><td>inventory.adjust</td></tr>
+</tbody></table></div>
+<div class="callout tip"><span class="callout-title">Look at it once a week</span>A few open shortfalls are normal. The same ingredient every day points to a wrong recipe or purchases not being entered.</div>

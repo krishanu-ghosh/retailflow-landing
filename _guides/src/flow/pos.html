@@ -1,0 +1,248 @@
+<h4 class="flow-title">Adding a product by search</h4>
+<div class="flow">
+  <div class="flow-meta"><span class="badge perm">Requires: sales.create</span></div>
+  <ol>
+    <li>Press <kbd>F1</kbd> or click the search box, and type a name, SKU or barcode.</li>
+    <li>Pick the product with the arrow keys and <kbd>Enter</kbd>, or click it.</li>
+    <li>If <b>Choose batch</b> opens, pick the batch to sell from.</li>
+    <li>If <b>Add X</b> opens with units, pick the unit, such as a piece or a box.</li>
+    <li>Type the quantity and press <kbd>Enter</kbd> to go back to search.</li>
+  </ol>
+  <p><b>Validation:</b> A product with no stock can't be picked. "No sellable batches in stock." means it has no batch to sell from.</p>
+  <p><b>System response:</b> The product joins the cart at the batch's price. With only one batch in stock, no picker opens.</p>
+</div>
+
+<h4 class="flow-title">Adding a product with a barcode scanner</h4>
+<div class="flow">
+  <div class="flow-meta"><span class="badge perm">Requires: sales.create</span></div>
+  <ol><li>With the billing screen open, scan the item. Scan again for each further piece.</li></ol>
+  <p><b>Validation:</b> A failed scan beeps and flashes red with "No product for barcode X", "X is deactivated and cannot be sold" or "X is out of stock".</p>
+  <p><b>System response:</b> The item is added. If it has several batches, the batch picker opens, unless the barcode belongs to one batch.</p>
+</div>
+
+<h4 class="flow-title">Scanning with the camera</h4>
+<div class="flow">
+  <div class="flow-meta"><span class="badge perm">Requires: sales.create</span></div>
+  <ol>
+    <li>Press <span class="btn secondary">Scan</span> and allow the camera if the browser asks.</li>
+    <li>Hold the barcode flat and fill the box. Turn on the flashlight in poor light.</li>
+    <li>On a phone, keep scanning; the running total shows on the screen. Close the scanner when finished.</li>
+  </ol>
+  <p><b>Validation:</b> "Camera permission was denied. Allow camera access and try again." means the browser is blocking the camera.</p>
+  <p><b>System response:</b> Each item is added once each time it comes into view, so holding it still doesn't add it twice.</p>
+</div>
+
+<h4 class="flow-title">Changing a quantity, or selling more than one batch holds</h4>
+<div class="flow">
+  <ol>
+    <li>On the cart line, press − or +, or type the number.</li>
+    <li>Check the line's price again if the quantity is more than the picked batch holds.</li>
+  </ol>
+  <p><b>Validation:</b> More than the total stock snaps back with "Only N of X in stock". A line sold in packs can't take from a second batch: "Batch X doesn't have enough stock for another Box".</p>
+  <p><b>System response:</b> Extra units come from your other batches, oldest first, and the whole line is charged at the highest price among the batches used. The sale's details later show how much came from each batch.</p>
+</div>
+
+<h4 class="flow-title">Giving a discount</h4>
+<div class="flow">
+  <ol>
+    <li>For one item, press <span class="btn secondary">+ Item discount</span> on its line, choose ₹ or %, and type the amount.</li>
+    <li>For the whole bill, use <span class="field-label">Discount</span> under the cart in the same way.</li>
+  </ol>
+  <p><b>Validation:</b> A discount can't be more than the line or the bill. If the total discount is above your business's cap, a manager must approve it at payment (see below).</p>
+  <p><b>System response:</b> Tax and total recalculate at once.</p>
+</div>
+
+<h4 class="flow-title">Adding a charge, warranty or round-off</h4>
+<div class="flow">
+  <ol>
+    <li>Press <span class="btn secondary">+ Add charge (freight, packing, etc.)</span>, type a label and amount, tick <span class="field-label">Taxable</span> and pick the GST rate if it applies, then press <span class="btn">Add</span>. Press <b>remove</b> on a charge to take it off.</li>
+    <li>Tick <span class="field-label">Warranty</span> and type the months.</li>
+    <li>Tick <span class="field-label">Round off total</span> to round to the rupee.</li>
+  </ol>
+  <p><b>Validation:</b> A charge needs a label and an amount above zero.</p>
+  <p><b>System response:</b> Charges show as their own lines on the bill. The warranty's "valid up to" date prints on the invoice.</p>
+</div>
+
+<h4 class="flow-title">Removing a line or clearing the cart</h4>
+<div class="flow">
+  <ol>
+    <li>Press ✕ on the line. On a phone, swipe the line left, or press the bin when the quantity is 1.</li>
+    <li>To empty the cart, press <span class="btn secondary">Clear</span>.</li>
+  </ol>
+  <p><b>System response:</b> A message appears with <b>Undo</b>, in case it was a mistake.</p>
+</div>
+
+<h4 class="flow-title">Holding a sale and resuming it</h4>
+<div class="flow">
+  <div class="flow-meta"><span class="badge perm">Requires: sales.create</span></div>
+  <ol>
+    <li>Press <span class="btn secondary">Hold sale</span> (<span class="btn secondary">Hold</span> in the phone's cart). The cart clears for the next customer.</li>
+    <li>To bring it back, press <span class="btn secondary">Resume (N)</span>, find it by customer, amount or who held it, and press <span class="btn">Resume</span>.</li>
+    <li>If something is in the cart already, choose <span class="btn">Hold &amp; resume</span> to park that one first.</li>
+    <li>To delete a held sale, press <span class="btn danger">Discard</span> and confirm.</li>
+  </ol>
+  <p><b>System response:</b> Items, discounts, charges, warranty, round-off and customer all come back. Prices and stock are checked again when you complete the sale. A discarded sale can't be recovered.</p>
+</div>
+
+<h4 class="flow-title">Billing a quotation</h4>
+<div class="flow">
+  <div class="flow-meta"><span class="badge perm">Requires: sales.create</span></div>
+  <ol>
+    <li>Start the conversion from the quotation. See <a href="#flow-quotations">Quotations</a>.</li>
+    <li>If the cart isn't empty, choose <span class="btn">Hold &amp; continue</span>.</li>
+    <li>Check the lines, then take payment as usual.</li>
+  </ol>
+  <p><b>Validation:</b> A product with no stock is left out, with "X has no sellable stock — skipped".</p>
+  <p><b>System response:</b> The items load from the oldest batches and the payment window opens.</p>
+</div>
+
+<h4 class="flow-title">Completing a sale</h4>
+<div class="flow">
+  <div class="flow-meta"><span class="badge perm">Requires: sales.create</span></div>
+  <ol>
+    <li>Press <kbd>F4</kbd> or <span class="btn">Payment &amp; Complete (F4)</span>. In a cafe or bar where guests pay at the end it reads <span class="btn">Pay now (F4)</span>. On a phone, press <span class="btn">Pay</span>.</li>
+    <li>Leave <span class="field-label">Walk-in customer</span>, or pick a customer (see below).</li>
+    <li>Add a coupon, points or the customer's credit, if any.</li>
+    <li>If asked, check the <span class="field-label">Tax type</span>.</li>
+    <li>Choose the method and enter the amount, or press <span class="btn secondary">Exact cash</span> or a note button.</li>
+    <li>Set <span class="field-label">Print Invoice</span> and the paper size.</li>
+    <li>Read the summary, then press the complete button. It tells you what will happen, such as "Complete sale", "Complete — Change ₹50" or "Complete — ₹200 credit".</li>
+  </ol>
+  <p><b>Validation:</b> UPI, card and bank amounts can't be more than the total ("Exceeds total — reduce by"). An unpaid part needs a saved customer. If a price or offer changed since you opened the window, the app asks you to check the payment and complete again.</p>
+  <p><b>System response:</b> Stock, cash and the customer's account update together. The receipt card shows the bill number and any change to give, and the cart clears. On phones and tablets, press <span class="btn">Print bill</span> when the "Bill N is ready" message appears.</p>
+</div>
+<div class="callout warn"><span class="callout-title">If the connection drops while completing</span>The app may ask "Complete this sale anyway?". The first try could have gone through. Open <b>Sales</b> and look for the bill before you charge again.</div>
+
+<h4 class="flow-title">Choosing or adding a customer at payment</h4>
+<div class="flow">
+  <div class="flow-meta"><span class="badge perm">Requires: sales.create</span></div>
+  <ol>
+    <li>Click the customer box and type a name or phone number.</li>
+    <li>Pick the customer, or choose <b>+ Create "…" as new customer</b>, fill in <span class="field-label">Name</span> and <span class="field-label">Phone</span>, and press <span class="btn">Create &amp; select</span>.</li>
+    <li>If they won't give a phone number, press <span class="btn">Use name</span>.</li>
+  </ol>
+  <p><b>Validation:</b> A phone number already used by another customer is refused.</p>
+  <p><b>System response:</b> With <b>Use name</b>, the name prints on this invoice only. It isn't saved to Customers, so that sale can't go on credit or earn points.</p>
+</div>
+
+<h4 class="flow-title">Selling on credit</h4>
+<div class="flow">
+  <div class="flow-meta"><span class="badge perm">Requires: sales.create</span></div>
+  <ol>
+    <li>Pick a saved customer.</li>
+    <li>Enter what they pay now, or press <span class="btn secondary">Full credit</span> to pay nothing.</li>
+    <li>Complete the sale. The button shows the amount going on credit.</li>
+  </ol>
+  <p><b>Validation:</b> The sale stops if it would cross their limit, if their limit is 0 ("No credit allowed — X must pay in full."), or if your plan doesn't include customer credit ("Full payment required").</p>
+  <p><b>System response:</b> The unpaid amount appears on the customer's statement. If they already hold enough credit with you, that is used first.</p>
+</div>
+
+<h4 class="flow-title">Splitting a payment</h4>
+<div class="flow">
+  <ol>
+    <li>Press <span class="btn secondary">Split across multiple methods →</span> and enter an amount for each method. Cash fills in with whatever is left.</li>
+    <li>In a cafe or bar you can press <span class="btn secondary">Split evenly between guests →</span>, choose how many guests (up to 30), and pick each guest's method.</li>
+    <li>To go back, press <span class="btn secondary">← Single payment method</span>.</li>
+  </ol>
+  <p><b>System response:</b> A line shows what is left to pay until it reads "All covered ✓".</p>
+</div>
+
+<h4 class="flow-title">Taking payment by UPI QR</h4>
+<div class="flow">
+  <ol>
+    <li>Choose <b>UPI</b> and press <span class="btn secondary">Generate QR</span>.</li>
+    <li>The customer scans it with any UPI app. The amount is already filled in.</li>
+    <li>Check in your own UPI app or on your soundbox that the money came.</li>
+    <li>Complete the sale.</li>
+  </ol>
+  <p><b>Validation:</b> "UPI QR not set up — contact your admin." means your business has no UPI ID saved. Ask RetailFlow support to add it.</p>
+  <p><b>System response:</b> The app records the payment as UPI because you said so. It doesn't check with the bank.</p>
+</div>
+
+<h4 class="flow-title">Keeping the change as credit</h4>
+<div class="flow">
+  <ol>
+    <li>With a saved customer chosen, enter more cash than the total.</li>
+    <li>Tick <b>No change — add ₹X to NAME's credit</b>, and complete the sale.</li>
+  </ol>
+  <p><b>Validation:</b> For a walk-in it reads "No change available (select a customer to credit)".</p>
+  <p><b>System response:</b> The change becomes credit the customer can use next time.</p>
+</div>
+
+<h4 class="flow-title">Using a coupon, points or credit</h4>
+<div class="flow">
+  <div class="flow-meta"><span class="badge perm">Requires: coupons.apply</span> <span class="badge perm">Requires: loyalty.redeem</span></div>
+  <ol>
+    <li><b>Coupon:</b> type the code and press <span class="btn secondary">Apply</span>, or press <span class="btn secondary">View all coupons</span> and pick from <b>Eligible</b>.</li>
+    <li><b>Points:</b> pick the customer, press <span class="btn secondary">Redeem max</span>, and lower the number if they want to keep some.</li>
+    <li><b>Credit balance or credit note:</b> press <span class="btn secondary">Apply</span> beside it.</li>
+    <li>Press <span class="btn secondary">Remove</span> to undo any of them.</li>
+  </ol>
+  <p><b>System response:</b> The amount to collect drops. Points are used up only when the sale is completed.</p>
+</div>
+
+<h4 class="flow-title">Getting a large discount approved</h4>
+<div class="flow">
+  <div class="flow-meta"><span class="badge perm">Approver needs: sales.discount.override</span></div>
+  <ol>
+    <li>Complete the sale as usual. If the discount is above the cap, <b>Manager approval required</b> opens.</li>
+    <li>A manager or owner types their own email and password.</li>
+    <li>Press <span class="btn">Approve &amp; complete sale</span>.</li>
+  </ol>
+  <p><b>Validation:</b> The approver must be someone other than the person billing: "A discount override must be approved by a different user".</p>
+  <p><b>System response:</b> The sale completes, and the <a href="#mod-auditlog">Audit Log</a> records who approved it. The approver isn't signed in at the till.</p>
+</div>
+
+<h4 class="flow-title">Printing or sharing the bill</h4>
+<div class="flow">
+  <ol>
+    <li>On the receipt card, press <span class="btn">Print bill</span> or <span class="btn secondary">Print again</span>.</li>
+    <li>On a phone, press <span class="btn secondary">Share</span> and choose an app. If the phone can't share files, use <span class="btn secondary">Send on WhatsApp</span> or <span class="btn secondary">Download bill</span>.</li>
+    <li>Press <span class="btn secondary">Done</span>, or start the next sale.</li>
+  </ol>
+  <p><b>System response:</b> If the card has closed, reprint from <a href="#flow-sales">Sales</a>. PDFs aren't available in a demo.</p>
+</div>
+
+<h4 class="flow-title">Billing at a cafe or bar counter</h4>
+<div class="flow">
+  <div class="flow-meta"><span class="badge perm">Requires: sales.create</span></div>
+  <ol>
+    <li>Choose <b>For here</b>, <b>Takeaway</b> or <b>Delivery</b>.</li>
+    <li>Tap items. Choose the size, add-ons and combo parts if a sheet opens, then press <span class="btn">Add</span>. A group marked <b>Required</b> must be filled.</li>
+    <li>On a line, add a <b>Note</b> for the kitchen, or tick <b>Parcel</b> to pack one item of a For here order.</li>
+    <li>For a counter For here order, fill in <span class="field-label">Table / name (optional)</span> if it helps you find the guest.</li>
+    <li>Press <span class="btn">Pay now (F4)</span>, or send it as an open bill if your guests pay at the end.</li>
+  </ol>
+  <p><b>Validation:</b> Where you use table service, a For here order can't be paid at the counter: "For-here orders sit at a table first. Seat them, and take payment from the bill." See <a href="#flow-open-bills">Open Bills</a>.</p>
+  <p><b>System response:</b> The kitchen gets the order. Ingredients are used up from stock by recipe, and any with no stock on record are named after the sale. A bar bill that mixes liquor with other items makes two invoice numbers.</p>
+</div>
+
+<h4 class="flow-title">Giving an item away (comp)</h4>
+<div class="flow">
+  <div class="flow-meta"><span class="badge perm">Requires: orders.comp</span></div>
+  <ol>
+    <li>On the cart line, press <b>Comp</b>.</li>
+    <li>Choose <b>Staff meal</b>, <b>Guest</b>, <b>Complaint</b> or <b>Other</b>. For a staff meal, choose who ate.</li>
+    <li>Press <span class="btn">Comp this line</span>.</li>
+  </ol>
+  <p><b>System response:</b> The line is charged ₹0. Its ingredients still leave stock, and it counts as a comp in reports, not as a discount.</p>
+</div>
+
+<h4 class="flow-title">Marking a menu item sold out from the till</h4>
+<div class="flow">
+  <div class="flow-meta"><span class="badge perm">Requires: menu.availability</span></div>
+  <ol>
+    <li>Press and hold the tile, or right-click it.</li>
+    <li>Choose <b>Mark sold out</b>. Do the same later and choose <b>Mark available again</b>.</li>
+  </ol>
+  <p><b>System response:</b> The tile shows <b>Sold out</b> and can't be added to an order.</p>
+</div>
+
+<h4 class="flow-title">Signing out with a sale in progress</h4>
+<div class="flow">
+  <ol>
+    <li>Sign out with items in the cart. <b>Sale in progress</b> opens.</li>
+    <li>Choose <span class="btn">Hold &amp; sign out</span> to keep the sale, or <span class="btn danger">Discard &amp; sign out</span> to drop it.</li>
+  </ol>
+  <p><b>System response:</b> A held sale can be resumed later by anyone billing at that location. With an empty cart, you are signed out straight away.</p>
+</div>

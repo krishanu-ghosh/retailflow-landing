@@ -1,0 +1,19 @@
+<p><b>Module overview.</b> The businesses you buy from, what you owe each one, and everything they have delivered.</p>
+<p><b>UI tour.</b> <b>Suppliers</b> is under Purchasing in the sidebar. It needs <code>suppliers.manage</code> and a plan with purchasing and suppliers. The list has search, a Status filter, <span class="btn secondary">Import</span> and <span class="btn">+ New supplier</span>. It shows Name, Contact, Phone, City, Balance and Status. The balance is what you owe, "Credit ₹…" if they owe you, or "Settled". Open a supplier for four tabs:</p>
+<ul class="feature-list">
+  <li><b>Supplier Details</b> — contact, GSTIN and address, and a link to the products you buy from them.</li>
+  <li><b>Statement</b> — every purchase, payment, return and refund with a running balance, newest first, 15 a page.</li>
+  <li><b>Purchases</b> — their purchase orders.</li>
+  <li><b>Products Delivered</b> — quantity, number of deliveries and last delivery date for each product, by month or all time.</li>
+</ul>
+<p>The last three tabs need <code>purchases.view</code>.</p>
+<p><b>Micro-features:</b></p>
+<ul class="feature-list">
+  <li><b>Supplier code</b> — given automatically, such as SUP-000001.</li>
+  <li><b>Opening balance</b> — what you already owed when you started with RetailFlow.</li>
+  <li><b>Statement export</b> — Excel or CSV, for all time or between two dates.</li>
+  <li><b>Supplier credit</b> — builds up when you return goods, cancel or close an order you had paid for. You can record the refund when they pay it back.</li>
+  <li><b>Inactive suppliers</b> — can't be used on new purchases; their history stays. Suppliers can't be deleted.</li>
+  <li><b>Price history</b> — each delivery remembers what the supplier charged, so a new order can point out a cheaper one.</li>
+</ul>
+<div class="callout note"><span class="callout-title">When the balance goes up</span>The full order value is added to what you owe when you create the purchase order, not when goods arrive. Cancel orders you won't go ahead with, so your balance stays right.</div>

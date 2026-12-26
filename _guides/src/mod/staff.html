@@ -1,0 +1,123 @@
+<p><b>Module overview.</b> Staff holds everyone who works for you, whether or not they sign in to RetailFlow. Mark attendance, pay salaries, give advances and print payslips from day one with no setup. If you need more, switch on leave, a rota, overtime, piece work, records and more, one by one. Everything you leave off stays off the screen. Staff is part of some plans only, and can be hidden from the menu for your business.</p>
+<p>What you see depends on your permissions. With <code>staff.attendance.mark</code> you can clock in. With <code>staff.manage</code> you run the staff list, attendance, leave and rota. Everything about money also needs <code>staff.payroll</code>. Someone limited to certain locations sees only staff of those locations and staff with no location.</p>
+<p><b>UI tour.</b> <b>Staff</b> is in the menu under People &amp; Admin. It has tabs: <b>Today</b>, <b>People</b>, <b>Rota</b> and <b>Leave</b> (once switched on) and <b>Pay</b>. On top of Today, notices show what needs you, such as requests to approve and documents running out. Four tiles follow: Present today, Active staff, Advances owed and Salaries to pay. The last two need <code>staff.payroll</code>. A cashier has no tabs. They see a “My attendance” card, if their login is linked to a staff record, and the shared clock-in screen.</p>
+<div class="callout tip"><span class="callout-title">Start small</span>For a shop with a few people: add them under People, tap Present or Absent each day, and make a pay run at the month's end. Nothing else is needed.</div>
+<h4 class="flow-title">What is on, and what you switch on</h4>
+<p>These are under Settings → <b>Staff</b> and need <code>settings.manage</code>. All are off at first. Switching one off hides it but keeps what was recorded.</p>
+<div class="table-scroll"><table>
+<thead><tr><th>Option</th><th>What it adds</th></tr></thead>
+<tbody>
+<tr><td>Always there</td><td>Staff list, attendance, shared clock-in screen with PIN, pay runs, payslips, allowances and deductions, advances, last day and final salary</td></tr>
+<tr><td>Leave and holidays</td><td>A Leave tab: leave types, days left, requests and holidays</td></tr>
+<tr><td>Shifts and rota</td><td>A Rota tab: who works when, late arrivals, hours and swaps</td></tr>
+<tr><td>Overtime</td><td>Pay for extra hours you approve. Works with or without shifts</td></tr>
+<tr><td>Staff phone page</td><td>Each person's own page on their phone. See <a href="#mod-staff-page">The Staff Phone Page</a></td></tr>
+<tr><td>Staff records</td><td>Address, emergency contact, documents, notes, letters, and joining and leaving lists</td></tr>
+<tr><td>Piece work</td><td>Pay for each piece made, on top of a salary or instead of one</td></tr>
+<tr><td>Contract workers</td><td>A daily count of workers a contractor sends</td></tr>
+<tr><td>PF, ESI and tax</td><td>Amounts you type for each person, taken off pay, and what you owe the government</td></tr>
+</tbody></table></div>
+<h4 class="flow-title">Today</h4>
+<p>One line for each person, for the day you pick. You can go back to earlier days but not ahead.</p>
+<ul class="feature-list">
+  <li><b>One-tap marks</b> — Present, Absent, Half, Leave and Off (their weekly off). On a phone you see Present and Absent, and More for the rest.</li>
+  <li><b>Mark the others present</b> — one button marks everyone not yet marked as present. People on holiday or with a day off on the rota are left out: they need no mark.</li>
+  <li><b>Clock times</b> — shown beside the mark when someone clocked in or out. Clocking in marks them Present by itself. Clocking in is optional: your mark is enough for pay.</li>
+  <li><b>Left and Back on</b> — for today and yesterday. Tap when someone goes home. It takes them off <a href="#mod-outlet">Live outlet</a> and doesn't change their pay.</li>
+  <li><b>To check</b> — a warning when someone clocked in but is marked Absent. The day stays unpaid until you decide.</li>
+  <li><b>Late and missing</b> — with shifts on, each line says “Not in yet”, how late they were, that they left early, or “Didn't clock out”. None of this cuts pay by itself.</li>
+  <li><b>Night shifts</b> — a clock-out after midnight belongs to the day they came in, up to 16 hours later.</li>
+  <li><b>Kiosk mode</b> — a clock-in screen to leave open on the counter. Staff pick their name and type their own PIN. A cashier's login can show it too, and sees names only.</li>
+  <li><b>History</b> — all past marks, with filters for person and date.</li>
+</ul>
+<div class="callout warn"><span class="callout-title">Paid days are locked</span>Once a salary is finalized, a change to its days that would alter the pay is refused. Reverse the salary first.</div>
+<h4 class="flow-title">People</h4>
+<ul class="feature-list">
+  <li><b>List</b> — search by name, filter by Status (Active, Inactive, Left) and Location. Each card shows pay, “Paid through” a date, whether a draft salary is waiting, and tags for login and PIN. 50 to a page.</li>
+  <li><b>Details panel</b> — everything about one person in one place: this month's attendance, leave, their phone page, records, salary, advances, past salaries and bank account. Sections you haven't switched on or may not see are left out.</li>
+  <li><b>Login link</b> — joins a staff record to a <a href="#mod-users">user</a>, so they can clock in from their own login. Their location then comes from Users. The Owner's login can't be linked.</li>
+  <li><b>Joined on</b> — pay never starts before this day.</li>
+  <li><b>Salary</b> — the pay now, planned changes, and earlier pay. A rise from the middle of a month pays each part at its own rate.</li>
+  <li><b>Allowances and deductions</b> — each has a name and is a fixed amount or a percentage of basic pay, every salary.</li>
+  <li><b>Bank account</b> — name, account number and IFSC, for the bank payment list. Kept encrypted. Only the last 4 digits show, and every look at the full number is recorded.</li>
+</ul>
+<h4 class="flow-title">How pay is worked out</h4>
+<div class="table-scroll"><table>
+<thead><tr><th>Pay basis</th><th>Present, Leave (paid), Off</th><th>Not marked</th><th>Half day</th><th>Absent, unpaid leave</th></tr></thead>
+<tbody>
+<tr><td>Monthly, Weekly or Bi-weekly</td><td>Paid</td><td>Paid</td><td>Half</td><td>Not paid</td></tr>
+<tr><td>Daily</td><td>Paid</td><td><b>Not paid</b></td><td>Half</td><td>Not paid</td></tr>
+</tbody></table></div>
+<p>A paid holiday counts as a paid day for everyone, with no mark needed. A half day with paid leave for the other half is a full day's pay. Someone paid only by the piece gets what their approved pieces come to.</p>
+<p>For a salary, one day is worth the salary divided by the days in that month, week or fortnight. Part of a month is paid by days. Days before joining, or after the last day, aren't paid.</p>
+<h4 class="flow-title">Pay</h4>
+<p>Three views: <b>Pay runs</b>, <b>Advances</b> and, once switched on, <b>PF and tax</b>.</p>
+<ul class="feature-list">
+  <li><b>Pay run</b> — salaries for a period, for as many people as you like, in three steps: Attendance, People, Confirm. The list shows the period, staff, what is still to pay, net pay and a status: Draft, To pay, Paid or Reversed.</li>
+  <li><b>Every figure explained</b> — tap a person to see days, basic pay, each allowance, overtime, holiday work, pieces, bonus, fine and advance.</li>
+  <li><b>Bonus or fine</b> — Bonus, Incentive, Arrears, Reimbursement, Fine, or Unused leave, for one salary only.</li>
+  <li><b>Payslip</b> — a PDF once the salary is finalized. On a phone you can share it, for example on WhatsApp. It is in English.</li>
+  <li><b>Bank payment list</b> — an Excel file of people to be paid, with full account numbers. RetailFlow doesn't send money.</li>
+  <li><b>Export register</b> — a CSV of finalized salaries for your accountant.</li>
+  <li><b>Reverse</b> — undoes a finalized or paid salary: its expense goes, the payment is undone in your books, the advance is owed again and the days open up.</li>
+  <li><b>In your books</b> — a finalized pay run appears in <a href="#mod-expenses">Expenses</a> as one total, dated the last day of the period, with no names. It can't be edited or deleted there.</li>
+  <li><b>Two salaries for the same days</b> — if old finalized salaries overlap, a warning names the people, who may have been paid twice.</li>
+</ul>
+<h4 class="flow-title">Advances</h4>
+<ul class="feature-list">
+  <li><b>Taken back by itself</b> — from the next salary in full, or a fixed amount each salary. One month can be skipped. An advance may take the whole salary.</li>
+  <li><b>Not an expense</b> — an advance is money owed to you until it comes back.</li>
+  <li><b>Returned</b> — for cash handed back outside the salary.</li>
+  <li><b>Written off</b> — for money that won't come back. It becomes a salary cost that day.</li>
+  <li><b>Undo</b> — an advance can be undone while none of it has come back. A return or write-off can be undone too, and the person owes it again.</li>
+  <li><b>Earlier advances</b> — a “Check” notice appears if advances from before are not confirmed. They aren't taken from any salary until you say how you entered them.</li>
+</ul>
+<h4 class="flow-title">Leaving and final salary</h4>
+<p>Set a <b>last day</b> and pay, PIN, login and phone page stop by themselves. The last day runs to 6 the next morning so a night shift can finish, and a login ends within an hour after. Shifts planned later are removed. A <b>final salary</b> pays the days left, takes back the whole advance, and can pay unused leave. If the pay doesn't cover the advance, the rest stays owed until you record a return or write it off. Someone can be brought back later; the days away aren't paid.</p>
+<h4 class="flow-title">Leave and holidays</h4>
+<p>Off until you switch on <b>Leave and holidays</b> under Settings → Staff.</p>
+<ul class="feature-list">
+  <li><b>Ready-made leave types</b> — Casual leave (12 days a year), Sick leave (6 days a year) and Unpaid leave. These are common numbers, not a legal minimum. Change them in Settings.</li>
+  <li><b>Your own types</b> — paid or not, so many days a year or a month, or no limit. On 31 December unused days end, carry over (all, or up to a number), or stay until you pay them out.</li>
+  <li><b>Days left</b> — a table of everyone and every type. The leave year is January to December. Someone who joins partway gets a share by month.</li>
+  <li><b>More than they have</b> — is allowed. The form warns you, and the balance goes below zero.</li>
+  <li><b>Month view</b> — on a computer or tablet: people by days, with letters for leave and H for holidays.</li>
+  <li><b>To approve</b> — leave and attendance fixes asked for from the phone page. Declining needs a reason, which the person can read. The Owner aside, nobody can approve their own.</li>
+  <li><b>Days that don't use up leave</b> — holidays, days marked Off, and days off on the rota. Without a rota, mark the weekly off first, or it counts as a day of leave.</li>
+  <li><b>Holidays</b> — a paid day off or not, with or without an extra day's pay for anyone who works it, for every location or one.</li>
+</ul>
+<h4 class="flow-title">Rota</h4>
+<p>Off until you switch on <b>Shifts and rota</b> under Settings → Staff.</p>
+<ul class="feature-list">
+  <li><b>Shifts</b> — a name, start and end, a break, and how many minutes late counts as late (10 at first). A shift can end the next day, or have two parts, such as lunch and dinner.</li>
+  <li><b>Weekly rota</b> — people by days on a computer, one day at a time on a phone. Tap to choose a shift, Day off or Not planned.</li>
+  <li><b>Copy last week</b> — brings over the week before.</li>
+  <li><b>Show to staff</b> — people see nothing on their phone page until you press it. Days not shown yet have a dashed border on a computer. A later change to a shown day appears to them at once.</li>
+  <li><b>Hours this week</b> — planned and worked hours, times late, and missing clock-outs.</li>
+  <li><b>Shifts that take turns</b> — a pattern, such as 7 days of mornings then 7 of nights. It appears once you have two shifts, and fills four weeks at a time when you ask.</li>
+  <li><b>Swaps</b> — staff ask for these from their phone page. The other person agrees first, then you approve. You can't enter a swap yourself: change the two days on the rota.</li>
+</ul>
+<h4 class="flow-title">Overtime</h4>
+<p>Off until you switch on <b>Overtime</b> under Settings → Staff.</p>
+<p>With clock times, extra time of 15 minutes or more over the shift is listed for you to decide: Pay it, Change or Don't pay. You can also add overtime by hand. It is paid at the same rate, 1.5 times or double, which you choose in Settings; double at first. An hour is worth the day's basic pay divided by the shift's hours, or by 8 without a shift.</p>
+<h4 class="flow-title">Piece work and contract workers</h4>
+<p>Each is off until you switch it on under Settings → Staff.</p>
+<ul class="feature-list">
+  <li><b>Jobs</b> — a name and what one piece pays, such as “Shirt stitching”. You choose whether rejected pieces are paid. A new rate counts only for pieces added after it.</li>
+  <li><b>Pieces</b> — added each day for a person, with how many were rejected, and the production run if you use <a href="#mod-manufacturing">Manufacturing</a>. Pieces added by someone without <code>staff.payroll</code> wait for approval. Only approved pieces are paid.</li>
+  <li><b>Contract workers</b> — for people a contractor pays. Count how many came each day, with halves. The card shows the month's total and, with <code>staff.payroll</code>, what the bill should come to. You enter the bill in Expenses yourself.</li>
+  <li><b>Labour cost report</b> — what both cost, and the labour in each production run. See <a href="#mod-reports">Reports</a>. It doesn't change stock value or profit.</li>
+</ul>
+<h4 class="flow-title">PF, ESI and tax</h4>
+<p>Off until you switch on <b>PF, ESI and tax</b> under Settings → Staff.</p>
+<p>For each person you type the PF, ESI, professional tax and TDS to take from pay, and the share you add for PF and ESI. The amounts come off every salary and show on the payslip. The <b>PF and tax</b> view shows what you owe, records your payments, and gives a register for each month in Excel.</p>
+<div class="callout danger"><span class="callout-title">You decide the amounts</span>RetailFlow doesn't work out, suggest or check these amounts. It doesn't file anything, pay the government or remind you of due dates. The register is a plain Excel file, not the upload format of the PF or ESI site. Check with your accountant what applies to you.</div>
+<h4 class="flow-title">Staff records</h4>
+<p>Off until you switch on <b>Staff records</b> under Settings → Staff.</p>
+<ul class="feature-list">
+  <li><b>Personal details</b> — address, emergency contact, date of birth, PAN, UAN and ESI number. All are optional. The three numbers are encrypted, only the last 4 digits show, and seeing one in full needs <code>staff.payroll</code> and is recorded.</li>
+  <li><b>Documents</b> — photos or PDFs up to 5 MB, 20 for each person: ID, Certificate, Contract or Other. With an end date, Today reminds you a month before. No message is sent. Contracts show only to people with <code>staff.payroll</code>.</li>
+  <li><b>Joining and leaving lists</b> — things to tick off, such as “Uniform given” and “Keys returned”. Change the lists in Settings.</li>
+  <li><b>Notes</b> — Note, Praise, Warning or Pay review. Managers can read them. The person can't, and a manager can't see notes about themselves.</li>
+  <li><b>Letters</b> — a one-page offer or joining letter as a PDF, in English, with their pay and joining date.</li>
+</ul>

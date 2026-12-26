@@ -1,0 +1,26 @@
+<p><b>Module overview.</b> A quotation is a written price offer you give a customer before they buy. It lists products, quantities, discounts, GST and a total, and can carry a "valid until" date. A quotation changes nothing in your books: no stock moves, no money is recorded, nothing is reserved. Stock and money move only when you convert it to a sale. It is found under <b>Sales &amp; Billing</b> as <b>Quotations</b>, for shops only: cafés and bars don't have it, and the menu group is hidden while you are working in a warehouse.</p>
+<p><b>UI tour.</b> The list shows Quotation, Customer, Date, Valid Until, Total and Status, 50 to a page, with a search box, a Filters button and <span class="btn">+ New quotation</span>. Opening a quotation shows its lines, totals, notes, <b>Sent History</b> and the buttons that are allowed at its current status. On a phone, the next step is a floating button and everything else is in the menu at the top.</p>
+<div class="table-scroll"><table>
+<thead><tr><th>Status</th><th>What it means</th><th>What you can do next</th></tr></thead>
+<tbody>
+<tr><td><b>Draft</b></td><td>Saved, not yet shared.</td><td>Edit, Send, Accept, Reject</td></tr>
+<tr><td><b>Sent</b></td><td>You used Send at least once.</td><td>Edit, Re-send, Accept, Reject</td></tr>
+<tr><td><b>Accepted</b></td><td>The customer said yes and you recorded it. It no longer expires.</td><td>Convert to Sale, or Cancel</td></tr>
+<tr><td><b>Rejected</b></td><td>The customer said no, or you cancelled an accepted one.</td><td>Nothing. Make a new quotation.</td></tr>
+<tr><td><b>Expired</b></td><td>It was still Draft or Sent after its valid-until date.</td><td>Nothing. Make a new quotation.</td></tr>
+<tr><td><b>Converted</b></td><td>It became a sale.</td><td>Open the sale</td></tr>
+</tbody></table></div>
+<p><b>Micro-features:</b></p>
+<ul class="feature-list">
+<li><b>Numbering</b> — each quotation gets the next number for the year, like QUO-2026-000001.</li>
+<li><b>Customer or walk-in</b> — choose a saved customer, or leave it as a walk-in and type a name for the printed copy.</li>
+<li><b>Prices come from the product</b> — the rate is the product's current selling price and can't be typed over. Use the line discount, in ₹ or %, to offer less. Saving an edited quotation picks up today's product prices again.</li>
+<li><b>Only products you sell</b> — inactive products and items marked not for sale can't be added. Adding a product that is already on the list raises its quantity by 1.</li>
+<li><b>Send on WhatsApp</b> — opens WhatsApp with a ready message: your business name, the quotation number, date, items, totals and validity. You press send in WhatsApp yourself. WhatsApp can't attach the PDF this way, so download it and attach it if the customer wants the document.</li>
+<li><b>Sent History</b> — the date, time and phone number of every Send. It records that you opened WhatsApp from here, not that the message was delivered.</li>
+<li><b>Changed after sending</b> — if you edit a sent quotation, a yellow note reminds you to re-send it.</li>
+<li><b>Automatic expiry</b> — about once a day, drafts and sent quotations past their valid-until date are marked Expired. Without a date, a quotation never expires.</li>
+<li><b>Search, filters and export</b> — search by number, customer or phone; filter by Status and Date; tick rows and choose <span class="btn secondary">Export CSV</span> for the ticked rows on that page. Filters are remembered when you come back.</li>
+<li><b>PDF</b> — <span class="btn secondary">Download PDF</span> opens a printable copy with your logo and colours. It is switched off in demo accounts.</li>
+</ul>
+<div class="callout note"><span class="callout-title">Who can do what</span><p>By default Owners, Managers and Cashiers can view and create quotations. Only Owners and Managers have <b>quotations.update</b>, which shows the Edit, Send, Accept, Reject and Convert buttons. So a cashier can prepare a quotation, but a manager moves it forward.</p></div>

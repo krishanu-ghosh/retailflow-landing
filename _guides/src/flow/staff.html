@@ -1,0 +1,433 @@
+<h4 class="flow-title">People and settings</h4>
+<h4 class="flow-title">Add someone</h4>
+<div class="flow">
+<div class="flow-meta"><span class="badge perm">Requires: staff.manage</span> <span class="badge perm">staff.payroll</span></div>
+<ol>
+  <li>Open <b>Staff → People</b> and click <span class="btn">+ New staff</span>.</li>
+  <li>If they already sign in to RetailFlow, choose them in <span class="field-label">Link to an existing system user (optional)</span>. Their name and phone fill in.</li>
+  <li>Type the <span class="field-label">Full name</span>. Phone and location are optional.</li>
+  <li>Choose the <span class="field-label">Salary basis</span> and type the salary amount. With piece work on, you can switch on <b>Paid only by the piece</b> instead.</li>
+  <li>Check <span class="field-label">Joined on</span> and click <span class="btn">Add staff</span>.</li>
+</ol>
+<p><b>Validation:</b> A name and an amount are required. A login can be linked to one person only, and not the Owner's.</p>
+<p><b>System response:</b> “Staff added”. They appear on Today. If staff records are on, their joining list starts.</p>
+</div>
+<h4 class="flow-title">Change someone's details</h4>
+<div class="flow">
+<div class="flow-meta"><span class="badge perm">Requires: staff.manage</span></div>
+<ol>
+  <li>Tap the person and click <span class="btn secondary">Edit</span>.</li>
+  <li>Change the name, phone, location, designation, joining date or linked login, and click <span class="btn">Save changes</span>.</li>
+</ol>
+<p><b>Validation:</b> The joining date can't be moved across days already paid. Pay isn't changed here. Someone with a login gets their location from Users. You can't change the link to your own login.</p>
+</div>
+<h4 class="flow-title">Set a kiosk PIN</h4>
+<div class="flow">
+<div class="flow-meta"><span class="badge perm">Requires: staff.manage</span></div>
+<ol>
+  <li>Tap the person and click <span class="btn secondary">Set PIN</span> or <span class="btn secondary">Reset PIN</span>.</li>
+  <li>Let them type the <span class="field-label">New PIN (4-6 digits)</span> and again in <span class="field-label">Confirm PIN</span>.</li>
+  <li>Click <span class="btn">Save PIN</span>.</li>
+</ol>
+<p><b>Validation:</b> Digits only, 4 to 6. Both must match.</p>
+<p><b>System response:</b> The new PIN works at once and clears any block. Nobody can look a PIN up later: set a new one.</p>
+</div>
+<h4 class="flow-title">Switch on an HR option</h4>
+<div class="flow">
+<div class="flow-meta"><span class="badge perm">Requires: settings.manage</span></div>
+<ol>
+  <li>Open Settings → <b>Staff</b>.</li>
+  <li>Switch on what you need. Some show more choices below, such as what overtime pays.</li>
+</ol>
+<p><b>Validation:</b> PF, ESI and tax can't be switched off while you still owe money there.</p>
+<p><b>System response:</b> “Saved”. The new tab or section appears under Staff.</p>
+</div>
+<h4 class="flow-title">Add or change a leave type</h4>
+<div class="flow">
+<div class="flow-meta"><span class="badge perm">Requires: settings.manage</span></div>
+<ol>
+  <li>Settings → Staff → <b>Leave types</b>.</li>
+  <li>Click <span class="btn secondary">Add leave type</span> or <span class="btn secondary">Change</span>.</li>
+  <li>Set the name, <span class="field-label">Paid</span>, <span class="field-label">How it is given</span>, the days, and what happens to <span class="field-label">Unused days on 31 December</span>.</li>
+  <li>Click <span class="btn">Save</span>.</li>
+</ol>
+<p><b>Validation:</b> Whole or half days, above zero. Two types in use can't have the same name.</p>
+<p><b>System response:</b> A new number of days starts next year or next month. To stop using a type, open it and click Remove; leave already taken stays.</p>
+</div>
+<h4 class="flow-title">Set where your shop is</h4>
+<div class="flow">
+<div class="flow-meta"><span class="badge perm">Requires: settings.manage</span></div>
+<ol>
+  <li>Needed only for clocking in near the shop. Stand in the shop with a phone.</li>
+  <li>Settings → Staff → <b>Where your shop is</b> → <span class="btn secondary">I'm in this shop now</span>.</li>
+  <li>Allow the browser to use the location. Repeat in each shop.</li>
+</ol>
+<p><b>Validation:</b> The phone must be sure of its place to within 100 metres. Try near a window if it isn't.</p>
+<p><b>System response:</b> “Shop's place saved”.</p>
+</div>
+<h4 class="flow-title">Attendance</h4>
+<h4 class="flow-title">Mark today's attendance</h4>
+<div class="flow">
+<div class="flow-meta"><span class="badge perm">Requires: staff.manage</span></div>
+<ol>
+  <li>Open <b>Staff → Today</b>.</li>
+  <li>Tap Absent, Half, Leave or Off for anyone who isn't in. On a phone, the last three are under More.</li>
+  <li>Click <span class="btn">Mark the other … present</span> and confirm.</li>
+</ol>
+<p><b>Validation:</b> With leave on, Leave asks which kind. You can't mark your own leave unless you are the Owner.</p>
+<p><b>System response:</b> Each tap saves by itself. Tap another button to change a mark.</p>
+</div>
+<h4 class="flow-title">Correct a past day</h4>
+<div class="flow">
+<div class="flow-meta"><span class="badge perm">Requires: staff.manage</span></div>
+<ol>
+  <li>On Today, pick the date and tap the right mark.</li>
+  <li>To add a reason, click <span class="btn secondary">Add with note</span>, choose the person, date and status, write the note and click <span class="btn">Mark attendance</span>.</li>
+</ol>
+<p><b>Validation:</b> Days in a finalized salary can't be changed in a way that alters pay. Days after someone's last day can't be marked.</p>
+<p><b>System response:</b> Clock times are kept. The change is recorded with your name.</p>
+</div>
+<h4 class="flow-title">Say someone has gone home</h4>
+<div class="flow">
+<div class="flow-meta"><span class="badge perm">Requires: staff.manage</span></div>
+<ol>
+  <li>On Today, tap <span class="btn secondary">Left</span> beside the person (“Left for the day” on a phone).</li>
+  <li>If they come back, tap <span class="btn secondary">Back on</span>.</li>
+</ol>
+<p><b>System response:</b> Only the clock-out time changes. Their mark and pay stay the same.</p>
+</div>
+<h4 class="flow-title">Clock in at the shared screen</h4>
+<div class="flow">
+<div class="flow-meta"><span class="badge perm">Requires: staff.attendance.mark</span></div>
+<ol>
+  <li>On the counter device, open Staff and click <span class="btn secondary">Kiosk mode</span>.</li>
+  <li>The person picks their name, types their PIN, and taps Clock in or Clock out.</li>
+</ol>
+<p><b>Validation:</b> They need a PIN. After 3 wrong tries they wait a minute, after 5, 5 minutes.</p>
+<p><b>System response:</b> The time is saved and the day marked Present. Clocking in again after a break is fine; every spell is kept.</p>
+</div>
+<h4 class="flow-title">Clock in from your own login</h4>
+<div class="flow">
+<div class="flow-meta"><span class="badge perm">Requires: staff.attendance.mark</span></div>
+<ol>
+  <li>Open <b>Staff</b>.</li>
+  <li>On “My attendance”, click <span class="btn">Clock in</span> or <span class="btn secondary">Clock out</span>.</li>
+</ol>
+<p><b>Validation:</b> Your login must be linked to your staff record.</p>
+<p><b>System response:</b> “Clocked in” or “Clocked out”.</p>
+</div>
+<h4 class="flow-title">Pay and advances</h4>
+<h4 class="flow-title">Change someone's pay</h4>
+<div class="flow">
+<div class="flow-meta"><span class="badge perm">Requires: staff.payroll</span></div>
+<ol>
+  <li>Tap the person → Salary → <span class="btn secondary">Change pay</span>.</li>
+  <li>Choose the first day of the new pay in <span class="field-label">From</span>. A later day plans it ahead.</li>
+  <li>Change the basis or amount.</li>
+  <li>Use “Add an allowance or deduction” for regular extras. Give it a name, a type, and a fixed amount or % of basic.</li>
+  <li>With PF, ESI and tax on, fill in <span class="field-label">PF, ESI and tax</span>.</li>
+  <li>Click <span class="btn">Save pay</span>.</li>
+</ol>
+<p><b>Validation:</b> The date must be after the last day already paid. Two parts can't share a name.</p>
+<p><b>System response:</b> “Pay changed”, or the date it starts. Cancel a planned change from the same place before it starts.</p>
+</div>
+<h4 class="flow-title">Give an advance</h4>
+<div class="flow">
+<div class="flow-meta"><span class="badge perm">Requires: staff.payroll</span></div>
+<ol>
+  <li>Tap the person → <span class="btn secondary">Record advance</span>, or Pay → Advances → Record advance.</li>
+  <li>Type the amount, how it was paid and the date.</li>
+  <li>For cash, switch on “Taken from this till's drawer” if it came from the open till.</li>
+  <li>Under <span class="field-label">Take it back</span>, choose “All from the next salary” or “A fixed amount each salary”.</li>
+  <li>Save.</li>
+</ol>
+<p><b>Validation:</b> The drawer choice needs an open <a href="#mod-cash-shifts">cash shift</a>.</p>
+<p><b>System response:</b> “Advance recorded”. It comes off salaries by itself.</p>
+</div>
+<h4 class="flow-title">Change, return or undo an advance</h4>
+<div class="flow">
+<div class="flow-meta"><span class="badge perm">Requires: staff.payroll</span></div>
+<ol>
+  <li>Pay → <b>Advances</b>. Tap an advance to change how it is taken back, or <span class="btn danger">Undo advance</span>.</li>
+  <li>For money handed back, click <span class="btn secondary">Record a return</span>, type the amount and how, and save.</li>
+  <li>To undo a return or a write-off, tap it in the History and confirm.</li>
+</ol>
+<p><b>Validation:</b> A return can't be more than is owed. An advance can be undone only while none of it has come back.</p>
+<p><b>System response:</b> The balance is worked out again. Undone lines stay in the list, struck through.</p>
+</div>
+<h4 class="flow-title">Answer for earlier advances</h4>
+<div class="flow">
+<div class="flow-meta"><span class="badge perm">Requires: staff.payroll</span></div>
+<ol>
+  <li>Pay → the notice about earlier advances → <span class="btn secondary">Check them</span>.</li>
+  <li>For each, say how it was entered: not entered (and how it was paid), in Expenses, or in the cashbook.</li>
+  <li>Click <span class="btn">Save answers</span>. Leave “Not sure yet” for any you must look up.</li>
+</ol>
+<p><b>Validation:</b> An answer can't be changed later.</p>
+<p><b>System response:</b> Answered advances start coming off salaries. Ones never entered are added to your books, for the amount still owed.</p>
+</div>
+<h4 class="flow-title">Pay salaries</h4>
+<div class="flow">
+<div class="flow-meta"><span class="badge perm">Requires: staff.payroll</span></div>
+<ol>
+  <li>Pay → <span class="btn">+ New pay run</span>. Check <span class="field-label">From</span> and <span class="field-label">To</span>. It suggests last month.</li>
+  <li><b>Attendance:</b> fix unmarked days, decide overtime and pieces waiting, and untick anyone to leave out. Click <span class="btn">Next: review … people</span>.</li>
+  <li><b>People:</b> check each amount. Tap a person to add a bonus or fine, change the advance taken, or change PF, ESI or tax for this salary. Click <span class="btn">Next: confirm … people</span>.</li>
+  <li><b>Confirm:</b> check the total. Choose <b>Pay later</b>, or <b>Paid already</b> and how.</li>
+  <li>Click <span class="btn">Finalize</span>.</li>
+</ol>
+<p><b>Validation:</b> Nobody can be paid twice for the same days. If a figure changed since the draft, nothing is finalized and you see the old and new amounts.</p>
+<p><b>System response:</b> The amounts are fixed, the expense is posted and payslips are ready. You can stop after Attendance: drafts are kept in the list.</p>
+</div>
+<h4 class="flow-title">Record the payment later</h4>
+<div class="flow">
+<div class="flow-meta"><span class="badge perm">Requires: staff.payroll</span></div>
+<ol>
+  <li>Open the pay run.</li>
+  <li>For a bank transfer, click <span class="btn secondary">Bank payment list</span> for an Excel file and pay from your bank. Keep the file private.</li>
+  <li>Untick anyone not paid yet and click <span class="btn">Pay …</span>.</li>
+  <li>Choose Cash, UPI or Bank transfer, and the date. Click <span class="btn">Mark as paid</span>.</li>
+</ol>
+<p><b>Validation:</b> People without bank details aren't in the bank file.</p>
+<p><b>System response:</b> They move to Paid. RetailFlow records the payment; it doesn't send it.</p>
+</div>
+<h4 class="flow-title">Give a payslip</h4>
+<div class="flow">
+<div class="flow-meta"><span class="badge perm">Requires: staff.payroll</span></div>
+<ol>
+  <li>Open the pay run and tap the person.</li>
+  <li>Click <span class="btn secondary">Open payslip</span>, or <span class="btn secondary">Share payslip</span> on a phone.</li>
+</ol>
+<p><b>Validation:</b> Finalized salaries only.</p>
+<p><b>System response:</b> The PDF opens or your phone's share menu appears. With the phone page on, staff also see it there.</p>
+</div>
+<h4 class="flow-title">Reverse a salary</h4>
+<div class="flow">
+<div class="flow-meta"><span class="badge perm">Requires: staff.payroll</span></div>
+<ol>
+  <li>Open the pay run, tap the person and click <span class="btn danger">Reverse</span>.</li>
+  <li>Read what will be undone, type the <span class="field-label">Reason</span> and click <span class="btn danger">Reverse salary</span>.</li>
+</ol>
+<p><b>Validation:</b> A reason is required.</p>
+<p><b>System response:</b> “Salary reversed”. The days can be corrected and the period run again.</p>
+</div>
+<h4 class="flow-title">Discard a draft</h4>
+<div class="flow">
+<div class="flow-meta"><span class="badge perm">Requires: staff.payroll</span></div>
+<ol>
+  <li>Open the pay run, tap the person and click <span class="btn danger">Discard draft</span>.</li>
+</ol>
+<p><b>System response:</b> “Draft discarded”. Nothing was paid. Add them again from the Attendance step.</p>
+</div>
+<h4 class="flow-title">Export the payroll register</h4>
+<div class="flow">
+<div class="flow-meta"><span class="badge perm">Requires: staff.payroll</span></div>
+<ol>
+  <li>Pay → <span class="btn secondary">Export register</span>.</li>
+  <li>Choose the dates and click <span class="btn">Download CSV</span>.</li>
+</ol>
+<p><b>System response:</b> Lists finalized and paid salaries whose period starts in those dates.</p>
+</div>
+<h4 class="flow-title">Add a bank account</h4>
+<div class="flow">
+<div class="flow-meta"><span class="badge perm">Requires: staff.payroll</span></div>
+<ol>
+  <li>Tap the person → Bank account → <span class="btn secondary">Add</span>. Fill in the name, <span class="field-label">Account number</span> and <span class="field-label">IFSC</span>, and save.</li>
+</ol>
+<p><b>Validation:</b> The number has 6 to 18 digits. An IFSC has 11 characters, like SBIN0001234.</p>
+<p><b>System response:</b> “Bank details saved”. If it is refused because encryption isn't set up, contact RetailFlow support.</p>
+</div>
+<h4 class="flow-title">Pay the government</h4>
+<div class="flow">
+<div class="flow-meta"><span class="badge perm">Requires: staff.payroll</span> <span class="badge perm">PF, ESI and tax on</span></div>
+<ol>
+  <li>Pay on the government's own site first.</li>
+  <li>Pay → <b>PF and tax</b> → <span class="btn secondary">Record payment</span> on that card.</li>
+  <li>Check the amount and date, add the challan number if you like, and save.</li>
+  <li>For the figures of a month, use <span class="btn secondary">Register</span> under By month.</li>
+</ol>
+<p><b>Validation:</b> Not more than is owed. Put late fees and interest under Expenses. This view covers the whole business, so a manager limited to some locations can't open it.</p>
+<p><b>System response:</b> “Payment recorded”. A wrong one can be undone from the list.</p>
+</div>
+<h4 class="flow-title">Leaving</h4>
+<h4 class="flow-title">Someone is leaving</h4>
+<div class="flow">
+<div class="flow-meta"><span class="badge perm">Requires: staff.manage</span></div>
+<ol>
+  <li>Tap the person → <span class="btn secondary">They're leaving</span>.</li>
+  <li>Set the <span class="field-label">Last day they work</span>, add a note if you like, and click <span class="btn">Save</span>.</li>
+</ol>
+<p><b>Validation:</b> Not before they joined, more than a year ahead, or before a day already paid. You can't do this to your own login.</p>
+<p><b>System response:</b> Everything of theirs stops after that day, and later shifts are removed. Use Change last day or They're staying if plans change.</p>
+</div>
+<h4 class="flow-title">Make the final salary</h4>
+<div class="flow">
+<div class="flow-meta"><span class="badge perm">Requires: staff.payroll</span></div>
+<ol>
+  <li>Best on or after the last day, when all days are marked. Open the person → <span class="btn">Final salary</span>.</li>
+  <li>Check the dates and the advance to be taken back. If they have unused paid leave, type the days to pay.</li>
+  <li>Click <span class="btn">Next: check it</span>, then finalize and pay it like any pay run.</li>
+</ol>
+<p><b>Validation:</b> Leave can't be more than they have earned up to the last day. Ask your accountant about dues such as gratuity: RetailFlow doesn't work them out.</p>
+<p><b>System response:</b> A draft salary up to the last day opens. Bonuses and fines on an older draft are kept.</p>
+</div>
+<h4 class="flow-title">Write off what won't come back</h4>
+<div class="flow">
+<div class="flow-meta"><span class="badge perm">Requires: staff.payroll</span></div>
+<ol>
+  <li>After the final salary, open the person → <span class="btn secondary">Write it off</span>.</li>
+  <li>Check the amount and save.</li>
+</ol>
+<p><b>System response:</b> “Written off”. It counts as a salary cost today, and no money moves. You can undo it from Pay → Advances.</p>
+</div>
+<h4 class="flow-title">Bring someone back</h4>
+<div class="flow">
+<div class="flow-meta"><span class="badge perm">Requires: staff.manage</span></div>
+<ol>
+  <li>People → Status: Left → the person → <span class="btn secondary">Bring them back</span>.</li>
+</ol>
+<p><b>System response:</b> They are active from today and the time away isn't paid. Their login stays off: switch it on under <a href="#flow-users">Users</a>.</p>
+</div>
+<h4 class="flow-title">Leave, rota and extras</h4>
+<h4 class="flow-title">Add leave for someone</h4>
+<div class="flow">
+<div class="flow-meta"><span class="badge perm">Requires: staff.manage</span> <span class="badge perm">Leave on</span></div>
+<ol>
+  <li>Leave → <span class="btn">+ Add leave</span>.</li>
+  <li>Choose who, the leave type, and the first and last day. For one day, you can switch on “Half day, worked the other half”.</li>
+  <li>Click <span class="btn">Add leave</span>.</li>
+</ol>
+<p><b>Validation:</b> Up to 92 days at once. It can't cover a day they worked or are already on leave.</p>
+<p><b>System response:</b> “Leave added”, approved and marked on those days. Your own leave waits for someone else, unless you are the Owner.</p>
+</div>
+<h4 class="flow-title">Approve or decline a request</h4>
+<div class="flow">
+<div class="flow-meta"><span class="badge perm">Requires: staff.manage</span> <span class="badge perm">Leave or shifts on</span></div>
+<ol>
+  <li>Open the notice on Today, or the Leave or Rota tab.</li>
+  <li>Under <b>To approve</b>, click <span class="btn">Approve</span>, or <span class="btn secondary">Decline</span> and write why.</li>
+</ol>
+<p><b>Validation:</b> Declining needs a reason. A swap waits for the other person first.</p>
+<p><b>System response:</b> The days are marked, or the shifts change hands. The person sees the answer on their phone page. No message is sent.</p>
+</div>
+<h4 class="flow-title">Cancel approved leave</h4>
+<div class="flow">
+<div class="flow-meta"><span class="badge perm">Requires: staff.manage</span> <span class="badge perm">Leave on</span></div>
+<ol>
+  <li>Leave → “On leave now and next” → <span class="btn danger">Cancel</span> → Cancel leave.</li>
+</ol>
+<p><b>Validation:</b> Not for days in a finalized salary.</p>
+<p><b>System response:</b> “Leave cancelled”. The days go back to their balance.</p>
+</div>
+<h4 class="flow-title">Correct someone's leave balance</h4>
+<div class="flow">
+<div class="flow-meta"><span class="badge perm">Requires: staff.manage</span> <span class="badge perm">Leave on</span></div>
+<ol>
+  <li>Tap the person → Leave → <span class="btn secondary">Correct balance</span>.</li>
+  <li>Choose the type, type how many days they should have left, and save.</li>
+</ol>
+<p><b>Validation:</b> Whole or half days. Not your own, unless you are the Owner.</p>
+<p><b>System response:</b> “Balance corrected”. Use it when you start, for leave taken before.</p>
+</div>
+<h4 class="flow-title">Add or change a holiday</h4>
+<div class="flow">
+<div class="flow-meta"><span class="badge perm">Requires: staff.manage</span> <span class="badge perm">Leave on</span></div>
+<ol>
+  <li>Leave → Holidays → <span class="btn secondary">Add holiday</span>, or Change on one.</li>
+  <li>Set the name, date and, with more locations, where.</li>
+  <li>Choose whether it is a paid day off, and whether anyone who works it gets an extra day's pay. Click <span class="btn">Save</span>.</li>
+</ol>
+<p><b>Validation:</b> One holiday a day for the same place.</p>
+<p><b>System response:</b> “Holiday saved”. Leave already approved for that day is given back. If some salaries were finalized before, you see whose; they stay as they were.</p>
+</div>
+<h4 class="flow-title">Set up shifts</h4>
+<div class="flow">
+<div class="flow-meta"><span class="badge perm">Requires: staff.manage</span> <span class="badge perm">Shifts on</span></div>
+<ol>
+  <li>Rota → <span class="btn secondary">Add shift</span>.</li>
+  <li>Set the name, Starts and Ends, the break, and <span class="field-label">Late after, minutes</span>. For two parts in a day, switch on “They go home and come back”.</li>
+  <li>Click <span class="btn">Save</span>.</li>
+</ol>
+<p><b>Validation:</b> The break can't be longer than the shift. Names can't repeat.</p>
+<p><b>System response:</b> “Shift saved”. Changed times reach days after today.</p>
+</div>
+<h4 class="flow-title">Plan the week</h4>
+<div class="flow">
+<div class="flow-meta"><span class="badge perm">Requires: staff.manage</span> <span class="badge perm">Shifts on</span></div>
+<ol>
+  <li>Rota → choose the week. Click <span class="btn secondary">Copy last week</span> to start from the week before.</li>
+  <li>Tap a person's day and pick a shift or Day off. “Same every day” fills to Sunday.</li>
+  <li>Click <span class="btn">Show to staff</span>.</li>
+</ol>
+<p><b>System response:</b> “Staff can see this week now”. No message is sent; they see it on their phone page.</p>
+</div>
+<h4 class="flow-title">Fill the rota from a pattern</h4>
+<div class="flow">
+<div class="flow-meta"><span class="badge perm">Requires: staff.manage</span> <span class="badge perm">Shifts on, with two or more shifts</span></div>
+<ol>
+  <li>Rota → Shifts that take turns → <span class="btn secondary">Add a pattern</span>.</li>
+  <li>Set the first day, then each turn and its days. Add who follows it, and which turn each starts on. Save.</li>
+  <li>Click <span class="btn">Fill 4 weeks</span> and confirm.</li>
+</ol>
+<p><b>Validation:</b> 2 to 12 turns, each 1 to 31 days.</p>
+<p><b>System response:</b> Days already planned stay as they are. Show each week to staff yourself, and fill again when it runs out.</p>
+</div>
+<h4 class="flow-title">Decide overtime</h4>
+<div class="flow">
+<div class="flow-meta"><span class="badge perm">Requires: staff.manage</span> <span class="badge perm">Overtime on</span></div>
+<ol>
+  <li>On Today, or in the first two steps of a pay run, look at “Overtime to decide”.</li>
+  <li>Click <span class="btn">Pay it</span>, <span class="btn secondary">Change</span> or <span class="btn secondary">Don't pay</span>. To type it yourself, click <span class="btn secondary">Add overtime</span> on Today.</li>
+</ol>
+<p><b>Validation:</b> Not for days ahead or days already paid. Not your own, unless you are the Owner.</p>
+<p><b>System response:</b> “Added to their pay”, in their next salary.</p>
+</div>
+<h4 class="flow-title">Add piece work</h4>
+<div class="flow">
+<div class="flow-meta"><span class="badge perm">Requires: staff.manage</span> <span class="badge perm">Piece work on</span></div>
+<ol>
+  <li>First add a job and its rate (needs staff.payroll), on the Piece work card or in Settings → Staff.</li>
+  <li>On Today → Piece work, click <span class="btn">Add pieces</span>. Choose who, the job, the day, how many were made and how many rejected. Save.</li>
+  <li>Someone with staff.payroll clicks <span class="btn">Approve</span> or Decline on ones that wait.</li>
+</ol>
+<p><b>Validation:</b> Rejected can't be more than made. Not for days ahead.</p>
+<p><b>System response:</b> “Added to their pay”, or “Sent for approval”.</p>
+</div>
+<h4 class="flow-title">Count contract workers</h4>
+<div class="flow">
+<div class="flow-meta"><span class="badge perm">Requires: staff.manage</span> <span class="badge perm">Contract workers on</span></div>
+<ol>
+  <li>Add the contractor and the daily rate for one worker (needs staff.payroll).</li>
+  <li>On Today → Contract workers, click <span class="btn secondary">Add workers</span> and type how many came. Half a day is 0.5.</li>
+</ol>
+<p><b>System response:</b> The month's total updates. When the bill comes, compare it and enter it under <a href="#flow-expenses">Expenses</a>.</p>
+</div>
+<h4 class="flow-title">Keep details and documents</h4>
+<div class="flow">
+<div class="flow-meta"><span class="badge perm">Requires: staff.manage</span> <span class="badge perm">Staff records on</span></div>
+<ol>
+  <li>Tap the person → Personal details → <span class="btn secondary">Edit</span>, or Documents → <span class="btn secondary">Add</span>.</li>
+  <li>For a document, choose a photo or PDF, what it is, and when it runs out. Save.</li>
+</ol>
+<p><b>Validation:</b> Up to 5 MB and 20 for each person. Contracts need staff.payroll. We suggest not keeping Aadhaar cards.</p>
+<p><b>System response:</b> “Document saved”. Each time someone opens it, that is recorded.</p>
+</div>
+<h4 class="flow-title">Make an offer or joining letter</h4>
+<div class="flow">
+<div class="flow-meta"><span class="badge perm">Requires: staff.manage</span> <span class="badge perm">staff.payroll</span> <span class="badge perm">Staff records on</span></div>
+<ol>
+  <li>Tap the person → Documents → <span class="btn secondary">Make an offer or joining letter</span>.</li>
+  <li>Choose the letter, the days of notice, and add anything else.</li>
+  <li>Click <span class="btn">Make letter</span>, then open or share it.</li>
+</ol>
+<p><b>System response:</b> A one-page PDF to print and sign. It isn't saved in RetailFlow. Have your accountant or lawyer check the wording if you are unsure.</p>
+</div>
+<h4 class="flow-title">Tick off joining and leaving lists, and add notes</h4>
+<div class="flow">
+<div class="flow-meta"><span class="badge perm">Requires: staff.manage</span> <span class="badge perm">Staff records on</span></div>
+<ol>
+  <li>Tap the person. Tick each thing as it is done. <span class="btn secondary">Change</span> adds or removes a line for this person.</li>
+  <li>Under Notes, click <span class="btn secondary">Add</span>, choose the type and write it.</li>
+</ol>
+<p><b>System response:</b> Setting a last day starts the leaving list. Deleted notes are gone for good.</p>
+</div>

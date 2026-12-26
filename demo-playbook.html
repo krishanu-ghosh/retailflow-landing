@@ -256,14 +256,14 @@
   .intro-block { margin-bottom: 48px; }
   .intro-block h2 { font-size: 22px; margin: 0 0 12px; }
   .intro-block p { color: var(--ink-soft); max-width: 68ch; }
-  .acts-summary { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin: 20px 0 8px; }
+  .acts-summary { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px; margin: 20px 0 8px; }
   @media (max-width: 800px) { .acts-summary { grid-template-columns: repeat(2, 1fr); } }
   @media (max-width: 480px) { .acts-summary { grid-template-columns: 1fr; } }
   .act-summary-card { border: 1px solid var(--line); background: var(--bg-raised); border-radius: 4px; padding: 14px 16px; }
   .act-summary-card .as-num { font-family: var(--font-mono); font-size: 11px; color: var(--accent); letter-spacing: 0.06em; text-transform: uppercase; }
   .act-summary-card h4 { font-size: 14.5px; margin: 5px 0 6px; }
   .act-summary-card p { margin: 0; font-size: 13px; color: var(--ink-soft); }
-  .lengths { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin: 20px 0 28px; }
+  .lengths { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; margin: 20px 0 28px; }
   @media (max-width: 640px) { .lengths { grid-template-columns: 1fr; } }
   .length-card { border: 1px solid var(--line); background: var(--bg-raised); border-radius: 4px; padding: 16px 18px; }
   .length-card .len-time { font-family: var(--font-mono); font-size: 12px; color: var(--accent); text-transform: uppercase; letter-spacing: 0.06em; }
@@ -803,7 +803,7 @@
   <button type="button" class="tool-btn current-stage-btn" id="checkCurrentStage" disabled aria-pressed="false" title="Scroll into a stage to mark it" aria-label="Mark current stage complete">
     <span class="csb-check">✓</span><span class="csb-label">—</span>
   </button>
-  <span class="tools-progress" id="progressCount" aria-label="Stages checked off">0/13</span>
+  <span class="tools-progress" id="progressCount" aria-label="Stages checked off">0/22</span>
   <button type="button" class="tool-btn" id="startDemoBtn" title="Start the call timer" aria-label="Start the call timer">▶ Start</button>
   <button type="button" class="tools-progress tools-pace" id="pacePill" aria-label="Elapsed time versus budgeted time — click to pause" hidden></button>
   <button type="button" class="tool-btn" id="resetProgress" title="Reset everything for a fresh call" aria-label="Reset everything for a fresh call">↺</button>
@@ -814,11 +814,12 @@
   <div class="masthead">
     <p class="eyebrow">RetailFlow · Internal · Sales Enablement</p>
     <h1>The Demo Playbook</h1>
-    <p class="dek">Four acts, not a sidebar scroll: the money story, the analytics payoff, the operational depth, and trust &amp; control — in the order a room of buyers actually cares about them.</p>
+    <p class="dek">Five acts, not a sidebar scroll: the money story, the payoff, the back office, trust &amp; control, and a separate act for cafés &amp; bars — in the order a room of buyers actually cares about them.</p>
     <div class="meta-row">
-      <span class="meta-chip">13 stages · 4 acts</span>
-      <span class="meta-chip">full walkthrough ≈ 58 min</span>
+      <span class="meta-chip">22 stages · 5 acts</span>
+      <span class="meta-chip">Full shop path ≈ 78 min</span>
       <span class="meta-chip">Quick path ≈ 35 min</span>
+      <span class="meta-chip">Café &amp; bar path ≈ 39 min</span>
       <span class="meta-chip">tenant app only — platform/superadmin console not included</span>
     </div>
   </div>
@@ -837,31 +838,43 @@
         <li><a href="#stage-1"><span class="toc-num">01</span>POS Billing<span class="toc-time">6m</span></a></li>
         <li><a href="#stage-2"><span class="toc-num">02</span>Sales History<span class="toc-time">4m</span></a></li>
         <li><a href="#stage-3"><span class="toc-num">03</span>Customers<span class="toc-time">5m</span></a></li>
-        <li><a href="#stage-4"><span class="toc-num">04</span>Cashbook<span class="toc-time">4m</span></a></li>
+        <li><a href="#stage-4"><span class="toc-num">04</span>Cash Shifts &amp; Cashbook<span class="toc-time">4m</span></a></li>
         <li><a href="#stage-5"><span class="toc-num">05</span>Expenses<span class="toc-time">3m</span></a></li>
       </ol>
       <p class="toc-act">Act II — Proof it adds up</p>
       <ol>
         <li><a href="#stage-6"><span class="toc-num">06</span>Dashboard<span class="toc-time">5m</span></a></li>
         <li><a href="#stage-7"><span class="toc-num">07</span>Reports<span class="toc-time">6m</span></a></li>
+        <li><a href="#stage-8"><span class="toc-num">08</span>Accounting &amp; Bank<span class="toc-time">4m</span></a></li>
       </ol>
       <p class="toc-act">Act III — Running the back office</p>
       <ol>
-        <li><a href="#stage-8"><span class="toc-num">08</span>Products &amp; Catalog<span class="toc-time">9m</span></a></li>
-        <li><a href="#stage-9"><span class="toc-num">09</span>Stock Count<span class="toc-time">3m</span></a></li>
-        <li><a href="#stage-10"><span class="toc-num">10</span>Suppliers &amp; Purchases<span class="toc-time">6m</span></a></li>
+        <li><a href="#stage-9"><span class="toc-num">09</span>Products &amp; Catalog<span class="toc-time">9m</span></a></li>
+        <li><a href="#stage-10"><span class="toc-num">10</span>Stock Count<span class="toc-time">3m</span></a></li>
+        <li><a href="#stage-11"><span class="toc-num">11</span>Suppliers &amp; Purchases<span class="toc-time">6m</span></a></li>
+        <li><a href="#stage-12"><span class="toc-num">12</span>Quotations, Challans &amp; Credit Notes<span class="toc-time">4m</span></a></li>
+        <li><a href="#stage-13"><span class="toc-num">13</span>Online Store<span class="toc-time">4m</span></a></li>
+        <li><a href="#stage-14"><span class="toc-num">14</span>Locations &amp; Transfers<span class="toc-time">3m</span></a></li>
       </ol>
       <p class="toc-act">Act IV — Trust &amp; control</p>
       <ol>
-        <li><a href="#stage-11"><span class="toc-num">11</span>Users &amp; Roles<span class="toc-time">3m</span></a></li>
-        <li><a href="#stage-12"><span class="toc-num">12</span>Audit Log<span class="toc-time">2m</span></a></li>
-        <li><a href="#stage-13"><span class="toc-num">13</span>Settings<span class="toc-time">2m</span></a></li>
+        <li><a href="#stage-15"><span class="toc-num">15</span>Staff &amp; Payroll<span class="toc-time">5m</span></a></li>
+        <li><a href="#stage-16"><span class="toc-num">16</span>Users &amp; Roles<span class="toc-time">3m</span></a></li>
+        <li><a href="#stage-17"><span class="toc-num">17</span>Audit Log<span class="toc-time">2m</span></a></li>
+        <li><a href="#stage-18"><span class="toc-num">18</span>Settings<span class="toc-time">2m</span></a></li>
+      </ol>
+      <p class="toc-act">Act V — Cafés &amp; bars</p>
+      <ol>
+        <li><a href="#stage-19"><span class="toc-num">19</span>Tables, Open Bills &amp; Live Outlet<span class="toc-time">5m</span></a></li>
+        <li><a href="#stage-20"><span class="toc-num">20</span>Kitchen Board<span class="toc-time">4m</span></a></li>
+        <li><a href="#stage-21"><span class="toc-num">21</span>Menu, Recipes &amp; Stock<span class="toc-time">5m</span></a></li>
+        <li><a href="#stage-22"><span class="toc-num">22</span>QR Menu, Offers &amp; Bar Rules<span class="toc-time">5m</span></a></li>
       </ol>
       <p class="toc-label">Reference</p>
       <ol class="toc-appendix">
         <li><a href="#gaps">Objection handling</a></li>
         <li><a href="#permissions">Permission map</a></li>
-        <li><a href="#shortcuts">Shortcuts &amp; module toggles</a></li>
+        <li><a href="#shortcuts">Shortcuts &amp; hidden modules</a></li>
       </ol>
       </div>
      </details>
@@ -901,7 +914,7 @@
 
       <section class="intro-block" id="prep">
         <h2>How to use this</h2>
-        <p>Going down the sidebar top-to-bottom front-loads Dashboard and back-loads the modules that actually make a prospect say yes. This script is built around four acts instead, ordered by what a buyer cares about, not by where a screen sits in the nav or which table it reads from:</p>
+        <p>Going down the sidebar top-to-bottom front-loads the Dashboard and back-loads the modules that actually make a prospect say yes. This script is built around five acts instead, ordered by what a buyer cares about. Four are for shops; the fifth is for cafés and bars:</p>
         <div class="acts-summary">
           <div class="act-summary-card">
             <div class="as-num">Act I</div>
@@ -911,51 +924,66 @@
           <div class="act-summary-card">
             <div class="as-num">Act II</div>
             <h4>Proof it adds up</h4>
-            <p>Everything from Act I rolling up live into KPIs and a real drill-down. The payoff moment.</p>
+            <p>Act I rolling up live into the Dashboard, the reports and proper books. The payoff moment.</p>
           </div>
           <div class="act-summary-card">
             <div class="as-num">Act III</div>
             <h4>Running the back office</h4>
-            <p>Catalog, stock counts, suppliers and purchasing — the setup and upkeep behind Acts I and II.</p>
+            <p>Catalog, stock, purchasing, paperwork, the online store and more than one location.</p>
           </div>
           <div class="act-summary-card">
             <div class="as-num">Act IV</div>
             <h4>Trust &amp; control</h4>
-            <p>Roles, an audit trail, and the dials that make this business behave like itself, not a generic one.</p>
+            <p>Staff and salaries, roles, an audit trail, and the settings that make this business behave like itself.</p>
+          </div>
+          <div class="act-summary-card">
+            <div class="as-num">Act V</div>
+            <h4>Cafés &amp; bars</h4>
+            <p>Tables, the kitchen screen, recipes and the QR menu. Open here for a food business; skip it for a shop.</p>
           </div>
         </div>
-        <p>The practical upshot: each length below is a fixed, curated set of stages — not simply "the first N acts" — so you always know exactly what's in and out before you're on the call.</p>
+        <p>Nobody should sit through all 22 stages. Pick a path below before the call. Each one is a fixed set of stages, so you always know what's in and what's out.</p>
         <div class="lengths">
           <div class="length-card" data-path="quick">
             <div class="len-time">≈ 35 min</div>
             <h4>Quick</h4>
-            <p>POS Billing, Sales History, Customers, Dashboard, Products &amp; Catalog, Suppliers &amp; Purchases (Stages 1, 2, 3, 6, 8, 10). The full sell → prove-it → restock loop, without the Reports drill-down, cash/expense bookkeeping, or the trust-and-control stack.</p>
-            <p class="len-use"><strong>Use when:</strong> a shorter call or a prospect pressed for time — it still closes the operational loop and backs it with real numbers on the Dashboard.</p>
+            <p>POS Billing, Sales History, Customers, Dashboard, Products &amp; Catalog, Suppliers &amp; Purchases (Stages 1, 2, 3, 6, 9, 11). The full sell → prove it → restock loop.</p>
+            <p class="len-use"><strong>Use when:</strong> a shorter call, or a prospect pressed for time. It still closes the loop and backs it with real numbers.</p>
           </div>
           <div class="length-card" data-path="standard">
-            <div class="len-time">≈ 49 min</div>
+            <div class="len-time">≈ 54 min</div>
             <h4>Standard</h4>
-            <p>Everything in Quick, plus Reports, Expenses, Stock Count, and Settings (adds Stages 5, 7, 9, 13). Layers in the report drill-down, cash discipline, shrinkage/loss prevention, and the configuration story.</p>
-            <p class="len-use"><strong>Use when:</strong> the default length for most calls with the actual decision-maker — past pure discovery, before the governance deep-dive.</p>
+            <p>Everything in Quick, plus Expenses, Reports, Stock Count, Staff &amp; Payroll and Settings (adds Stages 5, 7, 10, 15, 18).</p>
+            <p class="len-use"><strong>Use when:</strong> the default for a shop, with the person who decides.</p>
           </div>
           <div class="length-card" data-path="full">
-            <div class="len-time">≈ 58 min</div>
-            <h4>Full</h4>
-            <p>Everything in Standard, plus Cashbook, Audit Log, and Users &amp; Roles (adds Stages 4, 11, 12) — all 13 stages.</p>
-            <p class="len-use"><strong>Use when:</strong> a second call, a multi-stakeholder room, or anyone who'll push on roles, audit, or data control before they'll sign off.</p>
+            <div class="len-time">≈ 78 min</div>
+            <h4>Full shop</h4>
+            <p>All of Acts I to IV (Stages 1–18). Adds cash shifts, accounting, paperwork, the online store, locations, roles and the audit log.</p>
+            <p class="len-use"><strong>Use when:</strong> a second call or a room with several people. Better split over two calls: Acts I and II first, then III and IV.</p>
+          </div>
+          <div class="length-card" data-path="cafe">
+            <div class="len-time">≈ 39 min</div>
+            <h4>Café &amp; bar</h4>
+            <p>Act V first (Stages 19–22), then Cash Shifts &amp; Cashbook, Dashboard, Reports and Staff &amp; Payroll (Stages 4, 6, 7, 15).</p>
+            <p class="len-use"><strong>Use when:</strong> any café, bar or restaurant, on a food business login.</p>
           </div>
         </div>
-        <p class="path-hint">Tap a length above to dim everything outside that path — tap it again to clear.</p>
+        <p class="path-hint">Tap a path above to dim everything outside it — tap it again to clear.</p>
         <h3 style="margin-top:32px;">Before the call</h3>
         <ul class="prep-list">
-          <li><button type="button" class="prep-check" data-prep-id="prep-1" aria-pressed="false" aria-label="Mark prep item complete"></button><span class="prep-text">Log in as an <strong>Owner</strong>-role user — the only role with all 22 permissions, so nothing is hidden mid-call. If you're deliberately demonstrating role differences, decide in advance which stage you'll switch to a Manager or Cashier login for.</span></li>
-          <li><button type="button" class="prep-check" data-prep-id="prep-2" aria-pressed="false" aria-label="Mark prep item complete"></button><span class="prep-text">Confirm none of the seven toggleable modules are hidden for this tenant — <strong>Suppliers, Purchases, Expenses, Cashbook, Stock Count, Audit Log, Categories</strong>. That list is managed outside the tenant app, so check with onboarding/support ahead of time rather than discovering a missing sidebar item live.</span></li>
-          <li><button type="button" class="prep-check" data-prep-id="prep-3" aria-pressed="false" aria-label="Mark prep item complete"></button><span class="prep-text">Seed 15–20 products across 2–3 categories, a few with photos, at least one with its own batch barcode, and one sitting below its minimum stock — you need that last one for the reorder/low-stock moment in Stages 6 and 8.</span></li>
-          <li><button type="button" class="prep-check" data-prep-id="prep-4" aria-pressed="false" aria-label="Mark prep item complete"></button><span class="prep-text">Seed 2–3 customers with phone numbers (for the WhatsApp invoice and credit demo) and 1–2 suppliers.</span></li>
-          <li><button type="button" class="prep-check" data-prep-id="prep-5" aria-pressed="false" aria-label="Mark prep item complete"></button><span class="prep-text">Backdate a handful of sales, purchases, and expenses so Dashboard and Reports aren't empty on first load — an empty chart undersells the analytics story badly.</span></li>
-          <li><button type="button" class="prep-check" data-prep-id="prep-6" aria-pressed="false" aria-label="Mark prep item complete"></button><span class="prep-text">If you're demoing the camera barcode scanner, use HTTPS (or localhost) and grant camera permission before the call starts — it refuses to run in an insecure context.</span></li>
-          <li><button type="button" class="prep-check" data-prep-id="prep-7" aria-pressed="false" aria-label="Mark prep item complete"></button><span class="prep-text">If you're demoing the UPI QR at checkout, confirm the tenant has a UPI VPA configured — it shows read-only in Settings, so set it up beforehand if missing.</span></li>
-          <li><button type="button" class="prep-check" data-prep-id="prep-8" aria-pressed="false" aria-label="Mark prep item complete"></button><span class="prep-text">Keep a phone on hand to actually receive the WhatsApp invoice — it's a real <span class="mono">wa.me</span> deep link; worth tapping once in rehearsal so you're not surprised live.</span></li>
+          <li><button type="button" class="prep-check" data-prep-id="prep-1" aria-pressed="false" aria-label="Mark prep item complete"></button><span class="prep-text">Log in as an <strong>Owner</strong>, the only role that always has every permission, so nothing is hidden mid-call. If you'll show role differences, have a Cashier login ready in a second browser.</span></li>
+          <li><button type="button" class="prep-check" data-prep-id="prep-2" aria-pressed="false" aria-label="Mark prep item complete"></button><span class="prep-text">Use a <strong>shop</strong> login for Acts I–IV and a <strong>café or bar</strong> login for Act V. The business type decides which pages exist, and it isn't something to switch during a call.</span></li>
+          <li><button type="button" class="prep-check" data-prep-id="prep-3" aria-pressed="false" aria-label="Mark prep item complete"></button><span class="prep-text">Check Settings → Plan. Anything greyed with a lock in the menu isn't in this business's plan. Know which stages that affects, and what the prospect's own plan would include.</span></li>
+          <li><button type="button" class="prep-check" data-prep-id="prep-4" aria-pressed="false" aria-label="Mark prep item complete"></button><span class="prep-text">Check that none of the eight modules RetailFlow can hide are hidden here — <strong>Suppliers, Purchases, Expenses, Cashbook, Accounting, Stock Count, Audit Log, Categories</strong>.</span></li>
+          <li><button type="button" class="prep-check" data-prep-id="prep-5" aria-pressed="false" aria-label="Mark prep item complete"></button><span class="prep-text">Don't use a self-serve demo account for stages that need PDFs, imports, the online store's settings or the QR menu's public links. Those are switched off there. Use a normal test business.</span></li>
+          <li><button type="button" class="prep-check" data-prep-id="prep-6" aria-pressed="false" aria-label="Mark prep item complete"></button><span class="prep-text">Seed 15–20 products in 2–3 categories, a few with photos, one with two batches at different costs, and one below its minimum stock. You need that last one in Stages 6 and 9.</span></li>
+          <li><button type="button" class="prep-check" data-prep-id="prep-7" aria-pressed="false" aria-label="Mark prep item complete"></button><span class="prep-text">Seed 2–3 customers and 1–2 suppliers. Give one customer <strong>your own phone number</strong>, for the WhatsApp bill and the payment reminder.</span></li>
+          <li><button type="button" class="prep-check" data-prep-id="prep-8" aria-pressed="false" aria-label="Mark prep item complete"></button><span class="prep-text">Have a few weeks of sales, purchases and expenses in the account, so the Dashboard and Reports aren't empty. An empty chart undersells the story badly.</span></li>
+          <li><button type="button" class="prep-check" data-prep-id="prep-9" aria-pressed="false" aria-label="Mark prep item complete"></button><span class="prep-text">For Staff, add 3–4 people with last month's attendance marked, so a pay run has something to work out.</span></li>
+          <li><button type="button" class="prep-check" data-prep-id="prep-10" aria-pressed="false" aria-label="Mark prep item complete"></button><span class="prep-text">For a food business: add tables, stations, a few items with recipes and one happy hour. Register the till and <strong>open a cash shift</strong>, or billing will be blocked.</span></li>
+          <li><button type="button" class="prep-check" data-prep-id="prep-11" aria-pressed="false" aria-label="Mark prep item complete"></button><span class="prep-text">For the UPI QR and the payment link, check that a UPI ID shows under Settings → Business. If it doesn't, ask RetailFlow support to add it first.</span></li>
+          <li><button type="button" class="prep-check" data-prep-id="prep-12" aria-pressed="false" aria-label="Mark prep item complete"></button><span class="prep-text">For the camera scanner, allow the camera for the site before the call. For the kitchen board, have a second device signed in, with the sound tapped on once.</span></li>
         </ul>
       </section>
 
@@ -977,49 +1005,51 @@
         <div class="chip-row">
           <span class="chip mono">/sales/new</span>
           <span class="chip perm">sales.create</span>
-          <span class="chip perm">reports.profit (margin preview)</span>
+          <span class="chip perm">reports.profit (profit on the bill)</span>
         </div>
         <p class="hook">This is the screen a cashier lives in all day. Open here, not the dashboard — a real sale in the first sixty seconds is what makes everything after it feel earned rather than staged.<button type="button" class="hook-copy" aria-label="Copy this line" title="Copy this line">⧉</button></p>
 
         <h3>Finding a product</h3>
+
         <ul class="feat-list">
-          <li>Type-ahead search — press <span class="kbd">F1</span> anywhere on the screen to jump straight to it, searches active products by name with price shown inline.</li>
-          <li>Dedicated barcode field for a USB/keyboard-wedge scanner: scan, it submits on Enter automatically.</li>
-          <li>No scanner handy? Any fast keystroke sequence ending in Enter is treated as a scan — works with any wedge scanner, no setup screen needed.</li>
-          <li><b>📷 Scan</b> opens the device camera — reads EAN-13/8, UPC-A/E, Code128/39/93, ITF, Codabar and QR, with a torch toggle and an aiming guide; falls back to a WASM scanner automatically on iOS Safari where the native API isn't available.</li>
-          <li>Empty search box shows a <b>Recently sold</b> quick-add grid (12 tiles, refreshed after every sale) — a good one-tap moment for a shop's bread-and-butter items.</li>
-          <li>Out-of-stock and deactivated products are blocked with a clear toast, not a silent failure or a broken cart.</li>
-          <li>If a product has stock split across more than one active batch, a batch picker appears — batch number, remaining qty, price, and (with margin permission on) per-unit profit.</li>
+          <li>Type-ahead search by name, SKU or barcode — press <span class="kbd">F1</span> to jump straight to it. Arrow keys and <span class="kbd">Enter</span> pick a result.</li>
+          <li>A USB barcode scanner works at any moment, with no field to click first. A failed scan beeps and flashes red, so the cashier notices without looking up.</li>
+          <li><b>Scan</b> uses the device camera for retail barcodes and QR codes, with a flashlight button if the camera has one.</li>
+          <li>An empty search box shows the last 12 products sold, one tap each.</li>
+          <li>Out-of-stock and deactivated products are blocked with a clear message.</li>
+          <li>If a product has more than one batch in stock, a batch picker shows what is left, expiry, price and (if you may see profit) margin per unit.</li>
         </ul>
 
         <h3>Building the cart</h3>
+
         <ul class="feat-list">
-          <li>Qty stepper or type a quantity directly — fractional quantities work for KG/LITER-priced items, capped at total stock with a "Max stock: N" hint.</li>
-          <li>Per-line discount, toggled between <b>₹</b> and <b>%</b>.</li>
-          <li>Bill-level discount (₹ or %) spreads proportionally across lines that don't already carry their own discount — nothing gets double-discounted.</li>
-          <li>Optional warranty checkbox with a month picker (1–600 months) and a live "valid up to" date preview.</li>
-          <li>Running totals: Subtotal, Discount, Tax (GST), Final price — plus, when margin permission is on, a live projected profit and margin %, colored red if negative. Good moment to show a Manager-level login sees this and a Cashier login doesn't.</li>
+          <li>Type or step the quantity. Fractions work for items sold by weight or volume, and it stops at the stock you have: "Only N of X in stock".</li>
+          <li>Discount on a line, on the whole bill, or both, in ₹ or %.</li>
+          <li><b>Hold sale</b> parks this bill, serves the next customer and brings it back later. Anyone billing at that location can resume it.</li>
+          <li>Extra charges such as packing or freight (with GST if needed), round-off, and a warranty with its "valid up to" date.</li>
+          <li>Profit on the bill for people allowed to see it, with an eye icon to hide it from the customer. A Cashier login doesn't see it at all.</li>
         </ul>
 
-        <h3>Taking payment — <span class="kbd">F3</span> / <span class="kbd">F4</span></h3>
+        <h3>Taking payment — <span class="kbd">F4</span> / <span class="kbd">F3</span></h3>
+
         <ul class="feat-list">
-          <li>Customer picker: search by name or phone, "Walk-in" for no account, or add a brand-new customer inline without leaving the sale.</li>
-          <li>If the customer already carries store credit, a banner offers to apply it in one click.</li>
-          <li>Methods: <b>Cash, UPI, Card, Bank Transfer</b>, or <b>Credit</b> against the customer's own balance — plus "Exact cash" and "Full credit" one-tap shortcuts.</li>
-          <li>"Split across multiple methods" reveals all four amount fields at once and keeps them balanced as you type.</li>
-          <li>"Generate QR" renders a genuine UPI deep-link QR code using the business's configured VPA.</li>
-          <li>Change owed can be handed back as cash, or — one checkbox — credited straight to the customer's account instead.</li>
-          <li>"Print Invoice" is pre-checked from a business setting; completing the sale streams a real PDF into a new tab and triggers print.</li>
-          <li>The Complete button's label updates live to say exactly what will happen — <i>"Complete — ₹40 credit," "Complete — Change ₹15"</i> — worth calling out as a small trust-building detail.</li>
+          <li>Walk-in, an existing customer, a new one made on the spot, or just a name on this bill.</li>
+          <li><b>Cash, UPI, Card, Bank Transfer</b>, or part on <b>credit</b>. "Exact cash", next-note buttons and "Full credit" save typing. <b>Split across multiple methods</b> keeps the amounts balanced.</li>
+          <li><b>Generate QR</b> shows a UPI QR for the exact amount, using the business's own UPI ID.</li>
+          <li>Coupons, loyalty points, store credit and open credit notes can all be applied here.</li>
+          <li>Change can go back as cash, or stay as credit on a saved customer's account.</li>
+          <li>The complete button says exactly what will happen — <i>"Complete — ₹40.00 credit"</i>, <i>"Complete — Change ₹15.00"</i>.</li>
+          <li>Prints in A4, 58mm or 80mm. A receipt card shows the bill number and the change to give.</li>
         </ul>
 
         <div class="callout tip">
           <span class="callout-label">Why it lands well</span>
-          <p>Nothing here is trusted from the browser — totals, batch allocation, and payment validation are all recomputed server-side. A cashier physically cannot push a discount past what a manager should see.</p>
+          <p>Totals, stock and payments are checked again by the server, not trusted from the browser. With the discount cap on, a cashier can't go past it until a different person with permission enters their own email and password.</p>
         </div>
+
         <div class="callout gap">
           <span class="callout-label">Know this gap</span>
-          <p>There's no hold/park-sale today — a cart is either completed or abandoned, there's no suspend-and-resume for a second customer mid-transaction. If asked, say so plainly rather than improvising around it.</p>
+          <p>Sales can't be completed offline. The cart stays safe in that browser until the connection is back. And the UPI QR doesn't confirm payment: the cashier checks their own UPI app or soundbox. Say both plainly if asked.</p>
         </div>
         <p class="transition">Ring up this sale as a <b>credit sale for an existing customer</b>, paid partly in cash — you'll need both threads in the next three stages. Then walk straight into Sales.</p>
       </section>
@@ -1037,31 +1067,38 @@
           <span class="chip perm">sales.view</span>
           <span class="chip perm">sales.cancel</span>
           <span class="chip perm">sales.refund</span>
+          <span class="chip perm">refund_requests.manage</span>
         </div>
-        <p class="hook">Show the sale you just rang up landing here instantly, then use that exact sale to demo void, refund, and the WhatsApp send — all from one drawer.<button type="button" class="hook-copy" aria-label="Copy this line" title="Copy this line">⧉</button></p>
+        <p class="hook">Show the sale you just rang up landing here instantly, then use that exact sale to show void, refund and the WhatsApp send — all from one drawer.<button type="button" class="hook-copy" aria-label="Copy this line" title="Copy this line">⧉</button></p>
 
         <h3>The list</h3>
+
         <ul class="feat-list">
-          <li>Columns: Invoice #, Customer, Date, Total, Paid, Balance (color-coded), Status badge (Active / Voided / Refunded).</li>
-          <li>Search by invoice number; a day-or-range date filter with a one-click "Clear dates."</li>
-          <li>Two distinct empty states — genuinely no sales, versus filters excluding everything (with its own "clear filters" link) — small detail, but it keeps a filtered demo from looking broken.</li>
-          <li>Row actions: <b>Details</b> drawer, and — only when the sale has a customer with a phone on file — a one-tap <b>Send on WhatsApp</b> that opens a prefilled, itemized invoice message.</li>
+          <li>Search by invoice number; filter by status, date and location, with shortcuts such as Today and Last month.</li>
+          <li><b>+ Save view</b> keeps a set of filters under a name, in that browser.</li>
+          <li><b>Send on WhatsApp</b> opens WhatsApp with the bill written out. It needs a saved customer with a phone number.</li>
         </ul>
 
         <h3>The detail drawer</h3>
+
         <ul class="feat-list">
-          <li>Full line items, including batch allocation when a sale spanned batches (e.g. "BATCH123 ×2, BATCH124 ×1").</li>
-          <li>Payments list, warranty block if applicable, and Print Invoice.</li>
-          <li><b>Record payment</b> — for a credit sale with a balance, reuses the same oldest-invoice-first allocation logic shown next, in Customers.</li>
-          <li><b>Void</b> — auto-disables once the business's configured void window (default 12 hours) has passed, with a tooltip explaining why.</li>
-          <li><b>Refund</b> — auto-disables once the refund window (default 7 days) has passed; choose to refund to the customer's credit balance or pay cash straight from the register.</li>
+          <li>Every item with the batches it came from, payments, warranty, refunds, and an Activity list of who did what and why.</li>
+          <li><b>Record payment</b> collects money still due on this invoice.</li>
+          <li><b>Void</b> cancels the whole bill, within 12 hours unless you change it.</li>
+          <li><b>Refund</b> takes back all of it or only some items, within 7 days unless you change it, as cash or as the customer's credit. A reason is required.</li>
+          <li><b>Refund requests</b> — a cashier who isn't allowed to refund asks instead. A manager approves or declines it, and nobody can approve their own.</li>
         </ul>
+
+        <div class="callout tip">
+          <span class="callout-label">Why it lands well</span>
+          <p>The refund request is the line to say slowly to an owner who isn't always in the shop: no refund leaves the till on one person's word.</p>
+        </div>
 
         <div class="callout gap">
           <span class="callout-label">Know this gap</span>
-          <p>No bulk actions, no column sort, and no CSV export on this screen — bulk export only lives in Reports (Stage 7).</p>
+          <p>WhatsApp sends the bill as text, not the PDF. There is no CSV export on this list; the sales file is in Reports → Exports (Stage 7), which depends on the plan.</p>
         </div>
-        <p class="transition">That sale left a balance on a real customer's account — jump to their record and show it already reflected, no refresh needed.</p>
+        <p class="transition">That sale left a balance on a real customer's account — jump to their record and show it already there.</p>
       </section>
 
       <!-- STAGE 3 -->
@@ -1076,64 +1113,89 @@
           <span class="chip mono">/customers</span>
           <span class="chip perm">customers.manage</span>
           <span class="chip perm">sales.view / sales.create</span>
+          <span class="chip perm">loyalty.configure / loyalty.redeem</span>
         </div>
-        <p class="hook">This is where the credit sale from Stage 1 pays off — pull up that exact customer and show their balance already reflecting it.<button type="button" class="hook-copy" aria-label="Copy this line" title="Copy this line">⧉</button></p>
+        <p class="hook">This is where the credit sale from Stage 1 pays off — pull up that exact customer, show the balance, and send them a payment reminder before the prospect has finished asking about dues.<button type="button" class="hook-copy" aria-label="Copy this line" title="Copy this line">⧉</button></p>
 
         <h3>The list &amp; detail</h3>
+
         <ul class="feat-list">
-          <li>List: search, an <b>Outstanding</b> column color-coded (red = owes you, amber "CR" = you owe them, green = settled), status badge, quick actions.</li>
-          <li>Detail is tabbed: <b>Customer Details</b> (code, phone, email, GSTIN, address, notes), <b>Statement</b> (full running-balance ledger of every payment/refund/adjustment), <b>Invoices</b> (all sales, "unpaid only" filter, WhatsApp send per invoice), <b>Products Bought</b> (month or all-time, with purchase counts and last-purchased date).</li>
+          <li>The Balance column says it in words and colour: a red amount owes you, <b>Credit</b> means you owe them, <b>Settled</b> is even. Filter to only those who owe you, largest first.</li>
+          <li>Tabs for details, saved addresses, Statement, Invoices, Credit Notes and Products Bought.</li>
+          <li>A <b>credit limit</b> for each customer. A bill that would cross it is refused, and 0 means no credit at all.</li>
+          <li>Import up to 1,000 customers from a CSV file, with an opening balance for what they already owe. Tick rows to export.</li>
         </ul>
 
-        <h3>Collecting a payment</h3>
+        <h3>Getting paid</h3>
+
         <ul class="feat-list">
-          <li>Auto-allocates the amount received across open invoices oldest-first, with per-invoice checkboxes to override manually.</li>
-          <li>"Clear all dues" one-click prefill of the full amount owed.</li>
-          <li>If the customer already carries credit, a one-click "Apply ₹X credit" button appears with the exact safely-applicable amount already computed.</li>
-          <li>On full payoff, offers a printable "dues cleared" receipt.</li>
+          <li><b>Collect payment</b> spreads the money across open invoices, or let the cashier choose. "Clear all dues" fills in the full amount.</li>
+          <li><b>Remind</b> opens WhatsApp with the amount due and a payment link. The link shows today's balance with a UPI QR code and a button to pay from a UPI app.</li>
+          <li><b>Pay out credit</b> hands money back properly instead of through a fake sale.</li>
         </ul>
 
-        <h3>Pay out credit</h3>
+        <h3>Loyalty points</h3>
+
         <ul class="feat-list">
-          <li>A separate, clearly distinct flow for handing money back to a customer sitting in credit (say, after a refund) — fully ledgered, not a workaround through a fake sale.</li>
+          <li>Switch it on in Settings: points for every ₹100, a minimum bill, what a point is worth, and when points expire. Customers use them as a discount at the till.</li>
         </ul>
+
+        <div class="callout tip">
+          <span class="callout-label">Why it lands well</span>
+          <p>Send the reminder to your own phone and open the link. The money goes straight to the shop's UPI ID; RetailFlow never handles it.</p>
+        </div>
 
         <div class="callout gap">
           <span class="callout-label">Know this gap</span>
-          <p>No credit-limit field and no loyalty/points program. Balances are always derived live from the ledger — never a stored number, so they can't silently drift — but there's no hard credit cap enforced today. No CSV export of the customer list either.</p>
+          <p>Reminders aren't automatic: someone presses the button and sends the message. RetailFlow isn't told when a customer pays through the link, so the payment is recorded by hand. Credit sales and loyalty depend on the plan. Campaigns only plans offers; it doesn't send messages.</p>
         </div>
-        <p class="transition">Collect a small cash payment against that balance right now — some of the money from this stage, plus the cash portion of Stage 1's sale, has to land somewhere. Show exactly where.</p>
+        <p class="transition">Collect a small cash payment against that balance right now. That money, plus the cash part of Stage 1's sale, has to land somewhere. Show exactly where.</p>
       </section>
 
       <!-- STAGE 4 -->
       <section class="stage" id="stage-4">
         <div class="stage-head">
           <span class="stage-num">Stage 04</span>
-          <h2>Cashbook</h2>
+          <h2>Cash Shifts &amp; Cashbook</h2>
           <span class="stage-time">≈ 4 min</span>
-          <button type="button" class="stage-check" data-stage-id="stage-4" aria-pressed="false" aria-label="Mark Stage 04 Cashbook complete"></button>
+          <button type="button" class="stage-check" data-stage-id="stage-4" aria-pressed="false" aria-label="Mark Stage 04 Cash Shifts and Cashbook complete"></button>
         </div>
         <div class="chip-row">
-          <span class="chip mono">/cashbook</span>
+          <span class="chip mono">/cash-shifts, /cashbook</span>
+          <span class="chip perm">sales.create (shifts)</span>
           <span class="chip perm">payments.manage</span>
-          <span class="chip perm">settings.manage (opening balance)</span>
+          <span class="chip perm">settings.manage (opening balance, tills)</span>
           <span class="chip toggle">cashbook</span>
         </div>
-        <p class="hook">The cash portion of Stage 1's sale, and the payment you just collected in Stage 3, are already sitting here — before you've touched Purchases or Expenses at all. This is the "does the drawer actually match" screen.<button type="button" class="hook-copy" aria-label="Copy this line" title="Copy this line">⧉</button></p>
+        <p class="hook">Two questions every owner asks: is the drawer right tonight, and where did the cash go? The shift answers the first, the Cashbook the second.<button type="button" class="hook-copy" aria-label="Copy this line" title="Copy this line">⧉</button></p>
 
-        <h3>What's already here, and what will be</h3>
+        <h3>Cash shifts</h3>
+
         <ul class="feat-list">
-          <li>Header stats: Opening, Cash in, Cash out, Closing balance — always computed from the entry log, never a cached figure.</li>
-          <li><b>Entries tab</b> — a fully cross-referenced feed; every row shows exactly which sale, customer payment, purchase, expense, or refund generated it. Every entry so far traces back to Stage 1 or Stage 3 — later, once Expenses and Purchasing are wired up, cash movements from those land here the same way.</li>
-          <li><b>Report tab</b> — a Day / Month / Range / All-time filter giving a true running daily opening-to-closing ledger, latest-first. This filter set is a very recent addition, so it's a fair, current talking point that the product is actively improving.</li>
-          <li>Manual tools: <b>+ Adjustment</b> (cash in/out with a note, for anything not sale/purchase/expense-driven) and, for anyone with settings access, <b>Set opening balance</b>.</li>
+          <li>Count the drawer when you open, bill as usual, and count again when you close. The cashier enters the count <b>before</b> the app shows what it expected.</li>
+          <li>Only real cash counts. UPI and card sales don't change the expected amount.</li>
+          <li>Petty cash and cash taken to the bank are recorded in the shift. Any shortage or excess goes to the Cashbook by itself.</li>
+          <li>X report during the shift, Z report at the end. You can require an open shift before anyone bills.</li>
+        </ul>
+
+        <h3>Cashbook</h3>
+
+        <ul class="feat-list">
+          <li>Opening balance, Cash in, Cash out and Closing balance for a day, a range, a month or all time.</li>
+          <li><b>Entries</b> links each row to the sale, payment, purchase or expense behind it. <b>Summary</b> shows cash by source, and each day's opening and closing.</li>
+          <li><b>+ Adjustment</b> records what the app can't know, such as cash the owner took home. A reason is required.</li>
         </ul>
 
         <div class="callout tip">
           <span class="callout-label">Why it lands well</span>
-          <p>Entries are append-only — corrections (an edited expense, a purchase price variance) are always a new offsetting entry, never a rewrite of history. Nothing here can quietly disappear.</p>
+          <p>Cashbook entries can't be edited or deleted. A correction is always a new entry, so nothing quietly disappears.</p>
         </div>
-        <p class="transition">Cash coming in from sales and collections is covered — the other side of the same coin is what goes out the door.</p>
+
+        <div class="callout gap">
+          <span class="callout-label">Know this gap</span>
+          <p>The Cashbook isn't the drawer: bills paid by UPI, card or bank are in it too, so its balance can be higher than the cash in hand. A closed shift can't be reopened. Close a practice shift in rehearsal, not a real one.</p>
+        </div>
+        <p class="transition">Cash coming in is covered — the other side of the same coin is what goes out the door.</p>
       </section>
 
       <!-- STAGE 5 -->
@@ -1149,31 +1211,32 @@
           <span class="chip perm">expenses.manage</span>
           <span class="chip toggle">expenses</span>
         </div>
-        <p class="hook">Quick stage, but it's what turns "gross profit" into "net profit" two stages from now on the Dashboard.<button type="button" class="hook-copy" aria-label="Copy this line" title="Copy this line">⧉</button></p>
+        <p class="hook">Quick stage, but it's what turns gross profit into net profit in the next act.<button type="button" class="hook-copy" aria-label="Copy this line" title="Copy this line">⧉</button></p>
 
         <ul class="feat-list">
-          <li><b>Expenses tab</b> — date range, category, and payment-method filters; one summary card (total + entry count); inline edit/delete per row.</li>
-          <li>New expense: category (inline-create), date, amount, payment method, optional vendor, optional note.</li>
-          <li><b>Categories tab</b> — name/description, deactivate/reactivate (soft, reversible).</li>
-          <li><b>Report tab</b> — month or all-time filter, group by Category, Vendor, or Payment method, with a simple horizontal-bar breakdown.</li>
+          <li>Category, date, amount, payment method, vendor, note, and a link to the bill if it is stored online.</li>
+          <li>Filter by category, method and date. The Total card follows the filters.</li>
+          <li>Categories can be added on the spot and switched off later without touching old records.</li>
+          <li>A report by category, vendor or payment method.</li>
         </ul>
 
         <div class="callout tip">
           <span class="callout-label">Why it lands well</span>
-          <p>Record a cash expense here, then flip straight back to Cashbook — the matching entry is already there. No separate double-entry step for the cashier or bookkeeper to remember.</p>
+          <p>Record a cash expense here, then go back to the Cashbook — the entry is already there. Salaries paid through Staff (Stage 15) show up here by themselves too.</p>
         </div>
+
         <div class="callout gap">
           <span class="callout-label">Know this gap</span>
-          <p>No approval workflow and no recurring expenses today — every entry is recorded and immediately final; recurring rent/salary still has to be re-entered each period.</p>
+          <p>No repeating expenses, no approval step, no photo upload and no GST field. Monthly rent is entered each month, and GST on expense bills goes to the accountant separately.</p>
         </div>
-        <p class="transition">Sales, customer payments, cash, expenses — that's the whole money story for this business. Now show it roll up into one screen that updates itself.</p>
+        <p class="transition">Sales, dues, cash and expenses — that's the whole money story. Now show it roll up into one screen that updates itself.</p>
       </section>
 
       <!-- ACT II -->
-      <div class="act-divider" data-stages="6-7">
-        <p class="act-eyebrow">Act II · Stages 6–7</p>
+      <div class="act-divider" data-stages="6-8">
+        <p class="act-eyebrow">Act II · Stages 6–8</p>
         <h2>Proof it adds up</h2>
-        <p>Everything just entered across Act I, live in one KPI screen and one drill-down. This is the payoff — the moment the demo stops being a feature tour and starts looking like a decision.</p>
+        <p>Everything just entered across Act I, live in one screen, one drill-down and one set of books. This is the payoff — the moment the demo stops being a feature tour and starts looking like a decision.</p>
       </div>
 
       <!-- STAGE 6 -->
@@ -1187,23 +1250,29 @@
         <div class="chip-row">
           <span class="chip mono">/dashboard</span>
           <span class="chip perm">reports.profit</span>
-          <span class="chip perm">reports.sales / reports.inventory (widgets)</span>
+          <span class="chip perm">reports.inventory (stock alerts)</span>
         </div>
-        <p class="hook">Refreshes on its own every 30 seconds. Everything you rang up in Act I is already moving these numbers — if there's a natural pause, ring up one more small sale right now and let a figure change on screen without touching refresh.<button type="button" class="hook-copy" aria-label="Copy this line" title="Copy this line">⧉</button></p>
+        <p class="hook">Refreshes on its own every 30 seconds. Everything from Act I is already in these numbers — ring up one more small sale and let a figure change without touching refresh.<button type="button" class="hook-copy" aria-label="Copy this line" title="Copy this line">⧉</button></p>
 
         <ul class="feat-list">
-          <li><b>Hero row</b>: Today's Sales (+ order count), Today's Profit (red/green by sign), Monthly Revenue (with a growth-vs-prior-period badge), Monthly Profit.</li>
-          <li><b>Inventory alerts</b>: Reorder-soon list (with a suggested order quantity) and Low-stock list — both promoted above the fold automatically whenever there's something to act on, otherwise tucked below so they're never fully hidden. You'll set up the minimum-stock threshold behind these firsthand two stages from now, in Products.</li>
-          <li><b>Sales trend</b>: 30 / 90 / 365-day toggle, a dual revenue + gross-profit area chart with a per-day tooltip, collapsible.</li>
-          <li><b>Category chart</b>: revenue + gross profit by category, top 8, collapsible — collapsing it makes room for a Top Customers side card.</li>
-          <li><b>Financial position row</b>: Inventory value, Cash position, Receivable, Payable.</li>
+          <li><b>Headline cards</b>: Today's Sales, Today's Profit, Monthly Revenue and Monthly Profit with the change against last month. Tap a card to turn it over for a second figure.</li>
+          <li><b>Position</b>: Inventory value, Cash position, Receivable and Payable, with who owes the most on the back.</li>
+          <li><b>Stock alerts</b>: Reorder, Low stock and Expiring in one card. <b>Create purchase order</b> starts an order with the most urgent products filled in.</li>
+          <li><b>Sales trend</b> for 30 days, 90 days or a year, sales by category, and this month's top customers.</li>
+          <li>One location or all of them, from the filter at the top.</li>
+          <li>A new business also gets a <b>Get set up</b> list that ticks itself as things are done — good for "how long will setup take?".</li>
         </ul>
 
         <div class="callout tip">
           <span class="callout-label">Why it lands well</span>
-          <p>This screen is deliberately read-only — every number here has a matching drill-down one click away in Reports, which is exactly the next stop.</p>
+          <p>A café or bar gets its own version: sales by hour, top items, food and drink cost as a share of sales, tables in use, and who is on shift.</p>
         </div>
-        <p class="transition">Every number just shown has a one-click-deeper version — go find it.</p>
+
+        <div class="callout gap">
+          <span class="callout-label">Know this gap</span>
+          <p>Reorder and Expiring depend on the plan and show a lock without it. Low stock is always there. The Dashboard isn't for cashiers: they land on POS Billing.</p>
+        </div>
+        <p class="transition">Every number just shown has a deeper version — go find it.</p>
       </section>
 
       <!-- STAGE 7 -->
@@ -1219,38 +1288,84 @@
           <span class="chip perm">reports.sales</span>
           <span class="chip perm">reports.inventory / reports.profit (per tab)</span>
         </div>
-        <p class="hook">Six tabs, each answering a different question a different stakeholder in the room actually has.<button type="button" class="hook-copy" aria-label="Copy this line" title="Copy this line">⧉</button></p>
+        <p class="hook">Each tab answers a question a different person in the room actually has. Ask who does the GST, then open that tab first.<button type="button" class="hook-copy" aria-label="Copy this line" title="Copy this line">⧉</button></p>
 
         <ul class="feat-list">
-          <li><b>Overview</b> — revenue / orders / AOV / growth; gross profit / expenses / net profit / margin; category chart. Month or all-time.</li>
-          <li><b>Inventory</b> — valuation, low stock, reorder suggestions, dead stock (with a "last sale" date), full valuation table.</li>
-          <li><b>Rankings</b> — top customers, top suppliers (supplier data gets a proper introduction two stages from now, in Suppliers &amp; Purchases), ABC analysis (revenue-share classing), fast-moving products.</li>
-          <li><b>Sales</b> — products sold by day, single-day or date-range, with unit and revenue totals.</li>
-          <li><b>Financial</b> — revenue / COGS / gross profit / expenses / net profit, plus cash position and receivable/payable — clearly labeled as current-only when viewing a past month.</li>
-          <li><b>Exports</b> — one-click CSV or Excel for 10 report types: low stock, reorder, dead stock, fast-moving, slow-moving, valuation, ABC, category performance, top customers, top suppliers.</li>
+          <li><b>Overview</b> — revenue, orders, average order value, growth and profit, by category.</li>
+          <li><b>Inventory</b> — low stock, reorder suggestions, dead stock, expiring batches and stock value.</li>
+          <li><b>Rankings</b> — top customers and suppliers, ABC analysis, fast-moving products.</li>
+          <li><b>Sales</b> and <b>Purchase</b> — by product, for a day or a range.</li>
+          <li><b>Financial</b> — revenue, cost of goods, expenses and net profit.</li>
+          <li><b>Tax</b> — GST on sales and purchases by rate, CGST, SGST and IGST, and an HSN summary to work from for GSTR-1.</li>
+          <li><b>Aging</b> — who owes you and whom you owe, 0–30 to 90+ days, with a WhatsApp <b>Remind</b> beside each customer.</li>
+          <li><b>Exports</b> — CSV and Excel files, and a file for <b>Tally</b>.</li>
+          <li><b>Food &amp; drink</b> (cafés and bars) and <b>Labour</b> (piece work and contract workers) appear only where they apply.</li>
         </ul>
 
         <div class="callout tip">
           <span class="callout-label">Why it lands well</span>
-          <p>Every export is itself audit-logged — who exported what, and when. A nice governance detail for a compliance-minded buyer, and a preview of Act IV.</p>
+          <p>Every export is recorded in the Audit Log — who took what out, and when.</p>
         </div>
-        <p class="transition">You've now seen every rupee this business will ever move and every KPI it will ever watch — none of it means anything without a catalog behind it. Time to build one.</p>
-      </section>
 
-      <!-- ACT III -->
-      <div class="act-divider" data-stages="8-10">
-        <p class="act-eyebrow">Act III · Stages 8–10</p>
-        <h2>Running the back office</h2>
-        <p>The setup and day-to-day upkeep that made Acts I and II possible in the first place — catalog, physical stock, and where it all comes from. Less flashy, so it comes after the hook and the payoff, not before them.</p>
-      </div>
+        <div class="callout gap">
+          <span class="callout-label">Know this gap</span>
+          <p>RetailFlow doesn't file GST returns: these are working figures for the accountant. E-invoices and e-way bills aren't connected yet, so they are made on the government portals. Reorder, dead stock, stock value, Aging and the Exports files need a plan with Advanced Reports &amp; Exports.</p>
+        </div>
+        <p class="transition">If there's an accountant in the room, or behind the decision, the next stage is for them.</p>
+      </section>
 
       <!-- STAGE 8 -->
       <section class="stage" id="stage-8">
         <div class="stage-head">
           <span class="stage-num">Stage 08</span>
+          <h2>Accounting &amp; Bank</h2>
+          <span class="stage-time">≈ 4 min</span>
+          <button type="button" class="stage-check" data-stage-id="stage-8" aria-pressed="false" aria-label="Mark Stage 08 Accounting and Bank complete"></button>
+        </div>
+        <div class="chip-row">
+          <span class="chip mono">/accounting, /bank-reconciliation</span>
+          <span class="chip perm">accounting.view / accounting.manage</span>
+          <span class="chip perm">bank_accounts.view / bank_accounts.manage</span>
+          <span class="chip perm">reports.profit (statements)</span>
+          <span class="chip toggle">accounting</span>
+        </div>
+        <p class="hook">The owner needs profit; the accountant needs books. The same day's work gives both, and nobody enters anything twice.<button type="button" class="hook-copy" aria-label="Copy this line" title="Copy this line">⧉</button></p>
+
+        <h3>Accounting</h3>
+
+        <ul class="feat-list">
+          <li>Profit &amp; Loss and Balance Sheet from day one, worked out from sales, purchases and expenses. That is simple mode.</li>
+          <li><b>Double-entry mode</b> when the business is ready: a standard set of accounts, past records brought in, and each sale, purchase and salary posted by itself.</li>
+          <li>Manual journal entries for loans, equipment and the like. They must balance before they post, and are voided, never deleted.</li>
+        </ul>
+
+        <h3>Bank reconciliation</h3>
+
+        <ul class="feat-list">
+          <li>Upload the bank's CSV statement. RetailFlow suggests which lines match the Cashbook, and a person confirms each one.</li>
+        </ul>
+
+        <div class="callout gap">
+          <span class="callout-label">Know this gap</span>
+          <p>Opting in to double-entry can't be undone on screen, so <b>never click Opt in on a demo you'll use again</b>. There is no trial balance and no period lock. Bank matching covers only Cashbook entries with exactly the same amount, so daily card or UPI totals won't match. There is no direct bank link. Both depend on the plan.</p>
+        </div>
+        <p class="transition">You've seen every rupee and every number it feeds. None of it means anything without a catalog behind it.</p>
+      </section>
+
+      <!-- ACT III -->
+      <div class="act-divider" data-stages="9-14">
+        <p class="act-eyebrow">Act III · Stages 9–14</p>
+        <h2>Running the back office</h2>
+        <p>The setup and day-to-day upkeep that made Acts I and II possible — catalog, physical stock, suppliers, the papers around a sale, the online store and branches. Less flashy, so it comes after the hook and the payoff. Pick the stages this prospect needs.</p>
+      </div>
+
+      <!-- STAGE 9 -->
+      <section class="stage" id="stage-9">
+        <div class="stage-head">
+          <span class="stage-num">Stage 09</span>
           <h2>Products &amp; Catalog</h2>
           <span class="stage-time">≈ 9 min</span>
-          <button type="button" class="stage-check" data-stage-id="stage-8" aria-pressed="false" aria-label="Mark Stage 08 Products and Catalog complete"></button>
+          <button type="button" class="stage-check" data-stage-id="stage-9" aria-pressed="false" aria-label="Mark Stage 09 Products and Catalog complete"></button>
         </div>
         <div class="chip-row">
           <span class="chip mono">/products</span>
@@ -1258,93 +1373,84 @@
           <span class="chip perm">inventory.adjust</span>
           <span class="chip toggle">categories</span>
         </div>
-        <p class="hook">The densest screen in the app, and the one that convinces an owner the catalog will actually match their real shop — variable units, per-batch cost tracking, and a barcode-first workflow throughout.<button type="button" class="hook-copy" aria-label="Copy this line" title="Copy this line">⧉</button></p>
+        <p class="hook">The densest screen in the app, and the one that convinces an owner the catalog will match their real shop — odd units, a cost for each delivery, and barcodes throughout.<button type="button" class="hook-copy" aria-label="Copy this line" title="Copy this line">⧉</button></p>
 
-        <h3>Adding / editing a product</h3>
+        <h3>Adding a product</h3>
+
         <ul class="feat-list">
-          <li>Photo: gallery picker or a forced-camera capture, auto-compressed above 2MB, uploaded straight to cloud storage.</li>
-          <li>Name, SKU, Category (with inline "+ Add category"), Purchase price, Selling price.</li>
-          <li>GST toggle with slab picker — 5 / 12 / 18 / 28 / 40% — and a "Selling price is MRP" checkbox for tax-inclusive pricing.</li>
-          <li>Unit: PCS, KG, GRAM, LITER, ML, BOX, PACK, DOZEN, METER.</li>
-          <li>Min. stock — this is the threshold behind the reorder/low-stock cards you already saw on the Dashboard. Barcode (type or camera-scan), Initial stock (create only).</li>
-          <li>On edit, purchase price becomes a read-only "latest batch cost" — cost now lives at the batch level. That's the cue for the next section.</li>
+          <li>Photo, name, SKU, HSN code, category and subcategory (added on the spot), unit, minimum stock and barcode.</li>
+          <li>GST at 5, 12, 18, 28 or 40%, or none, and "Selling price is MRP" for tax-inclusive prices. A preview shows what the customer will pay.</li>
+          <li>Units from pieces, kilos and litres to metres, feet and square feet. Buy a box and sell by the piece, if the plan includes bulk units.</li>
+          <li>Expiry dates, or months from the manufacturing date.</li>
         </ul>
 
         <h3>Batches — the lot-costing story</h3>
+
         <ul class="feat-list">
-          <li>Every product's stock lives in batches — B-1, B-2, … — each carrying its own cost, sell price, barcode, and source (opening stock or a specific purchase).</li>
-          <li>Editing a batch's cost or price doesn't rewrite history — a sale already made against that batch keeps its original cost for margin reporting.</li>
-          <li>Deactivate / reactivate a single batch to pull it from the till without touching quantity or history.</li>
-          <li>A cross-product <b>All batches</b> screen — search and filter across every batch in the shop, same edit actions in one place.</li>
-          <li>New stock always lands in a fresh batch at current cost; stock removed (adjustment or count) draws down oldest-batch-first — genuine FIFO, not a single running number.</li>
+          <li>Every delivery is its own batch with its own cost, selling price, barcode and expiry, so profit is right even when costs change.</li>
+          <li>Prices live on the batch, not on the product form. Changing them never rewrites a past sale.</li>
+          <li>Switch off one batch to stop selling it. <b>All batches</b> shows them across the whole shop.</li>
         </ul>
 
-        <h3>Categories</h3>
+        <h3>Working with many products</h3>
+
         <ul class="feat-list">
-          <li>Name + description, a live product count per category, deactivate/reactivate (soft, reversible) — and can be created inline from the product form itself.</li>
+          <li><b>Import</b> up to 1,000 products from a spreadsheet. A preview shows new, changed and wrong rows before anything is saved.</li>
+          <li>Tick products to change prices, GST, minimum stock, category or stock together, with a preview first. Export the ticked ones as CSV.</li>
+          <li>Print barcode or QR labels on A4 sheets or a thermal roll. The app can make barcodes for items that have none.</li>
+          <li>Filters for low stock, expired, margin below 15% and more, kept as saved views.</li>
+          <li>A low item shows <b>Purchase</b>, which opens an order with the quantity and supplier filled in.</li>
         </ul>
 
-        <h3>The product list</h3>
-        <ul class="feat-list">
-          <li>Search, category filter, an A–Z jump bar that also groups the current page into collapsible letter sections.</li>
-          <li>Low-stock rows render in bold red the moment stock falls to or below the product's minimum.</li>
-          <li>An "(MRP)" tag appears next to selling price when tax-inclusive pricing is on.</li>
-          <li>Per-row: Batches, Stock (adjust), Edit, Deactivate/Reactivate — deactivating is a reversible soft-delete, never destructive.</li>
-        </ul>
-
-        <h3>Stock adjustment</h3>
-        <ul class="feat-list">
-          <li>A single signed delta ("+add / −remove") with a live "new stock will be" preview and a free-text reason note — posts through the same batch/FIFO mechanics as everything else in the app.</li>
-        </ul>
+        <div class="callout tip">
+          <span class="callout-label">Why it lands well</span>
+          <p>For a shop with a large list, open Import and show the preview. "Send us your spreadsheet" is a far better answer than "someone will type it in".</p>
+        </div>
 
         <div class="callout gap">
           <span class="callout-label">Know this gap</span>
-          <p>No multi-select/bulk actions and no CSV import or export on the product list — worth flagging up front if the prospect has a large existing catalog they'll want to migrate in bulk.</p>
+          <p>Price changes made in bulk can't be undone, so use the preview. Imports are switched off in demo accounts. Labels print English letters only.</p>
         </div>
         <p class="transition">Catalog's covered — now show what happens when the shelf and the system disagree.</p>
-      </section>
-
-      <!-- STAGE 9 -->
-      <section class="stage" id="stage-9">
-        <div class="stage-head">
-          <span class="stage-num">Stage 09</span>
-          <h2>Stock Count</h2>
-          <span class="stage-time">≈ 3 min</span>
-          <button type="button" class="stage-check" data-stage-id="stage-9" aria-pressed="false" aria-label="Mark Stage 09 Stock Count complete"></button>
-        </div>
-        <div class="chip-row">
-          <span class="chip mono">/inventory-audits</span>
-          <span class="chip perm">inventory.audit</span>
-          <span class="chip toggle">inventory_audits</span>
-        </div>
-        <p class="hook">The "trust but verify" feature — a physical count that automatically corrects system stock and tells the owner exactly what they lost or found, in rupees.<button type="button" class="hook-copy" aria-label="Copy this line" title="Copy this line">⧉</button></p>
-
-        <h3>Stock counts tab</h3>
-        <ul class="feat-list">
-          <li>New count: pick a date, add products (auto-fills current system stock as the starting point), type the physical count, watch a live color-coded difference column, remove rows before saving.</li>
-          <li>Detail view: count of short lines, count of over lines, one net rupee-value summary, and the full item table.</li>
-          <li><b>Complete count &amp; correct stock</b> — a single, irreversible action that reconciles every line (new batch for surplus, FIFO draw-down for shortage) and flips the count to Completed.</li>
-        </ul>
-
-        <h3>Loss report tab ("Shrinkage")</h3>
-        <ul class="feat-list">
-          <li>Month or date-range filter, one headline total loss/surplus figure, and the same product-level table aggregated across every completed count in that window.</li>
-        </ul>
-
-        <div class="callout gap">
-          <span class="callout-label">Know this gap</span>
-          <p>Once completed, a count can't be reopened — stage a deliberate demo count rather than clicking "Complete" on a real accidental one live.</p>
-        </div>
-        <p class="transition">Stock is airtight — now show where it actually comes from.</p>
       </section>
 
       <!-- STAGE 10 -->
       <section class="stage" id="stage-10">
         <div class="stage-head">
           <span class="stage-num">Stage 10</span>
+          <h2>Stock Count</h2>
+          <span class="stage-time">≈ 3 min</span>
+          <button type="button" class="stage-check" data-stage-id="stage-10" aria-pressed="false" aria-label="Mark Stage 10 Stock Count complete"></button>
+        </div>
+        <div class="chip-row">
+          <span class="chip mono">/inventory-audits</span>
+          <span class="chip perm">inventory.audit</span>
+          <span class="chip toggle">inventory_audits</span>
+        </div>
+        <p class="hook">The "trust but verify" feature — a physical count that corrects the system and tells the owner what they lost or found, in rupees, and why.<button type="button" class="hook-copy" aria-label="Copy this line" title="Copy this line">⧉</button></p>
+
+        <ul class="feat-list">
+          <li><b>+ New count</b>, then add products by search, by scanning on a phone, or a whole category at once.</li>
+          <li>Each number saves as you type, so counting can stop and carry on later. The shop can keep selling meanwhile.</li>
+          <li>Every difference needs a reason: damage, theft, expired, counting error, supplier shortage or other.</li>
+          <li><b>Complete count &amp; correct stock</b> fixes the system in one step.</li>
+          <li><b>Loss report</b> adds up losses by reason, and lists the products most often wrong.</li>
+        </ul>
+
+        <div class="callout gap">
+          <span class="callout-label">Know this gap</span>
+          <p>A completed count can't be reopened or undone — use a small practice count for the demo. Stock counts depend on the plan.</p>
+        </div>
+        <p class="transition">Stock is right — now show where it comes from.</p>
+      </section>
+
+      <!-- STAGE 11 -->
+      <section class="stage" id="stage-11">
+        <div class="stage-head">
+          <span class="stage-num">Stage 11</span>
           <h2>Suppliers &amp; Purchases</h2>
           <span class="stage-time">≈ 6 min</span>
-          <button type="button" class="stage-check" data-stage-id="stage-10" aria-pressed="false" aria-label="Mark Stage 10 Suppliers and Purchases complete"></button>
+          <button type="button" class="stage-check" data-stage-id="stage-11" aria-pressed="false" aria-label="Mark Stage 11 Suppliers and Purchases complete"></button>
         </div>
         <div class="chip-row">
           <span class="chip mono">/suppliers, /purchases</span>
@@ -1353,212 +1459,579 @@
           <span class="chip toggle">suppliers</span>
           <span class="chip toggle">purchases</span>
         </div>
-        <p class="hook">This closes the operational loop — show a purchase order arrive and turn straight into the sellable batches you saw built by hand in Stage 8.<button type="button" class="hook-copy" aria-label="Copy this line" title="Copy this line">⧉</button></p>
+        <p class="hook">This closes the loop — show a purchase order arrive and turn straight into the sellable batches from Stage 9.<button type="button" class="hook-copy" aria-label="Copy this line" title="Copy this line">⧉</button></p>
 
         <h3>Suppliers</h3>
+
         <ul class="feat-list">
-          <li>Same shape as Customers: code, contact person, GSTIN, address, notes, status — plus a Purchases tab and a Products Delivered tab on the detail page.</li>
-          <li>Statement drawer shows what's owed (or a supplier credit balance), and a "record refund received" flow for money coming back from a supplier.</li>
+          <li>What you owe each one, a statement you can export, their orders and everything they delivered. Import a list from a CSV file, with opening balances.</li>
         </ul>
 
-        <h3>Creating a purchase order</h3>
+        <h3>Ordering</h3>
+
         <ul class="feat-list">
-          <li>Pick or inline-create a supplier, optional supplier invoice #, add line items (pick or inline-create a product), per-line qty/cost/tax, header discount, live subtotal/tax/total.</li>
-          <li>Saved as <b>Draft</b> — posts the liability to the supplier ledger immediately, no stock movement yet.</li>
+          <li>Pick a supplier, or add one on the spot, and add products. The app points out if another supplier charged less last time, and offers to switch.</li>
+          <li>The order is saved as a <b>Draft</b>. It counts in what you owe at once, but stock doesn't move yet.</li>
         </ul>
 
-        <h3>Receiving goods — the batch-creation moment</h3>
+        <h3>Receiving — the batch-creation moment</h3>
+
         <ul class="feat-list">
-          <li>Per line: quantity received now, unit cost (flags a live variance if it differs from the order), selling price, and a batch barcode (scan, or reuse the previous one).</li>
-          <li>Each delivery becomes its own new batch — or appends to an existing one from the same PO if the cost matches — the direct payoff of the Batches story from Stage 8.</li>
-          <li>Partial deliveries track line-by-line; status moves Draft → Partially received → Received automatically.</li>
+          <li>Enter what arrived, its cost and selling price. If the cost differs from the order, the difference is shown and what you owe is corrected.</li>
+          <li>Deliveries can come in parts, and at any location.</li>
         </ul>
 
-        <h3>Other purchase actions</h3>
-        <ul class="feat-list">
-          <li><b>Record payment</b> — cash payments post straight to the Cashbook you saw back in Stage 4.</li>
-          <li><b>Return items</b> — per-line return qty + reason, credits the supplier.</li>
-          <li><b>Close short</b> — writes off quantity that will never arrive.</li>
-          <li>List: search by PO number, date filter; a purchase's header shows Total, Outstanding, Returned, Price variance, Written off.</li>
-        </ul>
-
-        <p class="transition">Sell, count, restock — the full operational loop is closed. Last thing left to prove: none of it can be quietly abused by staff.</p>
-      </section>
-
-      <!-- ACT IV -->
-      <div class="act-divider" data-stages="11-13">
-        <p class="act-eyebrow">Act IV · Stages 11–13</p>
-        <h2>Trust &amp; control</h2>
-        <p>Who can do what, who did what, and the handful of dials that make this business behave like itself. Closes the demo on confidence rather than a feature list.</p>
-      </div>
-
-      <!-- STAGE 11 -->
-      <section class="stage" id="stage-11">
-        <div class="stage-head">
-          <span class="stage-num">Stage 11</span>
-          <h2>Users &amp; Roles</h2>
-          <span class="stage-time">≈ 3 min</span>
-          <button type="button" class="stage-check" data-stage-id="stage-11" aria-pressed="false" aria-label="Mark Stage 11 Users and Roles complete"></button>
-        </div>
-        <div class="chip-row">
-          <span class="chip mono">/users</span>
-          <span class="chip perm">users.manage</span>
-        </div>
-        <p class="hook">Three fixed roles — Owner, Manager, Cashier — and every sensitive action asks the acting admin to re-enter their own password before it goes through. Say that second part out loud; it isn't the default in most systems this size.<button type="button" class="hook-copy" aria-label="Copy this line" title="Copy this line">⧉</button></p>
+        <h3>After that</h3>
 
         <ul class="feat-list">
-          <li>New user: name, email, password (set directly — no email-invite step), phone, role. Seat count is capped and shown live as "N / limit accounts," enforced server-side, not just hidden in the UI.</li>
-          <li>Edit user, Reset password (someone else's), Change role, Deactivate — every one of these requires the acting admin to re-confirm their own password, and none of them can target your own account (self-service password change lives in Settings instead).</li>
-          <li>22 granular permissions sit underneath — sales, products, inventory, purchasing, suppliers, customers, payments, expenses, three flavors of reports, users, settings, and audit — bundled today into the three roles above.</li>
+          <li><b>Record payment</b>, including an advance before the goods come. Cash payments go to the Cashbook.</li>
+          <li><b>Return items</b> credits the supplier. <b>Close short</b> stops waiting for what won't come. <b>Cancel</b> works even after part has arrived.</li>
         </ul>
 
         <div class="callout gap">
           <span class="callout-label">Know this gap</span>
-          <p>No custom role builder yet. If a prospect wants a role sitting between Manager and Cashier, be upfront that it isn't configurable today — the 22 permissions exist, but only as three fixed bundles.</p>
+          <p>No purchase order PDF to send to the supplier, and an order can't be edited after it is made: cancel it and make a new one. Freight has no field of its own. Purchasing depends on the plan.</p>
         </div>
-        <p class="transition">Last stop — where every one of those actions gets a permanent paper trail.</p>
+        <p class="transition">Sell, count, restock — the loop is closed. Next, the paperwork around a sale, if this prospect uses it.</p>
       </section>
 
       <!-- STAGE 12 -->
       <section class="stage" id="stage-12">
         <div class="stage-head">
           <span class="stage-num">Stage 12</span>
-          <h2>Audit Log</h2>
-          <span class="stage-time">≈ 2 min</span>
-          <button type="button" class="stage-check" data-stage-id="stage-12" aria-pressed="false" aria-label="Mark Stage 12 Audit Log complete"></button>
+          <h2>Quotations, Challans &amp; Credit Notes</h2>
+          <span class="stage-time">≈ 4 min</span>
+          <button type="button" class="stage-check" data-stage-id="stage-12" aria-pressed="false" aria-label="Mark Stage 12 Quotations, Challans and Credit Notes complete"></button>
         </div>
         <div class="chip-row">
-          <span class="chip mono">/audit-logs</span>
-          <span class="chip perm">audit_logs.view</span>
-          <span class="chip toggle">audit_log</span>
+          <span class="chip mono">/quotations, /proforma-invoices, /delivery-challans, /credit-notes</span>
+          <span class="chip perm">quotations.* / proforma.* / challans.*</span>
+          <span class="chip perm">credit_notes.*</span>
         </div>
-        <p class="hook">Point at literally anything done earlier in the call and show it landed here — timestamped, with the acting user, their role at the time, and their IP address.<button type="button" class="hook-copy" aria-label="Copy this line" title="Copy this line">⧉</button></p>
+        <p class="hook">For anyone who quotes before selling, or delivers before billing. Ask one question first: "do your customers want something on paper before they pay?"<button type="button" class="hook-copy" aria-label="Copy this line" title="Copy this line">⧉</button></p>
 
         <ul class="feat-list">
-          <li>Filter: date range (no user or action-type filter in the UI yet).</li>
-          <li>Columns: Time, Action (color-coded), Entity, Entity ID, User, Role, IP address.</li>
+          <li><b>Quotation</b> — draft, send on WhatsApp, mark accepted, then convert to a sale in one step. It never touches stock until then.</li>
+          <li><b>Proforma invoice</b> — a bill in advance, for customers who need a paper before paying. It converts without an accept step.</li>
+          <li><b>Delivery challan</b> — goods on approval or for job work, or one invoice delivered in several trips. It can take an advance and become a sale later.</li>
+          <li><b>Credit note</b> — owe a customer some value without a return. It is used on a later bill or against their account.</li>
+          <li>All of them print with the shop's logo and colour.</li>
         </ul>
+
+        <div class="callout tip">
+          <span class="callout-label">Why it lands well</span>
+          <p>A cashier can prepare a quotation but not send it or convert it. That needs a manager.</p>
+        </div>
 
         <div class="callout gap">
           <span class="callout-label">Know this gap</span>
-          <p>Nearly 60 distinct action types are captured across every module shown today, plus full before/after value snapshots stored on disk — but those snapshots aren't surfaced in the UI yet. Don't promise a live diff view; it's fair to say the data already exists and a viewer is on the roadmap.</p>
+          <p>Converting uses today's prices, not the quoted ones, and says so when they changed. A proforma can't be edited once saved. A challan never moves stock. PDFs are switched off in demo accounts. Quotations, proformas and challans are for shops only, not cafés and bars.</p>
         </div>
-        <p class="transition">Last thing — the handful of dials that make this app behave like this business, not a generic one.</p>
+        <p class="transition">That covers customers who walk in or call. Here is the one for customers who don't.</p>
       </section>
 
       <!-- STAGE 13 -->
       <section class="stage" id="stage-13">
         <div class="stage-head">
           <span class="stage-num">Stage 13</span>
-          <h2>Settings</h2>
-          <span class="stage-time">≈ 2 min</span>
-          <button type="button" class="stage-check" data-stage-id="stage-13" aria-pressed="false" aria-label="Mark Stage 13 Settings complete"></button>
+          <h2>Online Store</h2>
+          <span class="stage-time">≈ 4 min</span>
+          <button type="button" class="stage-check" data-stage-id="stage-13" aria-pressed="false" aria-label="Mark Stage 13 Online Store complete"></button>
         </div>
         <div class="chip-row">
-          <span class="chip mono">/settings</span>
-          <span class="chip perm">settings.manage</span>
-          <span class="chip perm">reports.inventory</span>
+          <span class="chip mono">/settings/storefront, /store-orders</span>
+          <span class="chip perm">storefront.manage</span>
+          <span class="chip perm">storefront.manage_orders</span>
         </div>
-        <p class="hook">Deliberately short — most of what makes this business look and feel like itself is set once at onboarding, not fiddled with day to day.<button type="button" class="hook-copy" aria-label="Copy this line" title="Copy this line">⧉</button></p>
+        <p class="hook">Same products, same stock, one link to share on WhatsApp. Open the store on your phone and place an order while they watch the shop's screen.<button type="button" class="hook-copy" aria-label="Copy this line" title="Copy this line">⧉</button></p>
 
         <ul class="feat-list">
-          <li><b>Business details</b> — read-only display (name, phone, GSTIN, address, UPI ID/name); changes go through support, keeping the business's legal/financial identity stable.</li>
-          <li><b>Inventory &amp; sales settings</b> (editable here) — lead time, safety-stock days, dead-stock days, low-stock threshold, void window (days + hours), refund window (days), and "print invoice by default."</li>
-          <li><b>Change password</b>.</li>
+          <li>A web page with the shop's name, logo, colour, banner and links. Customers need no app and no sign-in.</li>
+          <li>Every product for sale is on it unless you hide it. Shoppers see whether it is available, never how many are left.</li>
+          <li>Pickup or delivery, with a flat delivery fee that is waived above an amount you choose.</li>
+          <li>Orders arrive in <b>Online Orders</b>: accept, pack, hand over. Packing makes the bill and takes the stock.</li>
+          <li>The shopper follows the order on their own status page.</li>
         </ul>
 
         <div class="callout gap">
           <span class="callout-label">Know this gap</span>
-          <p>No invoice-number customization (auto <span class="mono">INV-YYYY-NNNNNN</span>), no receipt template editor, no multi-currency (₹ / en-IN fixed), no timezone setting (Asia/Kolkata fixed), no notification/alert settings. If any of these is a hard requirement, surface it before the call ends rather than let it be a surprise later.</p>
+          <p>No online payment: money is collected at pickup or delivery. Shoppers get no SMS, email or WhatsApp when the status changes. Café and bar menu items can't be sold here. A demo account's store can't be changed, and the store depends on the plan.</p>
         </div>
+        <p class="transition">One shop, one link. If they have more than one shop, the next stage is the one they came for.</p>
+      </section>
+
+      <!-- STAGE 14 -->
+      <section class="stage" id="stage-14">
+        <div class="stage-head">
+          <span class="stage-num">Stage 14</span>
+          <h2>Locations &amp; Transfers</h2>
+          <span class="stage-time">≈ 3 min</span>
+          <button type="button" class="stage-check" data-stage-id="stage-14" aria-pressed="false" aria-label="Mark Stage 14 Locations and Transfers complete"></button>
+        </div>
+        <div class="chip-row">
+          <span class="chip mono">/settings/locations, /stock-transfers</span>
+          <span class="chip perm">locations.manage</span>
+          <span class="chip perm">stock_transfers.*</span>
+        </div>
+        <p class="hook">Skip this for a single shop. For anyone with a second outlet or a godown, it is often the deciding stage.<button type="button" class="hook-copy" aria-label="Copy this line" title="Copy this line">⧉</button></p>
+
+        <ul class="feat-list">
+          <li>Shops and warehouses in one account. Products, prices and customers are shared; stock, bills and tills belong to each location.</li>
+          <li>A person can be limited to certain locations. A cashier works at one.</li>
+          <li>A <b>transfer</b> leaves the source when dispatched and arrives when received, keeping its cost and expiry. One not received for 48 hours is flagged.</li>
+          <li>Dashboard and Reports for one location, or all together.</li>
+        </ul>
+
+        <div class="callout gap">
+          <span class="callout-label">Know this gap</span>
+          <p>A transfer is always received in full: goods that arrive short are corrected with a stock adjustment. The Cashbook and Accounting cover the whole business, not one location. The plan sets how many locations you can have.</p>
+        </div>
+        <p class="transition">Goods, money and places are covered. That leaves people.</p>
+      </section>
+
+      <!-- ACT IV -->
+      <div class="act-divider" data-stages="15-18">
+        <p class="act-eyebrow">Act IV · Stages 15–18</p>
+        <h2>Trust &amp; control</h2>
+        <p>Who works here, who can do what, who did what, and the handful of settings that make this business behave like itself. Closes the demo on confidence rather than a feature list.</p>
+      </div>
+
+      <!-- STAGE 15 -->
+      <section class="stage" id="stage-15">
+        <div class="stage-head">
+          <span class="stage-num">Stage 15</span>
+          <h2>Staff &amp; Payroll</h2>
+          <span class="stage-time">≈ 5 min</span>
+          <button type="button" class="stage-check" data-stage-id="stage-15" aria-pressed="false" aria-label="Mark Stage 15 Staff and Payroll complete"></button>
+        </div>
+        <div class="chip-row">
+          <span class="chip mono">/staff</span>
+          <span class="chip perm">staff.manage</span>
+          <span class="chip perm">staff.payroll</span>
+          <span class="chip perm">staff.attendance.mark</span>
+        </div>
+        <p class="hook">Attendance, advances and salaries, without a separate register. It works for helpers who never touch a computer, and they don't use up a login.<button type="button" class="hook-copy" aria-label="Copy this line" title="Copy this line">⧉</button></p>
+
+        <h3>Every day</h3>
+
+        <ul class="feat-list">
+          <li>One tap for each person: Present, Absent, Half, Leave or Off. "Mark the others present" does the rest.</li>
+          <li>Or a shared clock-in screen on the counter, where each person types their own PIN.</li>
+        </ul>
+
+        <h3>Paying</h3>
+
+        <ul class="feat-list">
+          <li>A <b>pay run</b> in three steps: attendance, people, confirm. Tap a person to see how each amount was worked out.</li>
+          <li>Advances come back from the next salary by themselves, or a fixed amount each time.</li>
+          <li>Payslips as PDFs, a bank payment list in Excel, and the salary posted to Expenses without names.</li>
+        </ul>
+
+        <h3>Switch on only what they need</h3>
+
+        <ul class="feat-list">
+          <li>Leave and holidays, shifts and a rota, overtime, piece work, contract workers, staff records, and PF, ESI and tax.</li>
+          <li><b>Staff phone page</b> — each person sees their shifts, leave and payslips on their own phone, in English or Hindi, with a link and a PIN. No app.</li>
+        </ul>
+
+        <div class="callout tip">
+          <span class="callout-label">Why it lands well</span>
+          <p>For a small shop, show only Today and one pay run. The extra options are off until someone switches them on, so the screen stays simple.</p>
+        </div>
+
+        <div class="callout gap">
+          <span class="callout-label">Know this gap</span>
+          <p>RetailFlow doesn't work out PF, ESI or tax: the amounts are typed in, and nothing is filed. It records salary payments but doesn't send money. Staff depends on the plan.</p>
+        </div>
+        <p class="transition">Staff are the people who work here. The next stage is who can sign in, and what they can touch.</p>
+      </section>
+
+      <!-- STAGE 16 -->
+      <section class="stage" id="stage-16">
+        <div class="stage-head">
+          <span class="stage-num">Stage 16</span>
+          <h2>Users &amp; Roles</h2>
+          <span class="stage-time">≈ 3 min</span>
+          <button type="button" class="stage-check" data-stage-id="stage-16" aria-pressed="false" aria-label="Mark Stage 16 Users and Roles complete"></button>
+        </div>
+        <div class="chip-row">
+          <span class="chip mono">/users, /settings/roles</span>
+          <span class="chip perm">users.manage</span>
+          <span class="chip perm">roles.manage</span>
+        </div>
+        <p class="hook">Owner, Manager and Cashier are ready on day one, and you can make your own. Every change to a login asks for your own password again. Say that part out loud.<button type="button" class="hook-copy" aria-label="Copy this line" title="Copy this line">⧉</button></p>
+
+        <ul class="feat-list">
+          <li>New user: name, email, a temporary password and a role. They must choose their own password the first time they sign in.</li>
+          <li><b>Custom roles</b> — for example a store keeper who handles stock but never sees profit. Choose from a list of permissions grouped by area.</li>
+          <li>The Owner can also adjust what Manager and Cashier may do in this business.</li>
+          <li><b>Handle refunds</b> can be given to one trusted cashier.</li>
+          <li>Deactivating someone signs them out at once. They can be reactivated later.</li>
+          <li>Nobody but the Owner can change the Owner's login.</li>
+        </ul>
+
+        <div class="callout gap">
+          <span class="callout-label">Know this gap</span>
+          <p>No email invitation: you tell the person their temporary password yourself. The number of logins depends on the plan, and deactivated ones still count.</p>
+        </div>
+        <p class="transition">Last question on trust: where does all of this leave a trail?</p>
+      </section>
+
+      <!-- STAGE 17 -->
+      <section class="stage" id="stage-17">
+        <div class="stage-head">
+          <span class="stage-num">Stage 17</span>
+          <h2>Audit Log</h2>
+          <span class="stage-time">≈ 2 min</span>
+          <button type="button" class="stage-check" data-stage-id="stage-17" aria-pressed="false" aria-label="Mark Stage 17 Audit Log complete"></button>
+        </div>
+        <div class="chip-row">
+          <span class="chip mono">/audit-logs</span>
+          <span class="chip perm">audit_logs.view</span>
+          <span class="chip toggle">audit_log</span>
+        </div>
+        <p class="hook">Point at anything done earlier in the call and show it here, with who did it, their role, the time and where from.<button type="button" class="hook-copy" aria-label="Copy this line" title="Copy this line">⧉</button></p>
+
+        <ul class="feat-list">
+          <li>Newest first, grouped by day, and coloured by kind: green for created, red for voided or deleted, amber for things to look at.</li>
+          <li>Filter by action and date. Sign-ins are hidden until you ask for them.</li>
+          <li>Only the Owner sees it to begin with. A sale, a purchase and a product also have their own Activity list.</li>
+        </ul>
+
+        <div class="callout gap">
+          <span class="callout-label">Know this gap</span>
+          <p>It shows what happened and who did it, not the values before and after. There is no export, and the search box looks only through the page you have open. It depends on the plan.</p>
+        </div>
+        <p class="transition">Last thing — the handful of settings that make this app behave like this business.</p>
+      </section>
+
+      <!-- STAGE 18 -->
+      <section class="stage" id="stage-18">
+        <div class="stage-head">
+          <span class="stage-num">Stage 18</span>
+          <h2>Settings</h2>
+          <span class="stage-time">≈ 2 min</span>
+          <button type="button" class="stage-check" data-stage-id="stage-18" aria-pressed="false" aria-label="Mark Stage 18 Settings complete"></button>
+        </div>
+        <div class="chip-row">
+          <span class="chip mono">/settings</span>
+          <span class="chip perm">settings.manage (most tabs)</span>
+        </div>
+        <p class="hook">Deliberately short — most of this is set once, not fiddled with day to day.<button type="button" class="hook-copy" aria-label="Copy this line" title="Copy this line">⧉</button></p>
+
+        <ul class="feat-list">
+          <li><b>The bill</b> — logo, accent colour, font and your own terms, on A4 or thermal paper.</li>
+          <li><b>Sales rules</b> — how long a sale can be voided or refunded, and a cap on discounts.</li>
+          <li><b>Inventory</b> — low-stock level, expiry warning and reorder timing.</li>
+          <li><b>Plan</b> — what is included and until when, with a button to ask for more time.</li>
+          <li><b>My account</b> — password, and the menus and POS Billing in <b>Hindi</b>.</li>
+          <li>On a phone, RetailFlow has its own layout and installs from the browser.</li>
+        </ul>
+
+        <div class="callout gap">
+          <span class="callout-label">Know this gap</span>
+          <p>Business name, GSTIN, address and UPI ID are changed by RetailFlow support, not by the shop. Invoice numbers are automatic. The bill's layout is fixed apart from logo, colour, font and terms. Rupees and Indian time only. Plans aren't paid for or changed inside the app.</p>
+        </div>
+      </section>
+
+      <!-- ACT V -->
+      <div class="act-divider" data-stages="19-22">
+        <p class="act-eyebrow">Act V · Stages 19–22</p>
+        <h2>Cafés &amp; bars</h2>
+        <p>Only for a café, bar or restaurant prospect, on a food business login. Start the call here, then come back for the money and staff stages in the Café &amp; bar path. For a shop, skip this act completely.</p>
+      </div>
+
+      <!-- STAGE 19 -->
+      <section class="stage" id="stage-19">
+        <div class="stage-head">
+          <span class="stage-num">Stage 19</span>
+          <h2>Tables, Open Bills &amp; Live Outlet</h2>
+          <span class="stage-time">≈ 5 min</span>
+          <button type="button" class="stage-check" data-stage-id="stage-19" aria-pressed="false" aria-label="Mark Stage 19 Tables, Open Bills and Live Outlet complete"></button>
+        </div>
+        <div class="chip-row">
+          <span class="chip mono">/orders, /outlet</span>
+          <span class="chip perm">orders.take / orders.settle</span>
+          <span class="chip perm">kot.oversee (Live outlet)</span>
+          <span class="chip perm">tables.manage</span>
+        </div>
+        <p class="hook">Start here for a restaurant, café or bar. Open Live outlet on the big screen, seat a table from your phone, and let them watch the room change.<button type="button" class="hook-copy" aria-label="Copy this line" title="Copy this line">⧉</button></p>
+
+        <h3>Open bills</h3>
+
+        <ul class="feat-list">
+          <li>Tap a free table, seat the guests and add items round by round. Each round goes to the kitchen at once.</li>
+          <li>Colours show free, occupied, bill printed and paid. A table's timer turns amber after 45 minutes and red after 90.</li>
+          <li>Move a party, move items to another bill, merge bills, or repeat a round with <b>Same again</b>.</li>
+          <li>Take payment, or split it evenly between guests. A bar bill with food and liquor makes a GST invoice and a VAT invoice from one payment.</li>
+          <li>No tables? Counter orders get a token number, and bars can run a tab under a name.</li>
+        </ul>
+
+        <h3>Live outlet</h3>
+
+        <ul class="feat-list">
+          <li>The room in 3D: who is ordering, waiting, eating or ready to pay, what the kitchen is making, and who is on shift.</li>
+          <li><b>Need attention</b> jumps to the next table with a problem. <b>Arrange floor</b> matches it to the real room.</li>
+        </ul>
+
+        <div class="callout tip">
+          <span class="callout-label">Why it lands well</span>
+          <p>Voiding something already sent to the kitchen needs a captain or manager, a reason, and whether it was made. That is where food businesses lose money.</p>
+        </div>
+
+        <div class="callout gap">
+          <span class="callout-label">Know this gap</span>
+          <p>No reservations or waiting list. One bill can't be split by item with one button: move items to a second bill, or split the payment. New cafés and bars must open a cash shift before billing, so <b>open one before the call</b>.</p>
+        </div>
+        <p class="transition">The order has left the table. Follow it into the kitchen.</p>
+      </section>
+
+      <!-- STAGE 20 -->
+      <section class="stage" id="stage-20">
+        <div class="stage-head">
+          <span class="stage-num">Stage 20</span>
+          <h2>Kitchen Board</h2>
+          <span class="stage-time">≈ 4 min</span>
+          <button type="button" class="stage-check" data-stage-id="stage-20" aria-pressed="false" aria-label="Mark Stage 20 Kitchen Board complete"></button>
+        </div>
+        <div class="chip-row">
+          <span class="chip mono">/kot/board, /kot/overview</span>
+          <span class="chip perm">kot.view / kot.update</span>
+          <span class="chip perm">kot.oversee (overview)</span>
+        </div>
+        <p class="hook">No paper to lose. Put the board on a second device, order from the first, and let the ticket arrive with its sound.<button type="button" class="hook-copy" aria-label="Copy this line" title="Copy this line">⧉</button></p>
+
+        <ul class="feat-list">
+          <li>Each item goes to the station that makes it: kitchen, bar, coffee counter or your own.</li>
+          <li>The cook taps <b>Start</b>, then <b>Mark ready</b>. The waiter sees each step on the bill.</li>
+          <li>Tickets turn amber, then red when late. <b>All day</b> adds up what is still to make across all tickets.</li>
+          <li><b>Remake</b> records what was burnt or dropped as wastage and makes it again at no charge.</li>
+          <li><b>Kitchen overview</b> shows all stations, lets a manager assign a cook, and nudges a waiter when food is getting cold.</li>
+          <li>A token screen for guests shows only numbers: Preparing, and Ready to collect.</li>
+        </ul>
+
+        <div class="callout gap">
+          <span class="callout-label">Know this gap</span>
+          <p>Kitchen tickets are on screen only; the app doesn't print them. Each station needs a tablet, phone or computer with internet.</p>
+        </div>
+        <p class="transition">The kitchen is making it. Now show what that dish really costs.</p>
+      </section>
+
+      <!-- STAGE 21 -->
+      <section class="stage" id="stage-21">
+        <div class="stage-head">
+          <span class="stage-num">Stage 21</span>
+          <h2>Menu, Recipes &amp; Stock</h2>
+          <span class="stage-time">≈ 5 min</span>
+          <button type="button" class="stage-check" data-stage-id="stage-21" aria-pressed="false" aria-label="Mark Stage 21 Menu, Recipes and Stock complete"></button>
+        </div>
+        <div class="chip-row">
+          <span class="chip mono">/products (Menu, Drinks), /shortfalls</span>
+          <span class="chip perm">menu.manage</span>
+          <span class="chip perm">menu.availability</span>
+          <span class="chip perm">inventory.view</span>
+        </div>
+        <p class="hook">Pick their best-selling dish and show its margin. Most owners have never seen that number.<button type="button" class="hook-copy" aria-label="Copy this line" title="Copy this line">⧉</button></p>
+
+        <ul class="feat-list">
+          <li>A menu item with its <b>recipe</b>: selling one takes its ingredients off stock. The list shows the margin, amber below 60%.</li>
+          <li>Sizes, add-ons, compulsory choices and combos. A different price for takeaway or delivery.</li>
+          <li>Mark something <b>Sold out</b> with one tap, on the till and the QR menu together. Menu times for breakfast or lunch.</li>
+          <li><b>Drinks</b> — enter the bottle once and sell 30 ml, 60 ml or the bottle. Stock is counted in bottles.</li>
+          <li>Import the whole menu from a spreadsheet.</li>
+          <li><b>Ingredient shortfalls</b> — food still sells when the books say an ingredient has run out, and the gap is listed until a delivery or a count explains it.</li>
+        </ul>
+
+        <div class="callout tip">
+          <span class="callout-label">Why it lands well</span>
+          <p>Food &amp; drink reports compare what recipes used with what the stock count found. Whatever keeps going missing is over-pouring, unrecorded waste or theft.</p>
+        </div>
+
+        <div class="callout gap">
+          <span class="callout-label">Know this gap</span>
+          <p>Sold out applies to every outlet at once and doesn't reset by itself. Margins are only as good as the recipes typed in. Menu import is switched off in demo accounts.</p>
+        </div>
+        <p class="transition">Guests can read this same menu on their own phones.</p>
+      </section>
+
+      <!-- STAGE 22 -->
+      <section class="stage" id="stage-22">
+        <div class="stage-head">
+          <span class="stage-num">Stage 22</span>
+          <h2>QR Menu, Offers &amp; Bar Rules</h2>
+          <span class="stage-time">≈ 5 min</span>
+          <button type="button" class="stage-check" data-stage-id="stage-22" aria-pressed="false" aria-label="Mark Stage 22 QR Menu, Offers and Bar Rules complete"></button>
+        </div>
+        <div class="chip-row">
+          <span class="chip mono">/settings/qr-menu, /offers, /settings/alcohol</span>
+          <span class="chip perm">settings.manage</span>
+          <span class="chip perm">menu.manage / offers.run</span>
+        </div>
+        <p class="hook">Hand them your phone, let them scan a table code and order. The request appears on the staff screen within about 10 seconds.<button type="button" class="hook-copy" aria-label="Copy this line" title="Copy this line">⧉</button></p>
+
+        <h3>QR menu</h3>
+
+        <ul class="feat-list">
+          <li>Three levels: only show the menu; guests order and staff confirm; or straight to the kitchen at tables your staff have opened.</li>
+          <li>Guests can also call the waiter or ask for the bill. English or Hindi, with no app and no login.</li>
+          <li>Print the table codes from Settings, or show the menu on a TV.</li>
+        </ul>
+
+        <h3>Offers &amp; happy hours</h3>
+
+        <ul class="feat-list">
+          <li>Percent off, amount off, a fixed price, or buy X get Y, by day and time. Prices change by themselves on the till and the QR menu.</li>
+          <li>What was ordered during happy hour keeps its price, even if the bill is paid later.</li>
+          <li>Run an offer now, extend it, or pause all offers for the night.</li>
+        </ul>
+
+        <h3>For bars</h3>
+
+        <ul class="feat-list">
+          <li>Last orders and dry days stop alcohol on the till and on guests' phones. Guests can't order alcohol from the table unless you allow it.</li>
+        </ul>
+
+        <div class="callout gap">
+          <span class="callout-label">Know this gap</span>
+          <p>Guests can't pay from the QR menu. Its public links don't open in a demo business, so <b>use a normal test business for this stage</b>. The app doesn't check a guest's age, and VAT rates and dry days are entered by the owner.</p>
+        </div>
+        <p class="transition">For a food business, go from here to Cash Shifts (Stage 4), the Dashboard (Stage 6), Reports (Stage 7) and Staff (Stage 15).</p>
       </section>
 
       <!-- APPENDIX -->
       <section class="appendix" id="gaps">
         <h2>Objection handling</h2>
-        <p class="dek">Every gap called out inline above, in one place for a five-minute pre-call review. Nothing here is a weakness to hide — each one has a straight, honest answer.</p>
+        <p class="dek">The gaps most likely to come up, in one place for a five-minute pre-call review. Nothing here is a weakness to hide — each one has a straight, honest answer.</p>
 
         <div class="gaps-grid">
           <div class="gap-card">
-            <div class="gap-title">No hold / park sale</div>
-            <div class="gap-frame">A cart is completed or abandoned today — no suspend-and-resume mid-transaction.</div>
+            <div class="gap-title">No billing without internet</div>
+            <div class="gap-frame">Sales need a connection. The cart is kept in the browser until it is back.</div>
           </div>
           <div class="gap-card">
-            <div class="gap-title">No loyalty / points program</div>
-            <div class="gap-frame">Credit and ledger tracking exist; a points/rewards layer doesn't, today.</div>
+            <div class="gap-title">E-invoice and e-way bill not connected</div>
+            <div class="gap-frame">They are made on the government portals today. The Tax tab gives the figures.</div>
           </div>
           <div class="gap-card">
-            <div class="gap-title">No hard credit-limit enforcement</div>
-            <div class="gap-frame">Balances are always live from the ledger — accurate, just not capped.</div>
+            <div class="gap-title">No GST filing</div>
+            <div class="gap-frame">Reports give working figures, an HSN summary and a Tally file for the accountant. Nothing is filed.</div>
           </div>
           <div class="gap-card">
-            <div class="gap-title">No custom roles</div>
-            <div class="gap-frame">22 permissions exist under the hood, bundled into three fixed roles only.</div>
+            <div class="gap-title">UPI payments aren't confirmed automatically</div>
+            <div class="gap-frame">The QR and the payment link carry the right amount, straight to the shop's own UPI ID. The shop checks its UPI app and records it.</div>
           </div>
           <div class="gap-card">
-            <div class="gap-title">No bulk actions / CSV import</div>
-            <div class="gap-frame">Sales, Products, Customers and Suppliers lists are single-row actions only; bulk export lives solely in Reports.</div>
+            <div class="gap-title">Messages aren't sent automatically</div>
+            <div class="gap-frame">WhatsApp opens with the message ready, and a person sends it. Campaigns only plans offers.</div>
           </div>
           <div class="gap-card">
-            <div class="gap-title">No recurring expenses or approval workflow</div>
-            <div class="gap-frame">Every expense entry is final and manually re-entered each period.</div>
+            <div class="gap-title">No online payment on the store</div>
+            <div class="gap-frame">Orders are paid at pickup or delivery. Shoppers follow the order on a status page.</div>
           </div>
           <div class="gap-card">
-            <div class="gap-title">No invoice/receipt customization</div>
-            <div class="gap-frame">Invoice numbering is auto-sequenced; no template/branding editor yet.</div>
+            <div class="gap-title">Payroll doesn't work out PF, ESI or tax</div>
+            <div class="gap-frame">The accountant's amounts are typed in, taken from pay and tracked. Nothing is filed.</div>
           </div>
           <div class="gap-card">
-            <div class="gap-title">No multi-currency or timezone setting</div>
-            <div class="gap-frame">Fixed to ₹ / en-IN / Asia-Kolkata today.</div>
+            <div class="gap-title">No repeating expenses or approval step</div>
+            <div class="gap-frame">Rent is entered each month. Salaries post by themselves from Staff.</div>
           </div>
           <div class="gap-card">
-            <div class="gap-title">Audit log has no drill-down</div>
-            <div class="gap-frame">Before/after values are captured and stored, just not rendered in the UI yet.</div>
+            <div class="gap-title">No purchase order PDF</div>
+            <div class="gap-frame">Orders are tracked in the app. There is no document to send to the supplier.</div>
           </div>
           <div class="gap-card">
-            <div class="gap-title">Module visibility isn't tenant-editable</div>
-            <div class="gap-frame">The seven toggleable modules are hidden/shown by RetailFlow, not by the business itself — frame this as "contact support," never demo it live.</div>
+            <div class="gap-title">Accounting has no trial balance or period lock</div>
+            <div class="gap-frame">It has a chart of accounts, journal entries, profit and loss, and a balance sheet.</div>
+          </div>
+          <div class="gap-card">
+            <div class="gap-title">Kitchen tickets aren't printed</div>
+            <div class="gap-frame">Each station uses a screen, with sound, colours and late warnings.</div>
+          </div>
+          <div class="gap-card">
+            <div class="gap-title">No table reservations</div>
+            <div class="gap-frame">Seating, moving, sharing and clearing tables are covered. Bookings aren't.</div>
+          </div>
+          <div class="gap-card">
+            <div class="gap-title">Audit log shows no before and after values</div>
+            <div class="gap-frame">It shows who did what, when and from where. There is no export.</div>
+          </div>
+          <div class="gap-card">
+            <div class="gap-title">Rupees and Indian time only</div>
+            <div class="gap-frame">No other currency or time zone. Menus and billing are also in Hindi.</div>
+          </div>
+          <div class="gap-card">
+            <div class="gap-title">Plans and modules are set by RetailFlow</div>
+            <div class="gap-frame">The business can see its plan and ask for more time, but not pay or switch plan in the app.</div>
           </div>
         </div>
 
+        <h3>If they saw an older demo</h3>
+        <p style="color:var(--ink-soft); max-width:64ch; font-size:14px;">Earlier versions of this playbook listed these as missing. All of them exist now: <b>Hold and resume a sale; Loyalty points and coupons; Customer credit limits; Custom roles; Bulk changes, CSV import and export; Logo, colour, font and terms on the bill.</b></p>
+
         <h3 id="permissions">Permission map</h3>
+        <p style="color:var(--ink-soft); max-width:64ch; font-size:14px;">The permissions behind each stage. A star means every permission in that group. The full list is in the user manual.</p>
         <div class="table-wrap">
           <table>
             <thead><tr><th>Module</th><th>Permission</th><th>Gates</th></tr></thead>
             <tbody>
-              <tr><td class="strong">Sales / POS</td><td class="mono">sales.create</td><td>POS Billing screen, checkout, customer quick-add, payments</td></tr>
-              <tr><td></td><td class="mono">sales.view</td><td>Sales history, customer statement/invoices/products-bought tabs</td></tr>
+              <tr><td class="strong">Sales / POS</td><td class="mono">sales.create</td><td>POS Billing, payments, own till's cash shift</td></tr>
+              <tr><td></td><td class="mono">sales.view</td><td>Sales list, customer statement and invoices</td></tr>
               <tr><td></td><td class="mono">sales.cancel</td><td>Void a sale</td></tr>
-              <tr><td></td><td class="mono">sales.refund</td><td>Refund a sale</td></tr>
-              <tr><td class="strong">Products</td><td class="mono">products.view / create / update / delete</td><td>Product &amp; category CRUD, batch edit</td></tr>
-              <tr><td class="strong">Inventory</td><td class="mono">inventory.view / adjust / audit</td><td>Stock view, manual adjustment, Stock Count module</td></tr>
-              <tr><td class="strong">Purchasing</td><td class="mono">purchases.view / create / update</td><td>Purchase orders, receiving, payments, returns</td></tr>
-              <tr><td class="strong">Suppliers</td><td class="mono">suppliers.manage</td><td>Supplier CRUD &amp; statements</td></tr>
-              <tr><td class="strong">Customers</td><td class="mono">customers.manage</td><td>Customer CRUD &amp; balances list</td></tr>
-              <tr><td class="strong">Payments/Cashbook</td><td class="mono">payments.manage</td><td>Cashbook module</td></tr>
-              <tr><td class="strong">Expenses</td><td class="mono">expenses.manage</td><td>Expenses module (single permission, no view/manage split)</td></tr>
-              <tr><td class="strong">Reports</td><td class="mono">reports.sales / inventory / profit</td><td>Dashboard, Reports tabs, exports (gated on reports.inventory)</td></tr>
-              <tr><td class="strong">Users</td><td class="mono">users.manage</td><td>Users &amp; role management</td></tr>
-              <tr><td class="strong">Settings</td><td class="mono">settings.manage</td><td>Business/inventory settings, cashbook opening balance</td></tr>
-              <tr><td class="strong">Audit</td><td class="mono">audit_logs.view</td><td>Audit Log module</td></tr>
+              <tr><td></td><td class="mono">sales.refund</td><td>Refund a sale directly</td></tr>
+              <tr><td></td><td class="mono">refund_requests.manage</td><td>Approve or decline refund requests</td></tr>
+              <tr><td></td><td class="mono">sales.discount.override</td><td>Approve a discount above the cap</td></tr>
+              <tr><td class="strong">Offers &amp; loyalty</td><td class="mono">coupons.manage / coupons.apply</td><td>Make coupons / use them at the till</td></tr>
+              <tr><td></td><td class="mono">loyalty.configure / loyalty.redeem</td><td>Set the rules / use points on a bill</td></tr>
+              <tr><td></td><td class="mono">campaigns.manage</td><td>Campaigns and customer segments</td></tr>
+              <tr><td class="strong">Documents</td><td class="mono">quotations.* / proforma.* / challans.* / credit_notes.*</td><td>view, create, and update (send, convert, apply, cancel)</td></tr>
+              <tr><td class="strong">Products</td><td class="mono">products.view / create / update / delete</td><td>Products, categories and batches; delete means deactivate</td></tr>
+              <tr><td class="strong">Inventory</td><td class="mono">inventory.view / adjust / audit</td><td>See stock, adjust it, stock counts</td></tr>
+              <tr><td></td><td class="mono">stock_transfers.view / create / update / force</td><td>Transfers; force cancels goods already on the way</td></tr>
+              <tr><td></td><td class="mono">manufacturing.manage</td><td>Recipes and production</td></tr>
+              <tr><td class="strong">Purchasing</td><td class="mono">suppliers.manage</td><td>Suppliers</td></tr>
+              <tr><td></td><td class="mono">purchases.view / create / update</td><td>Orders; update covers receiving, paying and returns</td></tr>
+              <tr><td class="strong">Customers</td><td class="mono">customers.manage</td><td>Customers, reminders and balances</td></tr>
+              <tr><td class="strong">Money</td><td class="mono">payments.manage</td><td>Cashbook</td></tr>
+              <tr><td></td><td class="mono">expenses.manage</td><td>Expenses</td></tr>
+              <tr><td></td><td class="mono">accounting.view / accounting.manage</td><td>Accounting; manage also sees every till's shifts</td></tr>
+              <tr><td></td><td class="mono">bank_accounts.view / bank_accounts.manage</td><td>Bank reconciliation</td></tr>
+              <tr><td class="strong">Reports</td><td class="mono">reports.sales / inventory / profit</td><td>Report tabs and exports; profit also opens the Dashboard</td></tr>
+              <tr><td class="strong">Online store</td><td class="mono">storefront.manage / storefront.manage_orders</td><td>Set up the store / handle orders</td></tr>
+              <tr><td class="strong">People</td><td class="mono">staff.manage / staff.payroll / staff.attendance.mark</td><td>Staff and leave / everything about pay / clock in</td></tr>
+              <tr><td></td><td class="mono">users.manage / roles.manage</td><td>Logins / what each role can do</td></tr>
+              <tr><td></td><td class="mono">audit_logs.view</td><td>Audit Log</td></tr>
+              <tr><td class="strong">Business</td><td class="mono">settings.manage</td><td>Most of Settings, and opening balances</td></tr>
+              <tr><td></td><td class="mono">locations.manage</td><td>Shops, outlets and warehouses</td></tr>
+              <tr><td></td><td class="mono">subscription.manage</td><td>Ask for more time, see payments to RetailFlow</td></tr>
+              <tr><td class="strong">Cafés &amp; bars</td><td class="mono">orders.take / settle / void_sent / merge / reopen / comp</td><td>Open bills, step by step</td></tr>
+              <tr><td></td><td class="mono">kot.view / update / oversee</td><td>Kitchen board; oversee adds the overview and Live outlet</td></tr>
+              <tr><td></td><td class="mono">menu.manage / menu.availability</td><td>Edit the menu / mark sold out</td></tr>
+              <tr><td></td><td class="mono">offers.run</td><td>Start, extend, end or pause an offer</td></tr>
+              <tr><td></td><td class="mono">tables.manage</td><td>Tables, stations and the floor layout</td></tr>
             </tbody>
           </table>
         </div>
 
-        <h3 id="shortcuts">Keyboard shortcuts (POS)</h3>
+        <h3 id="shortcuts">Keyboard shortcuts</h3>
         <div class="table-wrap">
           <table>
             <thead><tr><th>Key</th><th>Action</th></tr></thead>
             <tbody>
-              <tr><td class="mono strong">F1</td><td>Focus product search from anywhere on the POS screen</td></tr>
-              <tr><td class="mono strong">F3 / F4</td><td>Open payment (cart must have at least one line)</td></tr>
-              <tr><td class="mono strong">Esc</td><td>Close the payment modal or camera scanner</td></tr>
+              <tr><td class="mono strong">F1</td><td>POS Billing: go to product search</td></tr>
+              <tr><td class="mono strong">F4 / F3</td><td>POS Billing: go to payment (the cart needs at least one line)</td></tr>
+              <tr><td class="mono strong">Enter</td><td>POS Billing: confirm a quantity; in a payment amount, complete the sale</td></tr>
+              <tr><td class="mono strong">1 – 9</td><td>POS Billing in cafés and bars: pick a menu category</td></tr>
+              <tr><td class="mono strong">Ctrl K / ⌘ K</td><td>Search pages, products, customers and invoices from anywhere</td></tr>
+              <tr><td class="mono strong">/</td><td>Go to the search box of a list</td></tr>
+              <tr><td class="mono strong">?</td><td>Show the shortcuts for the page</td></tr>
+              <tr><td class="mono strong">Esc</td><td>Close the open window or scanner</td></tr>
             </tbody>
           </table>
         </div>
 
-        <h3>Toggleable modules</h3>
-        <p style="color:var(--ink-soft); max-width:64ch; font-size:14px;">These seven can be hidden per business by RetailFlow — check with onboarding before a call rather than discovering one missing live: <b>Suppliers, Purchases, Expenses, Cashbook, Stock Count, Audit Log, Categories.</b></p>
+        <h3>Modules RetailFlow can hide</h3>
+        <p style="color:var(--ink-soft); max-width:64ch; font-size:14px;">These eight can be taken out of a business's menu by RetailFlow — check before a call rather than finding one missing live: <b>Suppliers, Purchases, Expenses, Cashbook, Accounting, Stock Count, Audit Log, Categories.</b> This is separate from the plan: a page the plan doesn't include stays in the menu, greyed with a lock.</p>
       </section>
 
       <footer class="doc-foot">RetailFlow — internal sales enablement. Covers the tenant application only; the platform/superadmin console is intentionally out of scope for this demo.</footer>
@@ -1608,12 +2081,13 @@
   /* Path picker: tapping a length card previews exactly which stages that path covers. */
   (function () {
     /* Each path is a curated set of stage numbers, not a contiguous range —
-       e.g. Quick skips Cashbook/Expenses (Act I) but includes Suppliers &
+       e.g. Quick skips Cash Shifts/Expenses (Act I) but includes Suppliers &
        Purchases (Act III), so membership has to be checked per-stage. */
     var STAGE_SETS = {
-      quick: [1, 2, 3, 6, 8, 10],
-      standard: [1, 2, 3, 5, 6, 7, 8, 9, 10, 13],
-      full: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13]
+      quick: [1, 2, 3, 6, 9, 11],
+      standard: [1, 2, 3, 5, 6, 7, 9, 10, 11, 15, 18],
+      full: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18],
+      cafe: [4, 6, 7, 15, 19, 20, 21, 22]
     };
     /* Shared with the pacing timer so it can score elapsed time against only the
        stages that belong to whichever demo type is actually selected. */
@@ -1700,7 +2174,7 @@
 <script>
   /* Progress checklist: per-stage checkmarks persisted in localStorage for one call. */
   (function () {
-    var STORE_KEY = 'demoPlaybookProgress';
+    var STORE_KEY = 'demoPlaybookProgress2';
     var checks = document.querySelectorAll('.stage-check');
     var progressCount = document.getElementById('progressCount');
     var resetBtn = document.getElementById('resetProgress');
@@ -1760,7 +2234,7 @@
     /* Pacing: an explicit "Start Demo" button begins a live clock (ticks every
        second, pausable by clicking it) and compares elapsed time against the
        budgeted minutes of whichever stages are checked off — scoped to the
-       selected demo path (Quick/Standard/Full) when one is active, so a stage
+       selected demo path (Quick/Standard/Full/Cafe) when one is active, so a stage
        outside that script doesn't skew the read. Behind pace flashes red —
        meant to be glanceable on a second monitor without a rep watching it. */
     var ACCUM_KEY = 'demoPlaybookAccumMs';
@@ -1958,7 +2432,7 @@
   /* Prep checklist: the "Before the call" setup tasks get their own persisted
      checkboxes, separate from stage progress — done the night before, not mid-call. */
   (function () {
-    var STORE_KEY = 'demoPlaybookPrep';
+    var STORE_KEY = 'demoPlaybookPrep2';
     var checks = document.querySelectorAll('.prep-check');
     if (!checks.length) return;
 

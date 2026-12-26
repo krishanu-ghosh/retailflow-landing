@@ -1,0 +1,37 @@
+<h4 class="flow-title">Creating a coupon</h4>
+<div class="flow">
+  <div class="flow-meta"><span class="badge perm">Requires: coupons.manage</span></div>
+  <ol>
+    <li>Open <b>Coupons</b> and press <span class="btn">+ New coupon</span>.</li>
+    <li>Type the <span class="field-label">Code</span>. It is saved in capitals, and customers can say it either way.</li>
+    <li>Choose the <span class="field-label">Scheme type</span> and fill in its fields. For Buy X get Y, pick <span class="field-label">Buy this product</span> and the two quantities. Leave the free product empty to give the same one.</li>
+    <li>Set any minimum, caps and dates.</li>
+    <li>Save.</li>
+  </ol>
+  <p><b>Validation:</b> "Coupon code is required" ("Enter a code" on a phone). The code must not already be in use. A Buy X get Y coupon needs a product: "Pick a product to buy for a Buy X Get Y coupon".</p>
+  <p><b>System response:</b> "Coupon created". It is Active and works at once, unless its start date is later.</p>
+</div>
+
+<h4 class="flow-title">Changing, pausing or restarting a coupon</h4>
+<div class="flow">
+  <div class="flow-meta"><span class="badge perm">Requires: coupons.manage</span></div>
+  <ol>
+    <li>Press <span class="btn secondary">Edit</span> on the coupon, or tap it on a phone.</li>
+    <li>Change what you need. Set <span class="field-label">Status</span> to Paused to stop it, or Active to restart it.</li>
+    <li>To run an expired coupon again, move <span class="field-label">Valid until</span> to a later date and set the status to Active.</li>
+    <li>Save.</li>
+  </ol>
+  <p><b>System response:</b> "Coupon updated". Sales already made with it don't change.</p>
+</div>
+
+<h4 class="flow-title">Applying a coupon at the till</h4>
+<div class="flow">
+  <div class="flow-meta"><span class="badge perm">Requires: coupons.apply</span></div>
+  <ol>
+    <li>In the payment window, type the code and press <span class="btn secondary">Apply</span>.</li>
+    <li>Or press <span class="btn secondary">View all coupons</span> and pick one under <b>Eligible</b>.</li>
+    <li>Press <span class="btn secondary">Remove</span> to take it off.</li>
+  </ol>
+  <p><b>Validation:</b> Coupons under <b>Not eligible</b> say why, for example "Add ₹X more to the cart to unlock this offer" or "Requires a registered customer". One coupon can be used on a sale.</p>
+  <p><b>System response:</b> The discount shows in the summary. It counts as used when the sale is completed.</p>
+</div>

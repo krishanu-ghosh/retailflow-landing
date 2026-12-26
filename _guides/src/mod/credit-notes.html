@@ -1,0 +1,21 @@
+<p><b>Module overview.</b> A credit note is a document that says you owe a customer some value back: a price correction, a goodwill discount, or goods taken back outside the normal refund. It is always for a saved customer. It is under <b>Sales &amp; Billing</b> as <b>Credit Notes</b>, for every type of business.</p>
+<div class="callout tip"><span class="callout-title">Goods returned? Use Refund</span><p>A credit note never puts stock back. When a customer returns something from a bill, use <b>Refund</b> on the sale: it returns the stock and the money together. See <a href="#flow-sales">Sales flows</a>.</p></div>
+<p><b>UI tour.</b> The list has search, Status and Date filters and <span class="btn">+ New credit note</span>, 50 to a page. A credit note's page shows its reason, items, Subtotal, Tax and <b>Total Credit</b>, links to the original sale and the sale it was used on, and an <b>Apply to customer ledger</b> box while it is unused. The same notes appear on the customer's <b>Credit Notes</b> tab.</p>
+<div class="table-scroll"><table>
+<thead><tr><th>Status</th><th>What it means</th><th>Effect on the customer's balance</th></tr></thead>
+<tbody>
+<tr><td><b>Issued</b></td><td>Made, not used yet.</td><td>None yet</td></tr>
+<tr><td><b>Applied</b></td><td>Used on a bill or on the customer's account. Final.</td><td>Reduces what they owe, or becomes store credit</td></tr>
+<tr><td><b>Cancelled</b></td><td>Withdrawn before use. Final.</td><td>None</td></tr>
+</tbody></table></div>
+<p><b>Micro-features:</b></p>
+<ul class="feature-list">
+<li><b>Numbering</b> — numbers start with CN and run in one series per GSTIN and year.</li>
+<li><b>Product lines</b> — add products and set the quantity, unit price and GST %. The price can be changed here, unlike on a quotation.</li>
+<li><b>Lines without a product</b> — <b>Add a value-adjustment line (no product)</b> is for a plain amount, such as "Goodwill discount".</li>
+<li><b>GST</b> — the GST % box accepts 0 to 40. Applying the note takes both the value and its GST back out of your sales figures. Ask your accountant whether a credit note is right for your case and how to report it.</li>
+<li><b>Three ways to use it</b> — against one bill, against the customer's whole account, or while billing: when you choose that customer in <a href="#mod-pos">Point of Sale</a>, the payment screen lists <b>Credit notes available</b> with an <span class="btn">Apply</span> button for each.</li>
+<li><b>PDF</b> — <span class="btn secondary">Download PDF</span> for the customer. There is no WhatsApp button, and PDFs are off in demo accounts.</li>
+<li><b>Export</b> — tick rows and choose <span class="btn secondary">Export CSV</span>.</li>
+</ul>
+<div class="callout note"><span class="callout-title">Who can do what</span><p>By default Owners and Managers issue, apply and cancel credit notes. Cashiers can only view them.</p></div>

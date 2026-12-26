@@ -1,0 +1,57 @@
+<h4 class="flow-title">Checking on the outlet</h4>
+<div class="flow">
+  <div class="flow-meta"><span class="badge perm">Requires: kot.oversee</span></div>
+  <ol>
+    <li>Click <b>Live outlet</b> in the sidebar. On a phone, choose <b>List</b> or <b>3D room</b>.</li>
+    <li>Drag to turn the room and zoom in or out, or use <b>Top-down view</b>. <b>Fit to screen</b> brings everything back into view.</li>
+    <li>Click a table, station, person or the counter to see its details.</li>
+    <li>Click <b>Need attention</b> to go through the problems one by one.</li>
+  </ol>
+  <p><b>System response:</b> The view keeps itself up to date.</p>
+</div>
+
+<h4 class="flow-title">Seating guests from the room</h4>
+<div class="flow">
+  <div class="flow-meta"><span class="badge perm">Requires: kot.oversee and orders.take</span></div>
+  <ol>
+    <li>Click a free table, then <span class="btn">Seat guests</span>. For a shared table with room, use <span class="btn secondary">Seat another party</span>.</li>
+    <li>Enter the number of guests if asked.</li>
+  </ol>
+  <p><b>System response:</b> <i>"Table T1: seated, 2 guests"</i>. The table turns blue (Ordering).</p>
+</div>
+
+<h4 class="flow-title">Working on a bill from the room</h4>
+<div class="flow">
+  <div class="flow-meta"><span class="badge perm">Requires: kot.oversee and orders.take</span></div>
+  <ol>
+    <li>Click the table, or the counter for bills without one.</li>
+    <li>Use <span class="btn">Add items</span> to open the POS on that bill, <span class="btn secondary">Print bill</span>, or <span class="btn secondary">View bill</span> (just <span class="btn secondary">View</span> at the counter).</li>
+    <li>When the bill is printed, use <span class="btn">Take payment</span>. This also needs orders.settle.</li>
+    <li>After payment, use <span class="btn">Clear table</span> if the table is still held.</li>
+  </ol>
+  <p><b>System response:</b> These do the same as the buttons on <a href="#flow-open-bills">Open bills</a>.</p>
+</div>
+
+<h4 class="flow-title">Seeing what a station is doing</h4>
+<div class="flow">
+  <div class="flow-meta"><span class="badge perm">Requires: kot.oversee</span></div>
+  <ol>
+    <li>Click the station.</li>
+    <li>Click <span class="btn secondary">Kitchen overview</span> to act on its tickets. See <a href="#flow-kitchen">Kitchen flows</a>.</li>
+  </ol>
+</div>
+
+<h4 class="flow-title">Arranging the floor to match your room</h4>
+<div class="flow">
+  <div class="flow-meta"><span class="badge perm">Requires: tables.manage and kot.oversee</span></div>
+  <ol>
+    <li>Click <span class="btn secondary">Arrange floor</span>. The room switches to the view from above.</li>
+    <li>Drag tables, kitchen counters and the pickup counter to their places.</li>
+    <li>Select one and turn it with the rotate buttons, or press <b>R</b>. <b>Shift + R</b> turns it the other way. Each turn is 15 degrees.</li>
+    <li>Use Undo (or <b>Ctrl/⌘ + Z</b>) for a mistake, or <span class="btn secondary">Auto arrange</span> to start again.</li>
+    <li>Click <span class="btn">Save layout</span>.</li>
+  </ol>
+  <p><b>Validation:</b> Items that overlap turn red with a warning. You can still save if your room really is that tight.</p>
+  <p><b>System response:</b> <i>"Layout saved"</i>. Everyone at this location sees the same layout. <span class="btn secondary">Cancel</span> leaves it as it was.</p>
+  <p>Tables and stations themselves are added in <b>Settings → Tables &amp; kitchen</b>, not here. New ones are placed for you until you move them.</p>
+</div>

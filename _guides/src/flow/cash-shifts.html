@@ -1,0 +1,77 @@
+<h4 class="flow-title">Registering a till</h4>
+<div class="flow">
+  <div class="flow-meta"><span class="badge perm">Requires: settings.manage</span></div>
+  <ol>
+    <li>On the device you bill from, switch to the right store and open <b>Settings → Tills</b>.</li>
+    <li>Type a <span class="field-label">Till name</span>, such as "Counter 1", and press <span class="btn">Register this device</span>.</li>
+    <li>If the till exists already, press <span class="btn secondary">Use on this device</span> beside it.</li>
+  </ol>
+  <p><b>Validation:</b> The name is 1 to 60 characters and must be different from other tills at that location.</p>
+  <p><b>System response:</b> The shift bar appears on this device's billing screen. <span class="btn secondary">Stop using here</span> unlinks the device.</p>
+</div>
+
+<h4 class="flow-title">Requiring a shift before billing</h4>
+<div class="flow">
+  <div class="flow-meta"><span class="badge perm">Requires: settings.manage</span></div>
+  <ol>
+    <li>Register every device you bill from first.</li>
+    <li>In <b>Settings → Tills</b>, turn on <span class="field-label">Require an open shift to bill</span>.</li>
+  </ol>
+  <p><b>System response:</b> A device that isn't a till, or has no open shift, can't bill until that is fixed.</p>
+</div>
+
+<h4 class="flow-title">Opening a shift</h4>
+<div class="flow">
+  <div class="flow-meta"><span class="badge perm">Requires: sales.create</span></div>
+  <ol>
+    <li>On the billing screen, press <span class="btn">Open shift</span>.</li>
+    <li>Count the drawer and enter <span class="field-label">Cash in the drawer to start (float)</span>. Add a note if needed.</li>
+    <li>Confirm.</li>
+  </ol>
+  <p><b>Validation:</b> A till can have only one open shift: "This till already has an open shift".</p>
+  <p><b>System response:</b> The bar shows the time and your name. Sales from this till now count in the shift.</p>
+</div>
+
+<h4 class="flow-title">Taking cash out or putting it in</h4>
+<div class="flow">
+  <div class="flow-meta"><span class="badge perm">Requires: sales.create</span></div>
+  <ol>
+    <li>Press <span class="btn secondary">Cash in / out</span>.</li>
+    <li>Choose <b>Take cash out</b> or <b>Put cash in</b>.</li>
+    <li>Pick the reason: Petty cash, Cash to bank, Owner took cash, Owner added cash or Other. Enter the amount and a note.</li>
+    <li>Save.</li>
+  </ol>
+  <p><b>System response:</b> "Paid out ₹X" or "Paid in ₹X". Expected cash and the cashbook change by the same amount. Record it when it happens, or the drawer will look short.</p>
+</div>
+
+<h4 class="flow-title">Closing a shift</h4>
+<div class="flow">
+  <div class="flow-meta"><span class="badge perm">Requires: sales.create</span></div>
+  <ol>
+    <li>Press <span class="btn">Close shift</span>. In a cafe or bar, a warning shows if bills are still open.</li>
+    <li>Count the drawer. Type the total in <span class="field-label">Cash counted</span>, or use <span class="btn secondary">Count by note</span>.</li>
+    <li>Add a note to explain anything unusual, then press <span class="btn">Close with ₹X</span>.</li>
+    <li>Read the result: Counted, Expected and the difference. Press <span class="btn secondary">Print Z report</span> if you keep paper copies, then <span class="btn">Done</span>.</li>
+  </ol>
+  <p><b>Validation:</b> A count of ₹0 asks "Close the shift with ₹0 counted?". Another till's shift needs <span class="badge perm">accounting.manage</span>.</p>
+  <p><b>System response:</b> The shift closes for good and any difference goes to the cashbook.</p>
+</div>
+
+<h4 class="flow-title">Reviewing shifts</h4>
+<div class="flow">
+  <div class="flow-meta"><span class="badge perm">Requires: sales.create</span></div>
+  <ol>
+    <li>Open <b>Cash shifts</b> and filter by status or opening date.</li>
+    <li>Tap a shift for its report: bills, discounts, voids, refunds, payments, categories, charges, cash movements and the drawer.</li>
+    <li>Press <span class="btn secondary">Print X report</span> for an open shift, or <span class="btn secondary">Print Z report</span> for a closed one.</li>
+  </ol>
+  <p><b>System response:</b> Without <span class="badge perm">accounting.manage</span> you see only the shifts of the till you are using.</p>
+</div>
+
+<h4 class="flow-title">Retiring a till</h4>
+<div class="flow">
+  <div class="flow-meta"><span class="badge perm">Requires: settings.manage</span></div>
+  <ol><li>In <b>Settings → Tills</b>, press <span class="btn danger">Retire</span> beside the till.</li></ol>
+  <p><b>Validation:</b> "Close this till's shift before retiring it" if a shift is open.</p>
+  <p><b>System response:</b> The till can't be used any more. Its past shifts stay. <span class="btn secondary">Reactivate</span> brings it back.</p>
+</div>

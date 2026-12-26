@@ -1,0 +1,34 @@
+<!--group sec-6-1-->
+<!--manual-->
+<tr><td>Admin sign-in shows <i>"Invalid email or password"</i></td><td>The email or password is wrong, or it is a business login. Business accounts don't work in the Platform console.</td><td>Check for typing mistakes and use your admin account. There is no "forgot password" link for admins: ask a Super Admin, or an admin with Manage admins, to reset it.</td></tr>
+<tr><td>Admin sign-in shows <i>"This admin account is not active"</i></td><td>Your admin account was deactivated.</td><td>Ask a Super Admin, or an admin with Manage admins, to activate it.</td></tr>
+<tr><td>The admin sign-in button says "Try again in …"</td><td>There were too many wrong attempts.</td><td>Wait for the countdown to finish, then try again with the right password.</td></tr>
+<tr><td>Your password is right, but you are told to use the other admin sign-in page</td><td>Admins and Super Admins sign in on separate pages, and you are on the wrong one.</td><td>Use the page for your own tier.</td></tr>
+<tr><td>You are suddenly signed out of the Platform console</td><td>Your sign-in ran out, someone ended it, your password was changed or reset, or your account was deactivated.</td><td>Sign in again. If that fails, ask a Super Admin.</td></tr>
+<!--/manual-->
+<!--group sec-6-7-->
+<!--manual-->
+<tr><td><b>Enter as</b> shows <i>"This business is suspended. Contact the administrator."</i></td><td>You can only enter an active business.</td><td>Activate the business first, if that is right for it.</td></tr>
+<tr><td><b>Enter as</b> is missing or greyed out for a user</td><td>You don't have the Impersonate permission, or the user is disabled.</td><td>Ask a Super Admin for the permission, or enable the user.</td></tr>
+<tr><td>After entering, you see <i>"This user still has a temporary password"</i></td><td>The user hasn't chosen their own password yet, and you can't choose it for them.</td><td>Click <span class="btn">Exit impersonation</span>. Ask the user to sign in and set a password, or enter as another user.</td></tr>
+<tr><td><i>"Notifications can't be turned on while you're entering as someone else"</i></td><td>Phone alerts belong to the real user's device.</td><td>Ask the user to turn them on.</td></tr>
+<tr><td><i>"This business has reached its maximum number of user accounts"</i>, or Add user is greyed out</td><td>All user seats are used.</td><td>Raise Max user accounts in Edit business, or delete a user who is not needed. Disabled users still use a seat here.</td></tr>
+<tr><td><i>"This business has open bills. Settle or cancel them before changing its type"</i></td><td>A cafe or bar can't become Retail / Industry while bills are open.</td><td>Ask the business to settle or cancel them, then try again.</td></tr>
+<tr><td><i>"Set the platform billing profile's legal name, GSTIN and state before recording payments"</i></td><td>RetailFlow's own details are missing, so a GST invoice can't be issued.</td><td>A Super Admin fills in Billing profile in Settings.</td></tr>
+<tr><td><i>"No tier has prices set, so there's nothing to charge for. Set prices in the Tier Builder first."</i></td><td>No tier has a price for any billing period.</td><td>A Super Admin adds prices on the Tiers page.</td></tr>
+<tr><td><i>"A tier change is already scheduled for this business — void that payment first to choose a different tier"</i></td><td>A downgrade is waiting for the current time to end.</td><td>Record a payment for the scheduled tier, or ask a Super Admin to void the earlier payment.</td></tr>
+<tr><td><i>"This business is over the new tier's limits — choose which users, locations or products to deactivate"</i></td><td>The business has more than the new tier allows.</td><td>Pick enough of each in the Record payment form. If numbers changed while it was open, close and open it again.</td></tr>
+<tr><td><i>"This payment was already recorded"</i></td><td>The same form was sent twice. Only one payment was saved.</td><td>Nothing to fix. Check it on the Payments page.</td></tr>
+<tr><td>"Payment recorded, but the proof didn't upload"</td><td>The payment and invoice are saved; only the picture failed.</td><td>Open the payment and attach the proof again. Use a JPG, PNG or WebP up to 5 MB. Don't record the payment twice.</td></tr>
+<tr><td><i>"Only a successful payment can be voided"</i></td><td>The payment was already voided or refunded.</td><td>Refresh the page and look at its credit note.</td></tr>
+<tr><td>"Only the first 10,000 payments were exported — narrow the date range for the rest."</td><td>The export is larger than one file allows.</td><td>Export a shorter date range at a time.</td></tr>
+<tr><td><i>"Cannot deactivate the only active location; activate another location first"</i></td><td>A business must keep one active location.</td><td>Activate another location first. To stop the whole business, suspend it.</td></tr>
+<tr><td><i>"This location has a stock transfer in transit; resolve it before deactivating this location"</i></td><td>Stock is on its way to or from it.</td><td>Ask the business to receive or cancel the transfer.</td></tr>
+<tr><td><i>"This location has transaction history and cannot be deleted"</i></td><td>Bills or stock records use the location.</td><td>Deactivate it instead.</td></tr>
+<tr><td><i>"This tier is a system tier or still assigned to a business"</i></td><td>Built-in tiers, and tiers in use, can't be deleted.</td><td>Move its businesses to another tier first. Built-in tiers always stay.</td></tr>
+<tr><td><i>"Demo businesses can't be changed; they are deleted automatically when the demo ends"</i></td><td>You tried to edit, extend or bill a self-serve demo.</td><td>Create a normal business for a customer who wants to continue.</td></tr>
+<tr><td><i>"Another promotion is still sending — wait for it to finish"</i></td><td>Only one promotion can be sent at a time, and a large one takes hours.</td><td>Watch it under Recent sends, then send yours.</td></tr>
+<tr><td><i>"Too many recipients for one send — narrow the filters"</i></td><td>One promotion can go to at most 300 owners.</td><td>Split it, for example by tier or business type.</td></tr>
+<tr><td><i>"No business owners match these filters"</i></td><td>The filters leave nobody. Unsubscribed and demo owners are never included.</td><td>Loosen the filters.</td></tr>
+<tr><td>A business gets <i>"The GST service provider is not configured yet"</i></td><td>E-invoices and e-way bills need a GST provider, and none is connected.</td><td>Tell the business to create them on the government portal.</td></tr>
+<!--/manual-->

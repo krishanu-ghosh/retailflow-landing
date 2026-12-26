@@ -1,0 +1,101 @@
+<p>This is what the built-in roles can do before you change anything. The Owner can switch most of these on or off for Manager and Cashier, and custom roles can have any mix. If your plan doesn't include a feature, its permission has no effect.</p>
+<h4 class="flow-title">All businesses</h4>
+<div class="table-scroll"><table>
+<thead><tr><th>Permission</th><th>What it allows</th><th>Owner</th><th>Manager</th><th>Cashier</th></tr></thead>
+<tbody>
+<tr><td colspan="5"><b>Sales and counter</b></td></tr>
+<tr><td>sales.create</td><td>Make a sale at the till</td><td>Yes</td><td>Yes</td><td>Yes</td></tr>
+<tr><td>sales.view</td><td>See sales and bills</td><td>Yes</td><td>Yes</td><td>Yes</td></tr>
+<tr><td>sales.cancel</td><td>Void a sale</td><td>Yes</td><td>Yes</td><td>Yes</td></tr>
+<tr><td>sales.refund</td><td>Refund a sale without asking. A cashier gets this only through the “Handle refunds” switch on their login</td><td>Yes</td><td>Yes</td><td>If switched on</td></tr>
+<tr><td>refund_requests.manage</td><td>Approve or reject refund requests</td><td>Yes</td><td>Yes</td><td>No</td></tr>
+<tr><td>sales.discount.override</td><td>Approve a discount above your limit</td><td>Yes</td><td>Yes</td><td>No</td></tr>
+<tr><td>coupons.apply</td><td>Use a coupon on a sale</td><td>Yes</td><td>Yes</td><td>Yes</td></tr>
+<tr><td>coupons.manage</td><td>Create and change coupons</td><td>Yes</td><td>Yes</td><td>No</td></tr>
+<tr><td>loyalty.redeem</td><td>Use a customer's points on a sale</td><td>Yes</td><td>Yes</td><td>Yes</td></tr>
+<tr><td>loyalty.configure</td><td>Set up the loyalty programme</td><td>Yes</td><td>Yes</td><td>No</td></tr>
+<tr><td>payments.manage</td><td>Open the Cashbook and add cash adjustments</td><td>Yes</td><td>Yes</td><td>Yes</td></tr>
+<tr><td>customers.manage</td><td>Add and change customers</td><td>Yes</td><td>Yes</td><td>Yes</td></tr>
+<tr><td colspan="5"><b>Documents</b></td></tr>
+<tr><td>quotations.view</td><td>See quotations</td><td>Yes</td><td>Yes</td><td>Yes</td></tr>
+<tr><td>quotations.create</td><td>Make quotations</td><td>Yes</td><td>Yes</td><td>Yes</td></tr>
+<tr><td>quotations.update</td><td>Send, accept, reject and convert quotations</td><td>Yes</td><td>Yes</td><td>No</td></tr>
+<tr><td>proforma.view</td><td>See proforma invoices</td><td>Yes</td><td>Yes</td><td>Yes</td></tr>
+<tr><td>proforma.create</td><td>Make proforma invoices</td><td>Yes</td><td>Yes</td><td>Yes</td></tr>
+<tr><td>proforma.update</td><td>Send and convert proforma invoices</td><td>Yes</td><td>Yes</td><td>No</td></tr>
+<tr><td>challans.view</td><td>See delivery challans</td><td>Yes</td><td>Yes</td><td>Yes</td></tr>
+<tr><td>challans.create</td><td>Make delivery challans</td><td>Yes</td><td>Yes</td><td>Yes</td></tr>
+<tr><td>challans.update</td><td>Dispatch, deliver, return and invoice challans</td><td>Yes</td><td>Yes</td><td>No</td></tr>
+<tr><td>credit_notes.view</td><td>See credit notes</td><td>Yes</td><td>Yes</td><td>Yes</td></tr>
+<tr><td>credit_notes.create</td><td>Make credit notes</td><td>Yes</td><td>Yes</td><td>No</td></tr>
+<tr><td>credit_notes.update</td><td>Apply and cancel credit notes</td><td>Yes</td><td>Yes</td><td>No</td></tr>
+<tr><td>eway_bill.manage</td><td>Make and cancel e-way bills</td><td>Yes</td><td>Yes</td><td>No</td></tr>
+<tr><td>einvoice.manage</td><td>Make and cancel e-invoices</td><td>Yes</td><td>Yes</td><td>No</td></tr>
+<tr><td colspan="5"><b>Products, stock and buying</b></td></tr>
+<tr><td>products.view</td><td>See products</td><td>Yes</td><td>Yes</td><td>Yes</td></tr>
+<tr><td>products.create</td><td>Add products</td><td>Yes</td><td>Yes</td><td>No</td></tr>
+<tr><td>products.update</td><td>Change products and prices</td><td>Yes</td><td>Yes</td><td>No</td></tr>
+<tr><td>products.delete</td><td>Deactivate products</td><td>Yes</td><td>Yes</td><td>No</td></tr>
+<tr><td>inventory.view</td><td>See stock levels</td><td>Yes</td><td>Yes</td><td>Yes</td></tr>
+<tr><td>inventory.adjust</td><td>Correct stock by hand</td><td>Yes</td><td>Yes</td><td>No</td></tr>
+<tr><td>inventory.audit</td><td>Do stock counts</td><td>Yes</td><td>Yes</td><td>No</td></tr>
+<tr><td>stock_transfers.view</td><td>See stock transfers</td><td>Yes</td><td>Yes</td><td>Yes</td></tr>
+<tr><td>stock_transfers.create</td><td>Start a transfer between locations</td><td>Yes</td><td>Yes</td><td>Yes</td></tr>
+<tr><td>stock_transfers.update</td><td>Dispatch, receive and cancel transfers</td><td>Yes</td><td>Yes</td><td>No</td></tr>
+<tr><td>stock_transfers.force</td><td>Force-cancel a sent transfer that nobody can receive</td><td>Yes</td><td>No</td><td>No</td></tr>
+<tr><td>purchases.view</td><td>See purchases</td><td>Yes</td><td>Yes</td><td>No</td></tr>
+<tr><td>purchases.create</td><td>Make purchases</td><td>Yes</td><td>Yes</td><td>No</td></tr>
+<tr><td>purchases.update</td><td>Receive, change and return purchases</td><td>Yes</td><td>Yes</td><td>No</td></tr>
+<tr><td>suppliers.manage</td><td>Add and change suppliers</td><td>Yes</td><td>Yes</td><td>No</td></tr>
+<tr><td>manufacturing.manage</td><td>Recipes and production runs</td><td>Yes</td><td>Yes</td><td>No</td></tr>
+<tr><td colspan="5"><b>Money and reports</b></td></tr>
+<tr><td>expenses.manage</td><td>Record expenses</td><td>Yes</td><td>Yes</td><td>No</td></tr>
+<tr><td>bank_accounts.view</td><td>See bank accounts</td><td>Yes</td><td>Yes</td><td>No</td></tr>
+<tr><td>bank_accounts.manage</td><td>Change bank accounts, import statements and match entries</td><td>Yes</td><td>Yes</td><td>No</td></tr>
+<tr><td>accounting.view</td><td>See the accounts</td><td>Yes</td><td>Yes</td><td>No</td></tr>
+<tr><td>accounting.manage</td><td>Make journal entries and change accounts</td><td>Yes</td><td>Yes</td><td>No</td></tr>
+<tr><td>reports.sales</td><td>Sales reports</td><td>Yes</td><td>Yes</td><td>No</td></tr>
+<tr><td>reports.inventory</td><td>Stock reports</td><td>Yes</td><td>Yes</td><td>No</td></tr>
+<tr><td>reports.profit</td><td>Profit reports</td><td>Yes</td><td>Yes</td><td>No</td></tr>
+<tr><td colspan="5"><b>Online store and marketing</b></td></tr>
+<tr><td>storefront.manage</td><td>Set up the online store</td><td>Yes</td><td>Yes</td><td>No</td></tr>
+<tr><td>storefront.manage_orders</td><td>Handle online orders</td><td>Yes</td><td>Yes</td><td>No</td></tr>
+<tr><td>campaigns.manage</td><td>Send campaigns</td><td>Yes</td><td>Yes</td><td>No</td></tr>
+<tr><td colspan="5"><b>Staff</b></td></tr>
+<tr><td>staff.attendance.mark</td><td>Clock in and out, and open the shared clock-in screen</td><td>Yes</td><td>Yes</td><td>Yes</td></tr>
+<tr><td>staff.manage</td><td>Staff list, attendance, leave, rota and records</td><td>Yes</td><td>Yes</td><td>No</td></tr>
+<tr><td>staff.payroll</td><td>See salaries, give advances and run payroll</td><td>Yes</td><td>Yes</td><td>No</td></tr>
+<tr><td colspan="5"><b>Business and logins</b></td></tr>
+<tr><td>locations.manage</td><td>Add and change locations</td><td>Yes</td><td>Yes</td><td>No</td></tr>
+<tr><td>locations.assign_multiple</td><td>Work at more than one location</td><td>Yes</td><td>Yes</td><td>No</td></tr>
+<tr><td>users.manage</td><td>Add and change logins</td><td>Yes</td><td>No</td><td>No</td></tr>
+<tr><td>users.create_manager</td><td>Also give roles that manage logins. Only the Owner can hand this on</td><td>Yes</td><td>No</td><td>No</td></tr>
+<tr><td>roles.manage</td><td>Make and change roles</td><td>Yes</td><td>No</td><td>No</td></tr>
+<tr><td>settings.manage</td><td>Change business settings</td><td>Yes</td><td>No</td><td>No</td></tr>
+<tr><td>subscription.manage</td><td>See the plan and ask for an extension</td><td>Yes</td><td>Yes</td><td>No</td></tr>
+<tr><td>audit_logs.view</td><td>See the audit log</td><td>Yes</td><td>No</td><td>No</td></tr>
+</tbody></table></div>
+<h4 class="flow-title">Cafés and bars only</h4>
+<p>These count only in Cafe, Bar and Cafe &amp; Bar businesses. For what waiters, cooks and other starter roles have, see <a href="#sec-5-1">Roles</a>.</p>
+<div class="table-scroll"><table>
+<thead><tr><th>Permission</th><th>What it allows</th><th>Owner</th><th>Manager</th><th>Cashier</th></tr></thead>
+<tbody>
+<tr><td>orders.take</td><td>Take orders and open bills</td><td>Yes</td><td>Yes</td><td>If also a waiter</td></tr>
+<tr><td>orders.settle</td><td>Take payment and close bills</td><td>Yes</td><td>Yes</td><td>Yes</td></tr>
+<tr><td>orders.track</td><td>See kitchen and bar progress on order screens</td><td>Yes</td><td>Yes</td><td>If also a waiter</td></tr>
+<tr><td>orders.merge</td><td>Merge bills</td><td>Yes</td><td>Yes</td><td>No</td></tr>
+<tr><td>orders.reassign</td><td>Move a bill to another waiter</td><td>Yes</td><td>Yes</td><td>No</td></tr>
+<tr><td>orders.reopen</td><td>Reopen a bill after it is printed</td><td>Yes</td><td>Yes</td><td>No</td></tr>
+<tr><td>orders.void_sent</td><td>Void an item already made, cancel a bill with made items, record a walk-out</td><td>Yes</td><td>Yes</td><td>No</td></tr>
+<tr><td>orders.comp</td><td>Give an item free with a reason, and staff meals</td><td>Yes</td><td>Yes</td><td>No</td></tr>
+<tr><td>offers.run</td><td>Run, extend, end and pause offers</td><td>Yes</td><td>Yes</td><td>No</td></tr>
+<tr><td>menu.manage</td><td>Change the menu</td><td>Yes</td><td>Yes</td><td>No</td></tr>
+<tr><td>menu.availability</td><td>Mark items sold out or back</td><td>Yes</td><td>Yes</td><td>No</td></tr>
+<tr><td>production.record</td><td>Record batches made</td><td>Yes</td><td>Yes</td><td>No</td></tr>
+<tr><td>kot.view</td><td>See the board for their own stations</td><td>Yes</td><td>Yes</td><td>No</td></tr>
+<tr><td>kot.update</td><td>Start, finish and clear tickets</td><td>Yes</td><td>Yes</td><td>No</td></tr>
+<tr><td>kot.view_other_stations</td><td>See other stations, without changing them</td><td>Yes</td><td>Yes</td><td>No</td></tr>
+<tr><td>kot.oversee</td><td>Overview of all stations, and Live outlet</td><td>Yes</td><td>Yes</td><td>No</td></tr>
+<tr><td>kot.assign_staff</td><td>Choose who works at each station</td><td>Yes</td><td>Yes</td><td>No</td></tr>
+<tr><td>tables.manage</td><td>Tables, stations and what goes to which station</td><td>Yes</td><td>Yes</td><td>No</td></tr>
+</tbody></table></div>

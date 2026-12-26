@@ -1,0 +1,65 @@
+<p><b>What it is:</b> the list of dishes and drinks you make to order, with their prices, recipes, sizes and choices. The POS, the QR menu and the menu display on a TV all read from it. It is for businesses set up as Cafe, Bar or Cafe &amp; Bar. A Retail / Industry business doesn't see it.</p>
+<p>A <b>menu item</b> is made when it's ordered, so it has no stock of its own. Selling one takes its recipe's ingredients out of stock instead. Something you buy and hand over as it is (bottled water, a packet of cookies) is an ordinary product, not a menu item. See <a href="#mod-products">Products</a>.</p>
+<h4 class="flow-title">Where to find it</h4>
+<ul class="feature-list">
+  <li><b>Products → Menu</b> — The menu itself. This is the tab a cafe or bar opens on.</li>
+  <li><b>Products → Drinks</b> — Alcohol, for bars only. See <a href="#mod-drinks">Drinks</a>.</li>
+  <li><b>Products → Products</b> — Everything in one list, with a filter for menu items or stocked items, and an <b>Ingredients only</b> filter.</li>
+  <li><b>Products → Categories</b> — The groups your menu is divided into. See <a href="#mod-categories">Categories</a>.</li>
+  <li><b>Products → Menu import</b> — Add or update many items from a spreadsheet.</li>
+  <li><b>Modifier groups</b> — In the sidebar under <b>Catalog &amp; Inventory</b>. Choices such as milk type or add-ons.</li>
+  <li><b>Settings → Service hours → Menu times</b> — When a category or item is on sale.</li>
+</ul>
+<h4 class="flow-title">UI tour: the Menu tab</h4>
+<ul class="feature-list">
+  <li><b>Groups</b> — Your categories, with the number of items in each, plus <b>All items</b>. Sub-groups open under a group. Items with no category sit in <b>Ungrouped</b>. On a phone the groups are a row of chips along the top.</li>
+  <li><b>Search and diet filter</b> — <b>Search the menu</b>, and buttons for Veg, Non-veg and Egg.</li>
+  <li><b>The list</b> — Photo, name, price, margin and status. A <b>Hidden</b> badge means the item isn't shown on the POS or to guests.</li>
+  <li><b>Margin</b> — The share of the price, before tax, left after ingredients. It turns amber under 60%. An item with no recipe shows no margin.</li>
+  <li><b>Available / Sold out switch</b> — Works straight from the list.</li>
+  <li><b>Drag handle</b> — Changes the order of items. The same order is used on the POS and the QR menu.</li>
+  <li><b>Reminder line</b> — Counts the items without a veg / non-veg mark or without a photo.</li>
+  <li><b>Details drawer</b> — Tap an item to see its prices, sizes, station, what a combo includes with its choices, and (if you have menu.manage or reports.profit) its recipe, cost and margin.</li>
+</ul>
+<h4 class="flow-title">What an item can have</h4>
+<ul class="feature-list">
+  <li><b>Veg, Non-veg or Egg mark</b> — Shown on the POS tile and the guest menu. It can be left as <b>Not set</b>.</li>
+  <li><b>Photo</b> — JPEG, PNG or WebP. You can also take one with the camera.</li>
+  <li><b>Recipe</b> — The ingredients for one serving, in each ingredient's own stock unit. Only stocked products can be used, not other menu items.</li>
+  <li><b>Packaging</b> — Cups, lids or boxes. They are used up only when the item is taken away, delivered or packed as a parcel.</li>
+  <li><b>Sizes</b> — Small, Regular, Large and so on, each with its own price and a <b>Recipe ×</b> figure. 1.5 means one and a half times the recipe. One size is the default.</li>
+  <li><b>Modifier groups</b> — Questions asked when the item is added, such as "Milk" or "Add-ons". One group can be used by many items.</li>
+  <li><b>Combo</b> — Several items sold together at one price, with fixed parts and choices.</li>
+  <li><b>Price by order type</b> — A different price for <b>For here</b>, <b>Takeaway</b> or <b>Delivery</b>. Blank means the menu price.</li>
+  <li><b>Station</b> — Where the item is made, so its kitchen ticket goes to the right screen. See <a href="#mod-kitchen">Kitchen</a>.</li>
+  <li><b>Position on the POS</b> — A number for its place in the list. Dragging does the same job.</li>
+  <li><b>Tax</b> — A GST rate of 0, 5, 12, 18 or 28%. New items start at 5% with the tax included in the price. Check the right rate with your accountant.</li>
+</ul>
+<h4 class="flow-title">Modifiers in detail</h4>
+<ul class="feature-list">
+  <li><b>Pick at least / Pick at most</b> — At least 1 makes the group compulsory. At most 1 makes it pick-one.</li>
+  <li><b>Price change</b> — Added to the price. It can be negative.</li>
+  <li><b>Default</b> — Already ticked at the till.</li>
+  <li><b>Recipe changes</b> — A modifier can also change what leaves stock: <b>Adds</b> an ingredient, <b>Uses less</b> of one, <b>Swaps</b> one for another, or <b>Scales the recipe</b>. Up to 10 changes per modifier.</li>
+</ul>
+<h4 class="flow-title">Sold out, hidden and menu times</h4>
+<div class="table-scroll"><table><thead><tr><th>What you do</th><th>On the POS</th><th>On the QR menu</th></tr></thead><tbody>
+<tr><td>Mark sold out</td><td>Greyed out, "Sold out"</td><td>Shown at the end of its section, "Sold out"</td></tr>
+<tr><td>Turn off <b>Show on the POS</b></td><td>Not shown</td><td>Not shown</td></tr>
+<tr><td>Outside its menu time</td><td>Greyed out, "Not now"</td><td>"Not served now"</td></tr>
+</tbody></table></div>
+<div class="callout note"><span class="callout-title">Sold out is for the whole business</span>The switch isn't per location. If you run several outlets, marking an item sold out stops it everywhere until someone marks it available again. It never resets by itself.</div>
+<div class="callout note"><span class="callout-title">Low ingredients don't block a sale</span>If an ingredient shows no stock, the POS puts an amber dot on the tile but still sells the item. The missing amount is recorded as a <a href="#mod-shortfalls">shortfall</a>. Drinks poured from a bottle are the exception: they are refused when the bottle is short.</div>
+<h4 class="flow-title">Cost</h4>
+<ul class="feature-list">
+  <li><b>Saved cost</b> — What one serving cost when it was last worked out. The list and reports use it.</li>
+  <li><b>At today's ingredient costs</b> — The same recipe at current prices. If the two differ, use <span class="btn secondary">Recalculate saved cost</span>.</li>
+</ul>
+<h4 class="flow-title">Who can do what</h4>
+<div class="table-scroll"><table><thead><tr><th>Action</th><th>Permission</th></tr></thead><tbody>
+<tr><td>See the menu</td><td>products.view</td></tr>
+<tr><td>Add, edit, reorder, import, menu times, modifier groups</td><td>menu.manage</td></tr>
+<tr><td>Mark sold out or available</td><td>menu.availability</td></tr>
+</tbody></table></div>
+<p>Owners and Managers have both by default. So do the starter Kitchen Manager and Bar Manager roles. Cooks, Baristas and Bartenders start with menu.availability only. Someone tied to particular kitchen stations can only change items made at those stations.</p>
+<div class="callout note"><span class="callout-title">Finding it in Settings</span><b>Service hours</b> is in the Settings section named after your business: <b>Cafe</b>, <b>Bar</b> or <b>Cafe &amp; bar</b>.</div>

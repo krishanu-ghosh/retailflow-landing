@@ -1,0 +1,109 @@
+<h4 class="flow-title">Adding a spirit, wine or beer</h4>
+<div class="flow">
+  <div class="flow-meta"><span class="badge perm">Requires: menu.manage and products.create</span></div>
+  <ol>
+    <li>Go to <b>Products → Drinks</b> and click <span class="btn">Add drink</span>.</li>
+    <li>Choose <b>Spirit</b>, <b>Wine</b> or <b>Beer / can</b>.</li>
+    <li>Enter the <span class="field-label">Name</span> and <span class="field-label">Alcohol %</span>, and choose where it is prepared. If you have a station named Bar, it is already chosen.</li>
+    <li>Under <b>How you buy it</b>, pick the <span class="field-label">Bottle size</span>: 180, 375 or 750 ml, 1 L, or <b>Other</b>. Enter the <span class="field-label">Cost per bottle</span>, <span class="field-label">Bottles per crate</span> and <span class="field-label">Bottles in stock now</span>.</li>
+    <li>Under <b>How you sell it</b>, enter a price for each size you sell. Change a size's name or how many ml it pours if yours differ.</li>
+    <li>Under <b>Tax</b>, choose VAT or GST and the rate.</li>
+    <li>Click <span class="btn">Add drink</span>.</li>
+  </ol>
+  <p><b>Validation:</b> Real messages include <i>"Enter the drink's name"</i>, <i>"Enter what you pay for one bottle"</i>, <i>"Pick the bottle size"</i>, <i>"Enter a price for at least one serve"</i>, <i>"A serve can't be bigger than the bottle"</i> and <i>"VAT must be from 0 to 99.99%"</i>. Beer stock must be whole bottles: <i>"Count bottles in stock as whole bottles"</i>. Open spirit bottles can be entered as a part, such as 2.5. A crate can hold up to 100 bottles.</p>
+  <p><b>System response:</b> The drink joins the drinks list and the POS, and the opening stock is added at your current location.</p>
+</div>
+
+<h4 class="flow-title">Changing a drink's prices or tax</h4>
+<div class="flow">
+  <div class="flow-meta"><span class="badge perm">Requires: menu.manage</span></div>
+  <ol>
+    <li>Tap the drink, then edit it.</li>
+    <li>Change prices, sizes, cost or tax, and click <span class="btn">Save changes</span>.</li>
+  </ol>
+  <p><b>System response:</b> New orders use the new prices. The bottle size can't be changed because stock is counted in it: <i>"For another size, add a new drink."</i></p>
+</div>
+
+<h4 class="flow-title">Adding more bottles</h4>
+<div class="flow">
+  <div class="flow-meta"><span class="badge perm">Requires: purchases.update</span></div>
+  <ol>
+    <li>Receive a purchase for the drink, as for any stocked product. See <a href="#flow-purchases">Purchase flows</a>.</li>
+  </ol>
+  <p><b>System response:</b> The bottles are added to the stock shown on the Drinks tab.</p>
+</div>
+
+<h4 class="flow-title">Putting an existing item on the drinks list</h4>
+<div class="flow">
+  <div class="flow-meta"><span class="badge perm">Requires: menu.manage</span></div>
+  <ol>
+    <li>On the <b>Drinks</b> tab, click <span class="btn secondary">Add an existing item</span>.</li>
+    <li>Search for the item, for example a cocktail from your menu, and pick it.</li>
+    <li>Tap it in the list to set its <span class="field-label">Alcohol %</span> and station.</li>
+  </ol>
+  <p><b>Validation:</b> Only active items that are for sale can be added.</p>
+  <p><b>System response:</b> <i>"Old Fashioned is on the drinks menu"</i>. From now on it counts as alcohol. Its price and recipe are still edited on the Menu or Products tab.</p>
+</div>
+
+<h4 class="flow-title">Hiding a drink or bringing it back</h4>
+<div class="flow">
+  <div class="flow-meta"><span class="badge perm">Requires: menu.manage</span></div>
+  <ol>
+    <li>Use the drink's On menu / Hidden switch.</li>
+  </ol>
+  <p><b>System response:</b> <i>"Kingfisher hidden from the menu"</i> or <i>"Kingfisher is back on the menu"</i>. A hidden drink can't be ordered but keeps its stock and settings.</p>
+</div>
+
+<h4 class="flow-title">Changing the order of drinks</h4>
+<div class="flow">
+  <div class="flow-meta"><span class="badge perm">Requires: menu.manage</span></div>
+  <ol>
+    <li>Drag a drink by its handle.</li>
+  </ol>
+  <p><b>System response:</b> The order saves by itself.</p>
+</div>
+
+<h4 class="flow-title">Billing a menu item under VAT</h4>
+<div class="flow">
+  <div class="flow-meta"><span class="badge perm">Requires: products.update</span></div>
+  <ol>
+    <li>Edit the item. In a bar it has a section called <b>Tax: GST or VAT (liquor)</b>.</li>
+    <li>Choose VAT, enter the <span class="field-label">VAT %</span> and save.</li>
+  </ol>
+  <p><b>Validation:</b> From 0 to 99.99.</p>
+  <p><b>System response:</b> The item goes on VAT invoices and follows last orders and dry days.</p>
+</div>
+
+<h4 class="flow-title">Setting last orders for alcohol</h4>
+<div class="flow">
+  <div class="flow-meta"><span class="badge perm">Requires: settings.manage</span></div>
+  <ol>
+    <li>Go to <b>Settings → Alcohol rules</b>.</li>
+    <li>Set the <span class="field-label">Last order time</span>, or click <span class="btn secondary">No limit</span>.</li>
+    <li>Click <span class="btn">Save alcohol rules</span>.</li>
+  </ol>
+  <p><b>Validation:</b> The time must be at least 6 hours after your business day starts. If you take last orders after midnight, first set the business day to start later, in <b>Settings → Service hours</b>.</p>
+  <p><b>System response:</b> <i>"Alcohol rules saved"</i>. The rule applies at every location.</p>
+</div>
+
+<h4 class="flow-title">Adding or removing a dry day</h4>
+<div class="flow">
+  <div class="flow-meta"><span class="badge perm">Requires: settings.manage</span></div>
+  <ol>
+    <li>In <b>Settings → Alcohol rules</b>, choose the date under <span class="field-label">Add a dry day</span> and click <span class="btn secondary">Add</span>.</li>
+    <li>Type a note beside it if you like (up to 100 characters), such as "Election".</li>
+    <li>To take a day off the list, click its remove button.</li>
+    <li>Click <span class="btn">Save alcohol rules</span>.</li>
+  </ol>
+  <p><b>System response:</b> Alcohol is blocked for that whole business day. You must add the days yourself; the app doesn't come with a list. Past days are kept but not shown.</p>
+</div>
+
+<h4 class="flow-title">Selling a peg or a bottle</h4>
+<div class="flow">
+  <div class="flow-meta"><span class="badge perm">Requires: sales.create or orders.take</span></div>
+  <ol>
+    <li>On the POS, tap the drink and choose the size.</li>
+    <li>Take payment, or add it to an open bill.</li>
+  </ol>
+  <p><b>System response:</b> Stock goes down by the amount poured. If there is not enough left, the drink is refused.</p>
+</div>

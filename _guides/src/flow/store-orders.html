@@ -1,0 +1,51 @@
+<h4 class="flow-title">Accepting or rejecting a new order</h4>
+<div class="flow">
+<div class="flow-meta"><span class="badge perm">Requires: storefront.manage_orders</span></div>
+<ol>
+<li>Go to <b>Online Orders</b>. New orders are under <b>Pending</b>.</li>
+<li>Click the card to check the items, address and notes. Check that you have the stock; call the shopper if anything is unclear.</li>
+<li>Click <span class="btn">Accept</span>. There is no confirmation.</li>
+<li>If you can't supply it, click <span class="btn danger">Reject</span>, then <span class="btn danger">Reject order</span>, and tell the shopper.</li>
+</ol>
+<p><b>Validation:</b> <i>"this order has already been decided"</i> if someone else got there first. <i>"this phone number matches an existing customer with a different name — resolve manually before accepting"</i> protects you from billing the wrong person.</p>
+<p><b>System response:</b> <i>"Order accepted"</i>, and the order moves to Accepted under a saved customer. A rejected order can't be reopened.</p>
+</div>
+<h4 class="flow-title">Packing an order</h4>
+<div class="flow">
+<div class="flow-meta"><span class="badge perm">Requires: storefront.manage_orders</span></div>
+<ol>
+<li>If you have several locations, switch to the one the goods leave from.</li>
+<li>Pack the goods, then click <span class="btn">Order is packed</span> on the order.</li>
+<li>Read the message, which names the location if you have more than one, and click <span class="btn">Pack order</span>.</li>
+</ol>
+<p><b>Validation:</b> There must be enough stock at that location. The order is billed now and paid at handover. This works on every plan, but if the customer has a credit limit the bill must fit within it.</p>
+<p><b>System response:</b> <i>"Order packed and billed on credit"</i>. A sale is made, with the delivery charge added, and stock goes down. If you see <i>"the catalogue price changed for some items"</i>, open the sale and compare its total with the order before you collect.</p>
+</div>
+<h4 class="flow-title">Collecting the money</h4>
+<div class="flow">
+<div class="flow-meta"><span class="badge perm">Requires: sales.view and sales.create</span></div>
+<ol>
+<li>On a packed or completed order click <span class="btn secondary">View sale</span>.</li>
+<li>Record the payment on the sale, or use <b>Collect payment</b> on the customer (see <a href="#flow-customers">Customer flows</a>).</li>
+</ol>
+<p><b>System response:</b> The sale shows as paid. Marking an order picked up or delivered doesn't record any money, so do this for every order.</p>
+</div>
+<h4 class="flow-title">Handing the order over</h4>
+<div class="flow">
+<div class="flow-meta"><span class="badge perm">Requires: storefront.manage_orders</span></div>
+<ol>
+<li>On a Packed order click <span class="btn">Mark picked up</span> or <span class="btn">Mark delivered</span>. Which one you see depends on what the shopper chose.</li>
+<li>Confirm.</li>
+</ol>
+<p><b>System response:</b> The order moves to Completed. This can't be undone.</p>
+</div>
+<h4 class="flow-title">Cancelling an order</h4>
+<div class="flow">
+<div class="flow-meta"><span class="badge perm">Requires: storefront.manage_orders</span></div>
+<ol>
+<li>On an Accepted order, or a Packed one that isn't fully paid, click <span class="btn danger">Cancel</span> (<b>Cancel order</b> in the details).</li>
+<li>Confirm with <span class="btn danger">Cancel order</span>, or go back with <span class="btn secondary">Keep order</span>. Then tell the shopper.</li>
+</ol>
+<p><b>Validation:</b> <i>"this order cannot be cancelled"</i> once it is paid in full or handed over. Refund the sale instead (see <a href="#flow-sales">Sales flows</a>). Your time limit for voiding sales applies to packed orders too.</p>
+<p><b>System response:</b> <i>"Order cancelled"</i>. If it was packed, the sale is voided and the goods go back into stock.</p>
+</div>

@@ -1,0 +1,44 @@
+<p><b>Module overview.</b> The Cashbook is a running record of money coming into and going out of the shop, with a balance after every entry. It is mainly for cash, but it also counts UPI, card and bank transfer money taken on a bill (see below). Most entries post by themselves from sales, payments, purchases, expenses and payroll. You add only what the app can't know, such as cash the owner took home.</p>
+<p><b>UI tour.</b> Open <b>Finance → Cashbook</b>. At the top is a period picker (<b>Day</b>, <b>Range</b>, <b>Month</b>, <b>All time</b>), which starts on this month and controls the whole page. Four cards show <b>Opening balance</b>, <b>Cash in</b>, <b>Cash out</b> and <b>Closing balance</b>. Below are two tabs: <b>Entries</b> and <b>Summary</b>. The buttons are <span class="btn">Set opening balance</span> and <span class="btn">+ Adjustment</span>; on a phone they are in the page menu. You need <span class="badge perm">payments.manage</span>, which Owners, Managers and Cashiers have by default. Your plan must include Cashbook.</p>
+<p><b>Micro-features:</b></p>
+<ul class="feature-list">
+  <li><b>Bills count in full</b> — money taken when a bill is made comes in here whether it was paid by cash, UPI, card or bank transfer. The note names the method, for example “(UPI)”. Credit is not counted.</li>
+  <li><b>Everything else is cash only</b> — dues collected later, supplier payments, expenses and salaries appear only if they were in cash.</li>
+  <li><b>Running balance</b> — the <b>Balance</b> column is the balance right after that entry. It counts all entries, even ones your filters hide.</li>
+  <li><b>Filters</b> — <b>Type</b> (cash in or cash out), <b>Reference</b> (what caused the entry) and, for manual adjustments, <b>Reason</b>.</li>
+  <li><b>View link</b> — opens the sale, purchase, expense, pay run, customer, supplier or cash shift behind an entry. On a phone, tap the row.</li>
+  <li><b>Entries can't be edited or deleted</b> — fix a mistake with an opposite adjustment, or correct the sale or expense that caused it.</li>
+  <li><b>Dated when recorded</b> — an entry carries the time it was saved, in India time. A backdated cash expense still leaves the Cashbook today.</li>
+  <li><b>Closing carries forward</b> — each day opens with the previous day's closing balance.</li>
+  <li><b>Summary tab</b> — <b>Cash in by source</b>, <b>Cash out by source</b>, and a day-by-day table of Opening, Cash in, Cash out and Closing, newest first.</li>
+  <li><b>Whole business</b> — all locations share one Cashbook. There is no location filter.</li>
+  <li><b>Logins limited to certain locations</b> — the <b>Entries</b> list shows only entries marked with the location the person is working at. The cards and Summary still cover the whole business, so they can show more than the list.</li>
+</ul>
+<h4 class="flow-title">What posts by itself</h4>
+<div class="table-scroll"><table>
+  <thead><tr><th>Reference</th><th>When it is added</th></tr></thead>
+  <tbody>
+    <tr><td>Sale</td><td>Money taken on the bill comes in, by any method except credit. Money given back on a refund or void goes out, by any method.</td></tr>
+    <tr><td>Customer payment</td><td>A customer pays a due in cash, or leaves their change with you as credit. Cash you pay back to a customer goes out.</td></tr>
+    <tr><td>Supplier payment, Supplier refund</td><td>You pay a supplier in cash, or a supplier gives cash back.</td></tr>
+    <tr><td>Expense</td><td>A cash expense is recorded, changed or deleted.</td></tr>
+    <tr><td>Salaries, Staff advance</td><td>Staff are paid, or given an advance, in cash.</td></tr>
+    <tr><td>PF, ESI and staff tax</td><td>These dues are paid in cash.</td></tr>
+    <tr><td>Shift over / short</td><td>A <a href="#mod-cash-shifts">cash shift</a> is closed and the count differs from what was expected.</td></tr>
+    <tr><td>Manual adjustment</td><td>Someone uses <b>+ Adjustment</b>.</td></tr>
+  </tbody>
+</table></div>
+<h4 class="flow-title">Reasons for an adjustment</h4>
+<div class="table-scroll"><table>
+  <thead><tr><th>Reason</th><th>Use it for</th></tr></thead>
+  <tbody>
+    <tr><td>Owner deposit</td><td>The owner puts own money into the cash. Choose CASH IN.</td></tr>
+    <tr><td>Owner withdrawal</td><td>The owner takes cash out. Choose CASH OUT.</td></tr>
+    <tr><td>Bank deposit</td><td>Cash leaves the shop to be put in the bank. Choose CASH OUT.</td></tr>
+    <tr><td>Bank withdrawal</td><td>Cash drawn from the bank reaches the shop. Choose CASH IN.</td></tr>
+    <tr><td>Petty cash, Other</td><td>Anything else. Write a note so you know later what it was.</td></tr>
+  </tbody>
+</table></div>
+<div class="callout warn"><span class="callout-title">The closing balance is not your drawer cash</span>If customers pay bills by UPI, card or bank transfer, the balance is higher than the cash in the drawer. Payments taken while billing are recorded here whatever the method. Dues collected later, supplier payments, expenses and salaries appear only when paid in cash. Use Cash shifts to check the drawer: they count only real cash.</div>
+<div class="callout tip"><span class="callout-title">Counting the drawer</span>The Cashbook has no daily lock or count step. To count cash at the end of a shift and record a shortage, use <a href="#mod-cash-shifts">Cash shifts</a>. The difference then posts here.</div>
+<div class="callout note"><span class="callout-title">An adjustment is not an expense</span>A cash-out adjustment lowers the cash balance but does not reduce profit. If the money was a business cost, record it in <a href="#mod-expenses">Expenses</a>.</div>

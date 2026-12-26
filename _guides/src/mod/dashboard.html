@@ -1,0 +1,68 @@
+<p><b>Module overview.</b> The Dashboard shows how the business is doing today and this month without running a report. Shops (Retail and Industry) and food businesses (Cafe, Bar, Cafe &amp; Bar) get different versions, because they watch different things. Both are described below.</p>
+<p>The page needs the <span class="badge perm">reports.profit</span> permission, so by default it is for Owners and Managers. They land here after signing in. A cashier lands on <b>POS Billing</b> instead.</p>
+<p><b>UI tour.</b> At the top are a greeting with your first name, the business name and a location filter. Below it, until you finish setting up, is the <b>Get set up</b> card. Then come the headline cards, the charts and the stock alerts. Every figure opens up further: tap a card to turn it over, or a chart title to go to the full report.</p>
+
+<h4 class="flow-title">Common to every business</h4>
+<ul class="feature-list">
+  <li><b>Location filter</b> — look at one location or, if you may see them all, <span class="field-label">All locations</span>. Cash position, Receivable and Payable always cover the whole business; a help icon on them says so.</li>
+  <li><b>Automatic refresh</b> — the page refreshes itself every 30 seconds. On the cafe and bar version, the hourly chart and top items refresh every 60 seconds. Refreshing stops while the browser tab is hidden. If a refresh fails, the last good figures stay on screen. Cash position, Receivable and Payable can be up to a minute behind.</li>
+  <li><b>Cards that turn over</b> — tap or hover on a card to see a second figure on its back.</li>
+  <li><b>Get set up</b> — a checklist for a new business with a progress bar ("2 of 5 done"). Steps tick themselves when the real thing exists, such as your first product. Only people who can change settings see it, and only the steps they can act on. It goes away for good, in that browser, when everything is done or you press <span class="btn secondary">Dismiss</span>. On a phone it starts folded and shows only the next step.</li>
+</ul>
+<div class="table-scroll">
+<table>
+  <thead><tr><th>Setup step, shops</th><th>Setup step, cafes and bars</th><th>Ticks when</th></tr></thead>
+  <tbody>
+    <tr><td>Add your logo and invoice terms</td><td>Add your logo and bill terms</td><td>A logo or terms text is saved. Your address and GSTIN are set by RetailFlow support.</td></tr>
+    <tr><td>Add your products</td><td>Build your menu</td><td>The first item exists.</td></tr>
+    <tr><td>Add a customer or supplier</td><td>Set up your tables (only where you use table service)</td><td>The first one exists.</td></tr>
+    <tr><td>Add your staff</td><td>Add your staff</td><td>A second active user exists.</td></tr>
+    <tr><td>—</td><td>Assign staff to kitchen stations</td><td>Staff are assigned to a station.</td></tr>
+    <tr><td>Make your first sale</td><td>Take your first order</td><td>The first sale is recorded.</td></tr>
+  </tbody>
+</table>
+</div>
+
+<h4 class="flow-title">The shop dashboard</h4>
+<ul class="feature-list">
+  <li><b>Today's Sales</b> — today's sales value and number of orders. The back shows <b>Avg order value</b>. A badge reads <b>New high today</b> when today beats every earlier day in the chart's range, or <b>Trending up</b> when today is at least 15% above the average of the last 7 days. Badges need at least a week of history.</li>
+  <li><b>Today's Profit</b> — the back shows <b>Profit margin</b>. The figure turns red when negative.</li>
+  <li><b>Monthly Revenue</b> and <b>Monthly Profit</b> — this month so far, with the percentage change against last month.</li>
+  <li><b>Inventory value</b> — what your stock is worth. The back shows your top category by value.</li>
+  <li><b>Cash position</b> — cash on hand. The back, <b>After clearing payables</b>, shows what would be left if you paid every supplier today.</li>
+  <li><b>Receivable</b> — what customers owe you. The back names who owes most, with <span class="btn secondary">View customers</span>.</li>
+  <li><b>Payable</b> — what you owe suppliers. The back names whom you owe most, with <span class="btn secondary">View suppliers</span>.</li>
+  <li><b>Show 4 more</b> — on smaller screens the last four cards are folded away. <span class="btn secondary">Show 4 more</span> opens them and <span class="btn secondary">Show fewer</span> folds them again.</li>
+  <li><b>Insights</b> — short remarks beside the greeting, such as which weekday tends to be your best, or which category grew most this month. They appear only when there is enough history to say so.</li>
+  <li><b>Sales trend</b> — revenue and gross profit day by day, for 30 days, 90 days or 1 year. It can be opened full size.</li>
+  <li><b>Stock alerts</b> — one card with three tabs, each with a count: <b>Reorder</b>, <b>Low stock</b> and <b>Expiring</b>. See the table below.</li>
+  <li><b>By category</b> — this month's sales for your top 8 categories, as bars or a donut. The device remembers which you chose.</li>
+  <li><b>Top customers · this month</b> — your six biggest customers. Tap one to open their page.</li>
+</ul>
+<div class="table-scroll">
+<table>
+  <thead><tr><th>Alert tab</th><th>What it lists</th><th>What you can do</th></tr></thead>
+  <tbody>
+    <tr><td><b>Reorder</b></td><td>Products to buy, how many, and about how many days of stock are left. <b>Ordered</b> marks a product already on an open purchase order.</td><td><span class="btn">Create purchase order</span> starts an order with the most urgent products filled in, or <span class="btn secondary">View purchase orders</span>.</td></tr>
+    <tr><td><b>Low stock</b></td><td>Products below their own minimum, or below the low-stock threshold in Settings if they have none. Critical means at or below half of that level.</td><td><span class="btn secondary">View low stock</span></td></tr>
+    <tr><td><b>Expiring</b></td><td>Batches already expired or expiring soon.</td><td><span class="btn secondary">View expiring batches</span></td></tr>
+  </tbody>
+</table>
+</div>
+<p>Each tab shows four rows and then "+N more". The tabs need <span class="badge perm">reports.inventory</span>. <b>Reorder</b> and <b>Expiring</b> also depend on your plan: a lock icon means the plan doesn't include them. Low stock is always included.</p>
+
+<h4 class="flow-title">The cafe and bar dashboard</h4>
+<p>Figures follow your <b>business day</b>, shown at the top, so sales made after midnight count towards the night they belong to.</p>
+<ul class="feature-list">
+  <li><b>Today's sales</b> — sales value, number of bills, average bill, and what went on offers and manual discounts. The change is against the same weekday last week by this time of day.</li>
+  <li><b>Today's profit</b> — after recipe cost and today's expenses.</li>
+  <li><b>This month</b> — the back shows <b>Month profit</b>.</li>
+  <li><b>Cash position</b> — with what is still to collect and to pay.</li>
+  <li><b>Sales by hour today</b> — your busy and quiet hours. <b>By weekday</b> opens the fuller report.</li>
+  <li><b>Top items today</b> — the six best sellers. <b>All items</b> opens the full list.</li>
+  <li><b>Stock alerts</b> — tabs for <b>Running low</b>, <b>Brewed expiring</b> (drinks and mixes you made that are near their end) and <b>Shortfalls</b> (dishes sold when an ingredient's recorded stock was too low, see <a href="#mod-shortfalls">Ingredient Shortfalls</a>).</li>
+  <li><b>Food &amp; drink cost</b> — this month's ingredient cost as a share of menu sales. It turns red with "Above 35%". The value of comps and staff meals is shown under it.</li>
+  <li><b>Menu vs packaged</b> — how sales split between items you make and items you sell as they come.</li>
+  <li><b>Floor &amp; kitchen</b> — right now: open bills, tables in use (or tickets ready today, where there are no tables) and how long tickets take on average. Tap it to open <a href="#mod-open-bills">Open Bills</a>.</li>
+  <li><b>Staff today</b> — who is on shift now and how many are marked present. Shown only if you use the staff module and may mark attendance.</li>
+</ul>

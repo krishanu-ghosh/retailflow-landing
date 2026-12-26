@@ -1,0 +1,30 @@
+<p><b>Module overview.</b> Users are the people who sign in to RetailFlow with an email and password. Here you create logins, give each one a role, choose the locations they may work at, reset passwords and switch logins off. The same area holds <b>Roles</b>, where you make your own roles and choose exactly what each can do. A user is not the same as a staff record: a helper who never signs in belongs only in <a href="#mod-staff">Staff</a>, and doesn't use up a login. Opening Users needs <code>users.manage</code>, which the Owner has. In a café or bar, the starter roles Floor manager, Kitchen manager and Bar manager have it too.</p>
+<p><b>UI tour.</b> <b>Users</b> is in the menu under People &amp; Admin. The top card shows how many logins your plan allows and how many are used, with <span class="btn secondary">Manage roles</span> for those who can change roles. Below it are the search box, filters and <span class="btn">+ New user</span>. Each person is a card, or a row in a list on a phone. You come first, then active people, then inactive ones, in name order. Tap a person to open their details. The ⋯ menu, or a right-click on a computer, holds every action.</p>
+<p><b>Micro-features:</b></p>
+<ul class="feature-list">
+  <li><b>Account count</b> — “3 of 5 user accounts used”, with a bar. Every login counts, the Owner and deactivated ones included. At the limit, + New user is greyed out and a red message says so. Contact RetailFlow support to raise the limit.</li>
+  <li><b>Search</b> — finds people by name, email, phone, name at work or designation.</li>
+  <li><b>Filters</b> — Role and Status (Active, Inactive). “Clear” removes them.</li>
+  <li><b>Person card</b> — initials, name, email, name at work and designation, status and role. Small tags show “Also waiter” or “Also cashier”, and “Refunds” for someone who may handle refunds. The last line says when they last signed in, or “Never signed in”.</li>
+  <li><b>Details panel</b> — status, role, email, phone, last sign-in, date added, what else they work as, whether they can handle refunds, and their locations. “All locations (not restricted).” means they can work anywhere.</li>
+  <li><b>Called at work</b> — a short name, such as “Raju”, shown on work screens in place of the full name. Up to 30 letters. Two active people can't share one.</li>
+  <li><b>Designation</b> — a job title from your own list, such as “Head chef”. It is only a label and gives no access.</li>
+  <li><b>Handle refunds</b> — a switch shown for the Cashier role. With it, that cashier can refund a sale directly. Without it, their refund waits for approval under <a href="#mod-refund-requests">Refund Requests</a>. It doesn't let them approve other people's requests. You can only turn it on if you may refund sales yourself.</li>
+  <li><b>Also works as</b> — in a café or bar, a cashier can also work as a waiter, and a waiter as a cashier. They get both sets of access from one login. It is set per person. New cashiers have it on until you switch it off.</li>
+  <li><b>Locations</b> — shown when you have more than one active location. A cashier works at one. Other roles can have several, and leaving every box empty means all of them.</li>
+  <li><b>Kitchen access</b> — in a café or bar, some roles start with a station: a cook at the Kitchen, a barista at the Coffee counter, a bartender at the Bar. The form tells you which. Change it later under Settings → Tables &amp; kitchen.</li>
+  <li><b>Temporary passwords</b> — a password you set, for a new user or as a reset, works once. The person must choose their own at the next sign-in.</li>
+  <li><b>The Owner's login is protected</b> — only the Owner can change it. Nobody else in the business can edit it, reset its password, change its role or switch it off, whatever their role. In the same way, you can't change the login of someone whose role you couldn't hand out.</li>
+  <li><b>Your password to confirm</b> — every change to a user asks for <i>your</i> password, not theirs.</li>
+</ul>
+<h4 class="flow-title">Roles screen</h4>
+<p>Open it from <span class="btn secondary">Manage roles</span> or Settings. Anyone with <code>users.manage</code> can look; changing roles needs <code>roles.manage</code>.</p>
+<ul class="feature-list">
+  <li><b>Built-in roles</b> — Owner, Manager and Cashier. They can't be deleted. You can rename them for your business. The Owner can also use “Adjust” to switch single permissions on or off for Manager and Cashier.</li>
+  <li><b>Custom roles</b> — roles you make, such as “Store keeper”. Cafés and bars start with a set of these already made: Waiter, Cook, Captain, Floor manager, Kitchen manager, Barista, Bartender and Bar manager, depending on business type. You can edit, rename or delete them like your own.</li>
+  <li><b>Permission list</b> — grouped by area, with a count of how many are on, and All and Clear for each group. Café and bar permissions show only for café and bar businesses.</li>
+  <li><b>Can assign these roles</b> — for the Owner, on a role that manages users: which roles its people may hand out. With none ticked there is no extra limit.</li>
+  <li><b>Designations</b> — your list of job titles. Add, rename, retire or bring back. A retired one stays on the people who have it but can't be picked again.</li>
+</ul>
+<div class="callout warn"><span class="callout-title">Users can't be deleted</span>Deactivate a login instead. The history of what that person did stays. A deactivated login still counts towards the number of accounts, so deactivating one person doesn't make room for a new one.</div>
+<p>See <a href="#sec-5-1">what each role is for</a>, <a href="#sec-5-2">the full permission list</a> and <a href="#sec-5-3">the rules for handing out roles</a>.</p>

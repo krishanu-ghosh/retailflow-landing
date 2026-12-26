@@ -1,0 +1,90 @@
+<h4 class="flow-title">Recording an expense</h4>
+<div class="flow">
+  <div class="flow-meta"><span class="badge perm">Requires: expenses.manage</span></div>
+  <ol>
+    <li>Open <b>Expenses</b> and click <span class="btn">+ New expense</span>.</li>
+    <li>Choose a <span class="field-label">Category</span>. If it doesn't exist, click <b>+</b> beside the list, type the name and click <span class="btn">Add</span>.</li>
+    <li>Check the <span class="field-label">Date</span>. It starts on today.</li>
+    <li>Enter the <span class="field-label">Amount (₹)</span>. On a phone this is the first field.</li>
+    <li>Choose the <span class="field-label">Payment method</span>.</li>
+    <li>If useful, fill in <span class="field-label">Vendor (optional)</span>, <span class="field-label">Note (optional)</span> and <span class="field-label">Receipt/bill link (optional)</span>.</li>
+    <li>Click <span class="btn">Add expense</span>.</li>
+  </ol>
+  <p><b>Validation:</b> “Select a category”, “Pick the date” and “Enter an amount above ₹0” appear next to the field that needs fixing. An inactive category is refused.</p>
+  <p><b>System response:</b> “Expense of ₹… recorded” appears with <b>Undo</b>. Undo removes the expense. A cash expense also adds a Cash out entry in the Cashbook.</p>
+</div>
+
+<h4 class="flow-title">Finding expenses</h4>
+<div class="flow">
+  <div class="flow-meta"><span class="badge perm">Requires: expenses.manage</span></div>
+  <ol>
+    <li>Type in <b>Search vendor, note or category…</b>.</li>
+    <li>Open <b>Filters</b> to narrow by category, payment method or date.</li>
+    <li>Click <b>Clear</b> to start again.</li>
+  </ol>
+  <p><b>System response:</b> The list and the <b>Total</b> and <b>Entries</b> cards all follow the filters.</p>
+</div>
+
+<h4 class="flow-title">Editing an expense</h4>
+<div class="flow">
+  <div class="flow-meta"><span class="badge perm">Requires: expenses.manage</span></div>
+  <ol>
+    <li>Click <span class="btn">Edit</span> on the row. On a phone, use the row's menu.</li>
+    <li>Change the details and click <span class="btn">Save changes</span>.</li>
+  </ol>
+  <p><b>Validation:</b> The same checks as a new expense. If the expense's category is now inactive, choose an active one or activate it first.</p>
+  <p><b>System response:</b> “Expense updated”. If the cash amount changed, the Cashbook gets an extra entry for the correction.</p>
+</div>
+
+<h4 class="flow-title">Deleting an expense</h4>
+<div class="flow">
+  <div class="flow-meta"><span class="badge perm">Requires: expenses.manage</span></div>
+  <ol>
+    <li>Click <span class="btn danger">Delete</span> on the row.</li>
+    <li>At <b>Delete?</b> choose <b>Yes</b>, or <b>No</b> to keep it.</li>
+  </ol>
+  <p><b>System response:</b> “Expense deleted”. The expense leaves the list and reports. For a cash expense, a correcting entry puts the cash back; the original Cashbook entry stays.</p>
+</div>
+
+<h4 class="flow-title">Looking at a salary or staff advance</h4>
+<div class="flow">
+  <div class="flow-meta"><span class="badge perm">Requires: expenses.manage</span> <span class="badge perm">Pay run link: staff.payroll</span></div>
+  <ol>
+    <li>Click the payroll row. A <b>Salaries</b> or <b>Staff advance</b> window opens.</li>
+    <li>Click <span class="btn">View pay run</span> to see the salaries behind the total.</li>
+  </ol>
+  <p><b>System response:</b> Without staff.payroll you see “Posted by payroll” and no link. To correct a salary, reverse it in the pay run. See <a href="#flow-staff">Staff flows</a>.</p>
+</div>
+
+<h4 class="flow-title">Adding or editing a category</h4>
+<div class="flow">
+  <div class="flow-meta"><span class="badge perm">Requires: expenses.manage</span></div>
+  <ol>
+    <li>Open the <b>Categories</b> tab and click <span class="btn">+ New category</span>, or <span class="btn">Edit</span> on a row.</li>
+    <li>Enter the <span class="field-label">Name</span> and, if you like, a <span class="field-label">Description (optional)</span>.</li>
+    <li>Click <span class="btn">Create</span> or <span class="btn">Save</span>.</li>
+  </ol>
+  <p><b>Validation:</b> Two categories can't have the same name.</p>
+  <p><b>System response:</b> “Category created” or “Category updated”. A new name shows on old expenses too. If you use double-entry accounting, the matching account is renamed as well.</p>
+</div>
+
+<h4 class="flow-title">Deactivating or activating a category</h4>
+<div class="flow">
+  <div class="flow-meta"><span class="badge perm">Requires: expenses.manage</span></div>
+  <ol>
+    <li>In <b>Categories</b>, click <span class="btn">Deactivate</span>. There is no confirmation, but the message has <b>Undo</b>.</li>
+    <li>To bring it back, click <span class="btn">Activate</span>.</li>
+  </ol>
+  <p><b>System response:</b> An inactive category can't be used for new expenses. Old expenses and reports don't change.</p>
+</div>
+
+<h4 class="flow-title">Reading the expense report</h4>
+<div class="flow">
+  <div class="flow-meta"><span class="badge perm">Requires: expenses.manage</span></div>
+  <ol>
+    <li>Open the <b>Report</b> tab.</li>
+    <li>Choose <b>Month</b> and pick the month, or choose <b>All time</b>.</li>
+    <li>Set <b>Group by</b> to Category, Vendor or Payment method.</li>
+  </ol>
+  <p><b>System response:</b> You see <b>Total spent</b>, the number of <b>Groups</b>, and the count and spend of each group, largest first. Expenses with no vendor are grouped as “(unspecified)”. If there are none, you see “No data for this period”.</p>
+</div>

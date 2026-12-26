@@ -1,0 +1,92 @@
+<p><b>Module overview.</b> <b>POS Billing</b> is the till: the screen where you add items, take payment and print the bill. It works from the keyboard alone, with a barcode scanner, on a tablet or on a phone. Shops and food businesses share the same screen with different parts switched on.</p>
+<p>It needs <span class="badge perm">sales.create</span>, which cashiers have. It is hidden while your active location is a warehouse, because a warehouse can't bill customers.</p>
+<p><b>UI tour.</b> The left side has the search box, the barcode field with <span class="btn secondary">Scan</span>, and either recently sold products (shops) or menu tiles (cafes and bars). The cart, discounts, charges and total are on the right. A bar at the top shows three steps: <b>Cart</b>, <b>Review</b>, <b>Confirm payment</b>. If you use cash shifts, a shift bar sits above the bill. <span class="btn">Payment &amp; Complete (F4)</span> opens the payment window.</p>
+
+<h4 class="flow-title">Adding items</h4>
+<ul class="feature-list">
+  <li><b>Search</b> — type a name, SKU or barcode. Up to 8 results show; use the arrow keys and <kbd>Enter</kbd>. Items with no stock are marked <b>Out of Stock</b> and can't be picked.</li>
+  <li><b>Barcode scanner</b> — scan at any time. You don't need to click a field first. A scan that fails beeps and flashes red, so you notice without looking up.</li>
+  <li><b>Camera scanning</b> — <span class="btn secondary">Scan</span> uses the device's camera. It reads the usual retail barcodes (EAN, UPC, Code 128, 39 and 93, ITF, Codabar) and QR codes. A flashlight button appears if the camera has one.</li>
+  <li><b>Recently sold</b> — the last 12 products sold, ready to tap (shops).</li>
+  <li><b>Add a missing product</b> — if nothing matches, <span class="btn secondary">Add product</span> opens the product form, if you may create products. A long number you typed is filled in as the barcode.</li>
+  <li><b>Batch picker</b> — a <b>batch</b> is stock that came in together, with its own price and expiry. If more than one batch is in stock, you choose which to sell from. Each shows what is left, its expiry, its price and, if you may see profit, the margin per unit. A barcode that belongs to one batch picks that batch by itself.</li>
+  <li><b>Selling in packs or other units</b> — products set up with packaging (box, strip) or measured units (kg and gram) ask which unit to sell in. A pack always comes from one batch.</li>
+</ul>
+
+<h4 class="flow-title">The cart</h4>
+<ul class="feature-list">
+  <li><b>Quantity</b> — use − and +, or type. You can't go above the total stock; the message is "Only N of X in stock".</li>
+  <li><b>Stock drawn from several batches</b> — if the batch you picked runs short, the rest comes from your other batches, oldest first. When that happens, <b>the whole line is charged at the highest selling price among the batches used</b>, so the price can rise as you add quantity.</li>
+  <li><b>Expired stock</b> — a line from an expired batch turns red with an <b>Expired</b> tag. The app warns you but doesn't stop the sale, so check before you sell.</li>
+  <li><b>Item discount</b> — <span class="btn secondary">+ Item discount</span> takes ₹ or % off one line.</li>
+  <li><b>Undo</b> — removing a line or pressing <span class="btn secondary">Clear</span> shows a message with <b>Undo</b>.</li>
+  <li><b>The cart is saved</b> — reloading the page or losing the connection doesn't lose the cart in that browser. Signing out does, so the app asks first.</li>
+  <li><b>Hold and resume</b> — park a bill with <span class="btn secondary">Hold sale</span> and serve the next customer. Held sales belong to the location, so anyone billing there can resume them. Holding doesn't reserve stock.</li>
+</ul>
+
+<h4 class="flow-title">The bill</h4>
+<ul class="feature-list">
+  <li><b>Discount</b> — ₹ or % off the whole bill, on top of item discounts.</li>
+  <li><b>Extra charges</b> — <span class="btn secondary">+ Add charge (freight, packing, etc.)</span> adds a named amount. Tick <span class="field-label">Taxable</span> to add GST at 0, 5, 12, 18 or 28% (18% to start with). Check the right rate with your accountant.</li>
+  <li><b>Round off total</b> — rounds the bill to the rupee. Whether it starts ticked is set in Settings: off for shops, on for new cafés and bars.</li>
+  <li><b>Warranty</b> — 1 to 600 months, 12 to start with. The "valid up to" date prints on the invoice. You can show or hide the option in Settings; it starts hidden for new cafés and bars.</li>
+  <li><b>Profit</b> — people with <span class="badge perm">reports.profit</span> see the profit on the bill. The eye icon hides it from a customer who can see the screen. It isn't shown when the cart has menu items.</li>
+  <li><b>Smallest sale</b> — the total must be at least ₹1.</li>
+</ul>
+
+<h4 class="flow-title">Payment</h4>
+<ul class="feature-list">
+  <li><b>Customer</b> — walk-in, an existing customer, a new customer made on the spot, or just a name printed on this bill.</li>
+  <li><b>Methods</b> — Cash, UPI, Card and Bank Transfer, alone or split. The method you used last is chosen for the next sale.</li>
+  <li><b>Quick cash</b> — <span class="btn secondary">Exact cash</span> and buttons for the next round notes, with the change worked out.</li>
+  <li><b>UPI QR</b> — <span class="btn secondary">Generate QR</span> shows a QR for the exact amount. It needs your UPI ID, which RetailFlow support sets up. The app <b>can't tell whether the money arrived</b>, so check your UPI app before you complete the sale.</li>
+  <li><b>Credit sales</b> — leave some or all unpaid and it goes on the customer's account. This needs a saved customer, a plan that includes customer credit, and room in their credit limit. See <a href="#mod-customers">Customers</a>.</li>
+  <li><b>Credit limits</b> — the window warns when a customer has used 80% of their limit and stops a sale that would cross it. A limit of 0 means no credit.</li>
+  <li><b>Using credit the customer holds</b> — apply their credit balance or an open <a href="#mod-credit-notes">credit note</a> to the bill.</li>
+  <li><b>Loyalty points</b> — <span class="btn secondary">Redeem max</span> uses as many points as the bill can take, and you can lower the number. Needs <span class="badge perm">loyalty.redeem</span> and the points programme on. See <a href="#mod-loyalty">Loyalty Points</a>.</li>
+  <li><b>Coupons</b> — type a code or choose from <span class="btn secondary">View all coupons</span>, which says why a coupon doesn't fit. Needs <span class="badge perm">coupons.apply</span>. See <a href="#mod-coupons">Coupons</a>.</li>
+  <li><b>Tax type</b> — <b>Intra-state (CGST+SGST)</b> or <b>Inter-state (IGST)</b>. The app works it out from the customer's saved state and asks only when it doesn't know one.</li>
+  <li><b>Discount approval</b> — if <b>Cap POS discounts</b> is on in Settings, a bill above the cap needs a different person with <span class="badge perm">sales.discount.override</span> (Owner or Manager) to enter their own email and password. Item discounts, bill discount, coupon and points all count together. Automatic offers and comps don't. The cap is off by default.</li>
+  <li><b>Print Invoice</b> — print on completing, in <b>A4</b>, <b>Thermal (58mm)</b> or <b>Thermal (80mm)</b>. The starting choice comes from Settings: printing is on, in A4 for shops and 80mm for new cafés and bars.</li>
+  <li><b>Receipt card</b> — after the sale, a card shows the bill number, total and change to give, with a print button. It closes by itself after about 6 seconds, or on your next scan.</li>
+</ul>
+
+<h4 class="flow-title">Extra for cafes and bars</h4>
+<ul class="feature-list">
+  <li><b>Order types</b> — <b>For here</b>, <b>Takeaway</b> and <b>Delivery</b>, whichever the location offers. Menu prices can differ by type.</li>
+  <li><b>For here with table service</b> — these orders sit at a table and are paid from the bill, not here. See <a href="#mod-open-bills">Open Bills</a>.</li>
+  <li><b>For here without table service</b> — ring it at the counter and give a token number. <span class="field-label">Table / name (optional)</span> lets you note "T4, or by the window". Your service settings decide whether guests pay first or at the end.</li>
+  <li><b>Menu tiles</b> — by category, with <b>All</b> and <b>★ Frequent</b> (your most-used items on this device over 30 days). Tiles show the veg mark, price, offer price, alcohol strength and how many are left. A greyed tile says why: <b>Sold out</b>, <b>Not now</b> (outside its menu hours) or <b>Out of stock</b>.</li>
+  <li><b>Low ingredients don't stop a sale</b> — a small dot means an ingredient shows zero stock. The dish still sells and is listed in <a href="#mod-shortfalls">Ingredient Shortfalls</a>.</li>
+  <li><b>Sizes, choices and combos</b> — a sheet asks for the size, add-ons and combo parts before the item is added.</li>
+  <li><b>Line options</b> — <b>Parcel</b> (pack one item of a For here order), <b>Note</b> (up to 200 characters, for the kitchen) and <b>Comp</b> (give it away; needs <span class="badge perm">orders.comp</span>).</li>
+  <li><b>Packing and service charges</b> — added automatically if you set them up. You can remove one from a bill and add it back.</li>
+  <li><b>Happy hours</b> — running offers price the items for you, and people with <span class="badge perm">offers.run</span> get an <span class="btn secondary">Offers</span> button. See <a href="#mod-offers">Offers &amp; Happy Hours</a>.</li>
+  <li><b>Two invoices at a bar</b> — a bill with liquor and other items makes a VAT invoice for the liquor and a GST invoice for the rest. One payment covers both.</li>
+  <li><b>Alcohol rules</b> — alcohol is blocked on dry days and after last orders. See <a href="#mod-drinks">Drinks</a>.</li>
+</ul>
+
+<h4 class="flow-title">On a phone</h4>
+<ul class="feature-list">
+  <li><b>One-hand layout</b> — search and <span class="btn secondary">Scan</span> stay at the top, and a bar at the bottom shows the count and total with <span class="btn">Pay</span>.</li>
+  <li><b>Continuous scanning</b> — the camera stays open and adds each item, with a running total. Take an item out of view and back to add another of the same.</li>
+  <li><b>Cart sheet</b> — tap the bar to open <b>Cart (N)</b>. Swipe a line left to remove it. <span class="btn secondary">Hold</span> and <span class="btn secondary">Clear</span> are here too.</li>
+  <li><b>Share the bill</b> — <span class="btn secondary">Share</span> on the receipt card sends the bill through any app on the phone.</li>
+</ul>
+
+<h4 class="flow-title">Keyboard shortcuts</h4>
+<div class="table-scroll">
+<table>
+  <thead><tr><th>Key</th><th>What it does</th></tr></thead>
+  <tbody>
+    <tr><td><kbd>F1</kbd></td><td>Jump to product search</td></tr>
+    <tr><td><kbd>F4</kbd> or <kbd>F3</kbd></td><td>Go to payment</td></tr>
+    <tr><td><kbd>Enter</kbd></td><td>Confirm a quantity. In a payment amount, complete the sale</td></tr>
+    <tr><td><kbd>Tab</kbd></td><td>From quantity back to search</td></tr>
+    <tr><td><kbd>Esc</kbd></td><td>Undo a quantity edit, or close the payment window or scanner</td></tr>
+    <tr><td><kbd>1</kbd> to <kbd>9</kbd></td><td>Pick a menu category, 1 being All (cafes and bars)</td></tr>
+    <tr><td><kbd>?</kbd></td><td>Show or hide this list, also under <span class="btn secondary">Shortcuts</span></td></tr>
+  </tbody>
+</table>
+</div>
+<div class="callout note"><span class="callout-title">Monthly sales limit</span>Some plans cap the number of sales in a month. If yours does, the header shows how many are left and when the count resets. See <a href="#mod-subscription">Plan &amp; Subscription</a>.</div>

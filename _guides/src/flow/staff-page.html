@@ -1,0 +1,113 @@
+<h4 class="flow-title">For managers</h4>
+<h4 class="flow-title">Give someone their page</h4>
+<div class="flow">
+<div class="flow-meta"><span class="badge perm">Requires: staff.manage</span> <span class="badge perm">staff.payroll</span></div>
+<ol>
+  <li>Switch on <b>Staff phone page</b> under Settings → Staff, once.</li>
+  <li>Staff → People → the person → <b>Their page on their phone</b> → <span class="btn secondary">Give them a page</span>.</li>
+  <li>Click <span class="btn">Send on WhatsApp</span> or <span class="btn secondary">Copy link</span>. WhatsApp shows only if they have a phone number.</li>
+  <li>Tell them the 6-digit code yourself.</li>
+</ol>
+<p><b>Validation:</b> The code works once, within 3 days. It is shown only now.</p>
+<p><b>System response:</b> It says “Waiting for them to open the link and choose a PIN”, and later when they last opened it.</p>
+</div>
+<h4 class="flow-title">They forgot the PIN, or the code ran out</h4>
+<div class="flow">
+<div class="flow-meta"><span class="badge perm">Requires: staff.manage</span> <span class="badge perm">staff.payroll</span></div>
+<ol>
+  <li>Open the person → <span class="btn secondary">New code</span>.</li>
+  <li>Tell them the code.</li>
+</ol>
+<p><b>System response:</b> The link stays the same. The old PIN stops working and they are signed out. They choose a new PIN.</p>
+</div>
+<h4 class="flow-title">Their phone was lost, or someone else has the link</h4>
+<div class="flow">
+<div class="flow-meta"><span class="badge perm">Requires: staff.manage</span> <span class="badge perm">staff.payroll</span></div>
+<ol>
+  <li>Open the person → <span class="btn secondary">New link</span> → Make a new link.</li>
+  <li>Send the new link and tell them the new code.</li>
+</ol>
+<p><b>System response:</b> The old link and PIN stop at once.</p>
+</div>
+<h4 class="flow-title">Take the page away</h4>
+<div class="flow">
+<div class="flow-meta"><span class="badge perm">Requires: staff.manage</span></div>
+<ol>
+  <li>Open the person → <span class="btn danger">Take away</span> → Take it away.</li>
+</ol>
+<p><b>System response:</b> “Page taken away”. They are signed out. You can give a new one later.</p>
+</div>
+<h4 class="flow-title">Let staff clock in from their phone</h4>
+<div class="flow">
+<div class="flow-meta"><span class="badge perm">Requires: settings.manage</span></div>
+<ol>
+  <li>Settings → Staff → switch on <b>Clock in from their phone</b>.</li>
+  <li>To limit it, switch on <b>Only near the shop</b>, then at each shop press <span class="btn secondary">I'm in this shop now</span>.</li>
+</ol>
+<p><b>Validation:</b> Until a shop's place is saved, its staff can't clock in from their phones with the limit on.</p>
+<p><b>System response:</b> A Clock in button appears on their Home.</p>
+</div>
+<h4 class="flow-title">For staff</h4>
+<h4 class="flow-title">Open your page the first time</h4>
+<div class="flow">
+<div class="flow-meta"><span class="badge perm">For staff</span></div>
+<ol>
+  <li>Open the link your manager sent. Choose English or हिन्दी.</li>
+  <li>Type the <span class="field-label">Code from your manager</span>.</li>
+  <li>Choose a PIN of 6 digits and type it again.</li>
+  <li>Tap <span class="btn">Open my page</span>.</li>
+</ol>
+<p><b>Validation:</b> The PIN can't be easy to guess, such as 123456 or 000000. After 3 wrong tries you wait a minute, after 5, 5 minutes.</p>
+<p><b>System response:</b> Your page opens. Keep the link. Next time you need only your PIN.</p>
+</div>
+<h4 class="flow-title">Clock in and out</h4>
+<div class="flow">
+<div class="flow-meta"><span class="badge perm">For staff</span></div>
+<ol>
+  <li>On Home, tap <span class="btn">Clock in</span>. If your phone asks, allow its location.</li>
+  <li>When you go home, tap <span class="btn secondary">Clock out</span>.</li>
+</ol>
+<p><b>Validation:</b> If your shop limits it, you must be at the shop to clock in.</p>
+<p><b>System response:</b> “Clocked in” with the time.</p>
+</div>
+<h4 class="flow-title">Ask for leave</h4>
+<div class="flow">
+<div class="flow-meta"><span class="badge perm">For staff</span></div>
+<ol>
+  <li>Leave → <span class="btn">Ask for leave</span>.</li>
+  <li>Choose the kind and the days. For one day you can choose Half day. Add a reason if you like.</li>
+  <li>Read how many days you will have left, and tap <span class="btn">Send</span>.</li>
+</ol>
+<p><b>Validation:</b> You can't ask twice for the same days while one is waiting.</p>
+<p><b>System response:</b> “Sent to your manager”. The answer shows under Your requests. You can take it back while it is waiting.</p>
+</div>
+<h4 class="flow-title">Fix a day that is marked wrong</h4>
+<div class="flow">
+<div class="flow-meta"><span class="badge perm">For staff</span></div>
+<ol>
+  <li>Home → Your requests → <span class="btn secondary">Fix a day</span>.</li>
+  <li>Choose the day, whether you worked the whole day or half, and the times if you know them. Tap <span class="btn">Send</span>.</li>
+</ol>
+<p><b>Validation:</b> Not for days ahead.</p>
+<p><b>System response:</b> Your manager approves or declines it.</p>
+</div>
+<h4 class="flow-title">Swap a shift</h4>
+<div class="flow">
+<div class="flow-meta"><span class="badge perm">For staff</span></div>
+<ol>
+  <li>Shifts → <span class="btn secondary">Swap</span> beside your shift.</li>
+  <li>Pick a colleague's shift to take in return.</li>
+  <li>They open their own page and tap <span class="btn">Agree</span> or <span class="btn secondary">Can't</span> on Home.</li>
+</ol>
+<p><b>Validation:</b> Only with people at your location, on shifts already shared, when neither of you would work twice in a day.</p>
+<p><b>System response:</b> After they agree, your manager must approve. Until then your shifts stay as they are.</p>
+</div>
+<h4 class="flow-title">See and save a payslip</h4>
+<div class="flow">
+<div class="flow-meta"><span class="badge perm">For staff</span></div>
+<ol>
+  <li>Pay → choose the month.</li>
+  <li>Read each line, and tap <span class="btn">Save or share PDF</span>.</li>
+</ol>
+<p><b>System response:</b> Shows “You got” and the date when it is paid, or “Not paid out yet”.</p>
+</div>

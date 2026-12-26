@@ -1,0 +1,33 @@
+<h4 class="flow-title">Finding a batch</h4>
+<div class="flow">
+  <div class="flow-meta"><span class="badge perm">Requires: products.view</span></div>
+  <ol>
+    <li>On <b>Products</b>, click <span class="btn secondary">All batches</span>.</li>
+    <li>Search by product, batch number or barcode.</li>
+    <li>Filter by Active, Depleted or Inactive, or click <b>Expiring/expired</b>.</li>
+  </ol>
+</div>
+
+<h4 class="flow-title">Editing a batch (price, cost, barcode or expiry)</h4>
+<div class="flow">
+  <div class="flow-meta"><span class="badge perm">Requires: products.update</span></div>
+  <ol>
+    <li>Open the batch's menu and choose <b>Edit</b>.</li>
+    <li>Change the <span class="field-label">Cost price (₹)</span>, <span class="field-label">Selling price (₹)</span> or <span class="field-label">Barcode</span>. With packs, you can enter the cost per pack and a price for each pack.</li>
+    <li>If the product can expire, set the <span class="field-label">Manufacturing date (optional)</span> and <span class="field-label">Expiry</span>.</li>
+    <li>Check what the customer will pay, then save.</li>
+  </ol>
+  <p><b>Validation:</b> Cost and selling price must both be above 0. For a product marked not for sale, the selling price can stay empty. The barcode must not belong to another product.</p>
+  <p><b>System response:</b> "Batch updated". The till charges the new price from the next sale; past bills don't change. If this is the product's newest batch, the product's own cost and selling price change too.</p>
+</div>
+
+<h4 class="flow-title">Deactivating or reactivating a batch</h4>
+<div class="flow">
+  <div class="flow-meta"><span class="badge perm">Requires: products.update</span></div>
+  <ol>
+    <li>Open the batch's menu and choose <b>Deactivate</b>, for example to hold back stock you want to check.</li>
+    <li>From a product's Batches drawer you are asked to confirm. On the Batches page it happens at once, with <span class="btn secondary">Undo</span>.</li>
+    <li>Choose <b>Reactivate</b> to sell from it again.</li>
+  </ol>
+  <p><b>System response:</b> The batch is hidden from the till. This doesn't take the stock off your books. If goods are damaged or thrown away, remove them with a <a href="#flow-products">stock adjustment</a>.</p>
+</div>

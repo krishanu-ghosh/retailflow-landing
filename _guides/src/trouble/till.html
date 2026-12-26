@@ -1,0 +1,41 @@
+<!--group sec-6-2-->
+<tr><td>"Only N of X in stock" and the quantity jumps back</td><td>You asked for more than the total stock of that product at this location.</td><td>Sell what is there. If the shelf has more, correct the stock in <a href="#flow-batches">Batches &amp; Inventory</a>.</td></tr>
+<tr><td>"Insufficient stock to complete the sale"</td><td>The stock changed after you filled the cart, for example at another till.</td><td>Lower the quantity or remove the line, then complete again.</td></tr>
+<tr><td>"Insufficient stock in the chosen batch for the requested quantity"</td><td>A pack or measured unit must come from one batch, and that batch is short.</td><td>Pick another batch, or sell the rest as single pieces.</td></tr>
+<tr><td>A line's price went up when you raised the quantity</td><td>The picked batch ran out and a dearer batch filled the rest. The whole line takes the highest price among the batches used.</td><td>Keep to what the picked batch holds, or give an item discount.</td></tr>
+<tr><td>"No product for barcode X"</td><td>No product or batch has that barcode.</td><td>Search by name, then add the barcode to the product.</td></tr>
+<tr><td>"A deactivated product cannot be sold", or "X is deactivated and cannot be sold"</td><td>The product was switched off.</td><td>Reactivate it in <a href="#flow-products">Products</a>, or remove it from the cart.</td></tr>
+<tr><td>"Camera permission was denied. Allow camera access and try again."</td><td>The browser is blocking the camera.</td><td>Allow the camera for this site in the browser's settings, or use a scanner.</td></tr>
+<tr><td>The complete button won't work and the summary says "Select a customer — credit can't go to a walk-in."</td><td>The amount entered is less than the total, and there is no account to put the rest on.</td><td>Pick or create a customer, or collect the full amount.</td></tr>
+<tr><td>"This sale would exceed the customer's credit limit", or the button says "over credit limit"</td><td>The unpaid part would take the customer past their limit.</td><td>Collect more now, or have someone who manages customers raise the limit.</td></tr>
+<tr><td>"Full payment required"</td><td>Your plan doesn't include selling on credit.</td><td>Collect the full amount, or see <a href="#mod-subscription">Plan &amp; Subscription</a>.</td></tr>
+<tr><td>"No change available (select a customer to credit)"</td><td>Change can be kept as credit only for a saved customer.</td><td>Pick a customer, or hand the change back.</td></tr>
+<tr><td>"UPI QR not set up — contact your admin."</td><td>Your business has no UPI ID saved.</td><td>Contact RetailFlow support to add it. You can still take UPI another way and record it.</td></tr>
+<tr><td>"Manager approval required"</td><td>The total discount, with any coupon and points, is above your business's cap.</td><td>A manager or owner enters their own email and password, or you lower the discount.</td></tr>
+<tr><td>"A discount override must be approved by a different user"</td><td>You entered your own login.</td><td>Ask another manager or the owner.</td></tr>
+<tr><td>"Invalid override credentials"</td><td>The email or password is wrong, or that person can't approve discounts.</td><td>Type them again, or ask someone with the Owner or Manager role.</td></tr>
+<tr><td>"Check the payment and complete the sale again."</td><td>A price or offer changed while the payment window was open.</td><td>Check the new total, correct the amount and complete.</td></tr>
+<tr><td>"Complete this sale anyway?" after the connection dropped</td><td>The first try may already have gone through.</td><td>Look for the bill in <b>Sales</b> first. Continue only if it isn't there.</td></tr>
+<tr><td>"Offline — reconnect to complete"</td><td>The device has no connection. Sales can't be completed offline.</td><td>Reconnect. The cart is safe in this browser.</td></tr>
+<tr><td>"This business has reached its maximum number of sales for this month"</td><td>Your plan's monthly limit is used up.</td><td>Wait for the reset on the 1st, or move to a bigger plan.</td></tr>
+<tr><td>"Cannot bill a sale against a warehouse location"</td><td>Your active location is a warehouse.</td><td>Switch to a store location.</td></tr>
+<tr><td>"This device isn't a till. A manager can register it in Settings, Tills."</td><td>Your business requires a shift, and this browser isn't linked to a till. Clearing browser data also causes this.</td><td>Someone who manages settings registers it, or presses <b>Use on this device</b> on the existing till.</td></tr>
+<tr><td>"Open a shift at this till to bill."</td><td>No shift is open and your business requires one.</td><td>Press <b>Open shift</b> and enter the starting cash.</td></tr>
+<tr><td>"This till is registered at another location. Switch to that location to use it"</td><td>You changed location, but the till belongs to the old one.</td><td>Switch back, or register the device at this location.</td></tr>
+<tr><td>"This shift belongs to another till. Close it from that till, or ask a manager"</td><td>You can close only your own till's shift.</td><td>Close it on that device, or ask someone with accounting access.</td></tr>
+<tr><td>The shift closes short or over</td><td>The cash counted differs from what was expected. Common causes are cash taken out without recording it, wrong change, or a UPI sale recorded as cash.</td><td>Check the Z report's cash movements and payments. The difference is already in the cashbook, and the shift can't be reopened.</td></tr>
+<tr><td>Void or refund is disabled: "Void window has expired" or "Refund window has expired"</td><td>The time limit for that sale has passed.</td><td>The owner can change the limits in Settings, <b>Sales rules</b>. A shop can also issue a <a href="#mod-credit-notes">credit note</a>.</td></tr>
+<tr><td>"Only ACTIVE sales can be voided"</td><td>The sale was already voided or refunded, even in part.</td><td>If items are left on a partly refunded sale, use <b>Refund more</b>.</td></tr>
+<tr><td>"This sale was already voided or refunded"</td><td>Someone else reversed it at the same moment.</td><td>Reopen the sale and check its activity.</td></tr>
+<tr><td>"That's more than is left to refund on this line. Reopen the sale to see what was already refunded"</td><td>Part of the line was refunded earlier.</td><td>Reopen the sale and lower the quantity.</td></tr>
+<tr><td>"This sale already has a pending refund request"</td><td>A request is waiting for a decision.</td><td>Ask a manager to approve or decline it.</td></tr>
+<tr><td>"You cannot approve or decline your own refund request"</td><td>A different person must decide.</td><td>Ask another manager or the owner.</td></tr>
+<tr><td>There is no button for an e-invoice or e-way bill</td><td>RetailFlow isn't connected to a GST provider, so it can't make them.</td><td>Use the government portals.</td></tr>
+<tr><td>A menu item can't be added, or "Today is a dry day: alcohol can't be sold. Remove the alcohol from the bill"</td><td>The item is sold out, outside its menu hours, or alcohol is blocked now.</td><td>Remove it. Menu times are set in <a href="#mod-menu">Menu</a> and alcohol rules in <a href="#mod-drinks">Drinks</a>.</td></tr>
+<!--group sec-6-8-->
+<tr><td>"This coupon is not active"</td><td>It is paused or expired.</td><td>Someone who manages coupons sets it back to Active and checks its dates.</td></tr>
+<tr><td>"This coupon is not valid yet" or "This coupon has expired"</td><td>Today is outside its dates.</td><td>Change the dates if it should work now.</td></tr>
+<tr><td>"The cart total does not meet this coupon's minimum purchase amount"</td><td>The bill is too small. Items on offer may not count.</td><td>Add items, or remove the coupon.</td></tr>
+<tr><td>"This coupon has reached its usage limit"</td><td>The total cap, or this customer's cap, is used up.</td><td>Raise the cap, or make a new code.</td></tr>
+<tr><td>"This coupon requires a registered customer"</td><td>It has a per-customer cap, so the sale needs a saved customer.</td><td>Pick or create the customer, then apply it again.</td></tr>
+<tr><td>A Buy X get Y coupon gives nothing</td><td>The free units aren't in the cart. "Buy 2 get 1" on one product needs 3 in the cart.</td><td>Add the free units, then apply the coupon.</td></tr>

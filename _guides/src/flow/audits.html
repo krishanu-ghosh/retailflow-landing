@@ -1,0 +1,44 @@
+<h4 class="flow-title">Doing a stock count</h4>
+<div class="flow">
+  <div class="flow-meta"><span class="badge perm">Requires: inventory.audit</span></div>
+  <ol>
+    <li>Switch to the location you want to count.</li>
+    <li>Open <b>Inventory Audit</b> and click <span class="btn">+ New count</span>. An empty count opens, dated today.</li>
+    <li>Add products: type in "Search products by name…", or click <span class="btn secondary">Bulk add products</span>, pick a category or search, and use <span class="btn">Add selected (N)</span> or <span class="btn secondary">Add all matching (N)</span>.</li>
+    <li>Count the shelf and type the number under <b>Counted</b>. It saves when you leave the box. For an item you have none of, enter 0.</li>
+    <li>Wherever <b>Difference</b> isn't zero, choose a <b>Reason</b>.</li>
+    <li>Click refresh (<b>Refresh system stock</b> on a phone) and look at the differences again.</li>
+    <li>Click <span class="btn">Complete count &amp; correct stock</span> and confirm.</li>
+  </ol>
+  <p><b>Validation:</b> At least one line is needed, and every line with a difference needs a reason. A sale during the count can create a new difference that needs one too.</p>
+  <p><b>System response:</b> "Count completed — system stock corrected". Missing stock comes off the oldest batches first. Extra stock goes into a new batch at the product's current prices. The value counts in your profit as stock gained or lost. In cafés and bars, open <a href="#mod-shortfalls">shortfalls</a> for the counted ingredients are written off. This can't be undone.</p>
+</div>
+
+<h4 class="flow-title">Removing a line or adding notes</h4>
+<div class="flow">
+  <div class="flow-meta"><span class="badge perm">Requires: inventory.audit</span></div>
+  <ol>
+    <li>Click ✕ on a line to take the product off the count. <span class="btn secondary">Undo</span> puts it back.</li>
+    <li>Type in <span class="field-label">Notes (optional)</span> and click <span class="btn">Save</span>.</li>
+  </ol>
+</div>
+
+<h4 class="flow-title">Cancelling a count</h4>
+<div class="flow">
+  <div class="flow-meta"><span class="badge perm">Requires: inventory.audit</span></div>
+  <ol>
+    <li>Open the count, click <span class="btn danger">Cancel count</span> and confirm. <b>Keep counting</b> goes back.</li>
+  </ol>
+  <p><b>System response:</b> No stock changes. A cancelled count can't be reopened.</p>
+</div>
+
+<h4 class="flow-title">Reading the loss report</h4>
+<div class="flow">
+  <div class="flow-meta"><span class="badge perm">Requires: inventory.audit</span></div>
+  <ol>
+    <li>Open the <b>Loss report</b> tab and choose a month or all time.</li>
+    <li>Filter by reason if you like.</li>
+    <li>Switch to <b>By product</b> to see which items are wrong most often.</li>
+  </ol>
+  <p><b>System response:</b> A minus value is a loss; a plus value is stock found. Stock removed with a plain adjustment isn't in this report.</p>
+</div>

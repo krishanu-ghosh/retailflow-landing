@@ -1,0 +1,45 @@
+<h4 class="flow-title">Issuing a credit note</h4>
+<div class="flow">
+<div class="flow-meta"><span class="badge perm">Requires: credit_notes.create</span></div>
+<ol>
+<li>Go to <b>Sales &amp; Billing → Credit Notes</b> and click <span class="btn">+ New credit note</span>.</li>
+<li>Choose the <span class="field-label">Customer</span>.</li>
+<li>If the note is for one bill, choose it in <span class="field-label">Original sale (optional)</span>. The list shows that customer's sales, newest first, and you can search by invoice number.</li>
+<li>Type the <span class="field-label">Reason</span>.</li>
+<li>Add products, or click <b>+ Add a value-adjustment line (no product)</b> and describe it. Set quantity, unit price and GST %.</li>
+<li>Click <span class="btn">Issue Credit Note</span>.</li>
+</ol>
+<p><b>Validation:</b> <i>"Select a customer"</i>, <i>"A reason is required"</i>, <i>"Add at least one item"</i>, <i>"Every custom line needs a description"</i>.</p>
+<p><b>System response:</b> The note is saved as Issued. The customer's balance and your stock don't change until it is applied. It can't be edited; cancel it and issue another if something is wrong.</p>
+</div>
+<h4 class="flow-title">Applying it to the customer's account</h4>
+<div class="flow">
+<div class="flow-meta"><span class="badge perm">Requires: credit_notes.update</span></div>
+<ol>
+<li>Open the Issued credit note and find <b>Apply to customer ledger</b>.</li>
+<li>Choose a bill in <span class="field-label">Sale to apply it to (optional)</span>, or leave it empty to use the note on the customer's general balance.</li>
+<li>Click <span class="btn">Apply Credit</span>, then <span class="btn">Apply</span> to confirm.</li>
+</ol>
+<p><b>Validation:</b> <i>"only an issued credit note can be applied"</i>.</p>
+<p><b>System response:</b> What the customer owes goes down by the full amount. If they owe less than that, the rest is store credit, which you can use on a later bill or <a href="#flow-customers">pay out</a>. If you choose a sale, the note first pays what that bill still owes and the rest becomes store credit. This can't be undone.</p>
+</div>
+<h4 class="flow-title">Using it on a new bill</h4>
+<div class="flow">
+<div class="flow-meta"><span class="badge perm">Requires: sales.create and credit_notes.view</span></div>
+<ol>
+<li>On the billing screen, choose the customer and go to payment.</li>
+<li>Under <b>Credit notes available</b>, click <span class="btn">Apply</span> next to the note. <b>Remove</b> takes it off again.</li>
+<li>Collect the rest and complete the sale.</li>
+</ol>
+<p><b>System response:</b> The whole note is used up with this sale and shows as Applied, with a link to the bill.</p>
+</div>
+<h4 class="flow-title">Cancelling a credit note</h4>
+<div class="flow">
+<div class="flow-meta"><span class="badge perm">Requires: credit_notes.update</span></div>
+<ol>
+<li>Open the Issued note and click <span class="btn secondary">Cancel</span> (<b>Cancel credit note</b> on a phone).</li>
+<li>Confirm with <span class="btn danger">Cancel credit note</span>, or go back with <span class="btn secondary">Keep it</span>.</li>
+</ol>
+<p><b>Validation:</b> <i>"only an issued credit note can be cancelled"</i>. An applied note stays applied.</p>
+<p><b>System response:</b> It can no longer be used. Nothing else changes, because an unused note never touched the balance.</p>
+</div>

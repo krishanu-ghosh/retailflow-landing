@@ -1,0 +1,26 @@
+<p><b>Module overview.</b> Expenses records what the business spends on running itself: rent, electricity, gas, repairs, transport. Do not use it for stock you buy to sell; that belongs in <a href="#mod-purchases">Purchases</a>. Expenses reduce net profit in <a href="#mod-reports">Reports</a> and <a href="#mod-accounting">Accounting</a>. Salaries and staff advances paid through <a href="#mod-staff">Staff</a> appear here by themselves.</p>
+<p><b>UI tour.</b> Open <b>Finance → Expenses</b>. There are three tabs: <b>Expenses</b> (the list), <b>Categories</b> and <b>Report</b>. The list has a search box, a <b>Filters</b> button, two cards (<b>Total</b> and <b>Entries</b>) and the <span class="btn">+ New expense</span> button. You need the <span class="badge perm">expenses.manage</span> permission, which Owners and Managers have by default. Your plan must include Expenses.</p>
+<p><b>Micro-features:</b></p>
+<ul class="feature-list">
+  <li><b>Search</b> — finds text in the vendor, the note and the category name.</li>
+  <li><b>Filters</b> — by category, payment method and date. <b>Clear</b> removes the search and all filters.</li>
+  <li><b>Total and Entries cards</b> — cover every expense that matches your filters, not only the ones on the page.</li>
+  <li><b>50 per page</b> — newest expense date first. On a phone, scroll down to load more.</li>
+  <li><b>Payment method</b> — Cash, UPI, Card or Bank transfer. New expenses start on Cash.</li>
+  <li><b>Backdating</b> — you can pick an earlier date. Reports use the expense date.</li>
+  <li><b>Receipt/bill link</b> — holds a web link to the bill, such as a file in your cloud drive. You can't upload a photo or file here.</li>
+  <li><b>Cash goes to the Cashbook</b> — a cash expense adds a <b>Cash out</b> entry in the <a href="#mod-cashbook">Cashbook</a>. The entry carries the time you recorded it, even if the expense is backdated. UPI, card and bank transfer expenses do not touch the Cashbook.</li>
+  <li><b>Changes leave a trail</b> — editing or deleting a cash expense adds a correcting entry to the Cashbook. The first entry stays.</li>
+  <li><b>Payroll rows</b> — a pay run posts one total for everyone's salaries, with no names. Staff advances may also be posted. These rows have no Edit or Delete.</li>
+  <li><b>Location</b> — an expense is tagged with the location you are working in when you save it. The Expenses list has no location filter, but the location filter in Reports uses this tag. Someone whose login is limited to certain locations sees only expenses tagged with the location they are working at.</li>
+  <li><b>Categories</b> — each has a name, an optional description and an Active or Inactive status. A category can be deactivated but not deleted, so old expenses keep their label.</li>
+  <li><b>Expense report</b> — groups spending by category, vendor or payment method for a month or for all time.</li>
+</ul>
+<h4 class="flow-title">What Expenses does not do</h4>
+<ul class="feature-list">
+  <li><b>No repeating expenses</b> — enter monthly rent each month.</li>
+  <li><b>No GST field</b> — the full amount you enter counts as the expense. GST paid on it does not appear as input tax in the <b>Tax</b> report. Give those bills to your accountant separately.</li>
+  <li><b>No “pay later”</b> — an expense is treated as paid. To track what you owe a supplier, use Purchases.</li>
+  <li><b>No export</b> — there is no download on this page.</li>
+</ul>
+<div class="callout warn"><span class="callout-title">Don't enter salaries twice</span>If you pay staff through pay runs, the salary expense is posted for you. Adding it again by hand doubles the cost. See <a href="#mod-staff">Staff</a>.</div>

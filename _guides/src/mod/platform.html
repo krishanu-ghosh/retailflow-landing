@@ -1,0 +1,199 @@
+<p><b>Module overview.</b> The Platform console is where RetailFlow's own team runs the service: creating business accounts, choosing their plan, recording what they pay, helping their users, and managing other admins. It is separate from the app businesses use. Owners, managers and cashiers never see it, and a business login does not work in it.</p>
+<p>There are two tiers of admin, <b>Admin</b> and <b>Super Admin</b>. They share the same screens, but a Super Admin sees more pages and buttons. Who can do what is in <a href="#sec-5-4">Platform administration access</a>; the steps are in <a href="#flow-platform">the platform flows</a>.</p>
+
+<h4 class="flow-title">UI tour</h4>
+<ul class="feature-list">
+  <li><b>Sidebar</b> — headed "Platform console" with your tier beside it. It holds <span class="field-label">Search…</span>, Dashboard, then <b>Accounts</b> (Businesses, Payments) and <b>Platform</b> (Tiers, Admins, Activity, Announcements, Promotions). Admins shows only to Super Admins and admins with the Manage admins permission. Activity, Announcements and Promotions show only to Super Admins.</li>
+  <li><b>Number beside Businesses</b> — how many businesses are waiting for an answer to an extension request. It refreshes every minute.</li>
+  <li><b>Your name at the bottom</b> — opens Settings, theme, text size and Sign out.</li>
+  <li><b>Collapse</b> — shrinks the sidebar to icons; <b>Expand</b> brings it back.</li>
+</ul>
+
+<h4 class="flow-title">Dashboard</h4>
+<ul class="feature-list">
+  <li><b>Four cards</b> — Businesses, Users, Sales and GMV (gross merchandise value: the total value of sales billed by all businesses). Each shows "+N this month". Click a card to flip it: Businesses shows active, suspended and early access counts; the others show averages and the number of platform admins.</li>
+  <li><b>Subscription revenue</b> (Super Admin only) — what businesses pay RetailFlow. Test and demo businesses are left out. The figures are explained in the table below.</li>
+  <li><b>Last 12 weeks</b> — new businesses per week and GMV per week. The current week is faded because it isn't over.</li>
+  <li><b>Needs attention</b> — businesses that asked for an extension, and suspended businesses.</li>
+  <li><b>Expiring soon</b> — active businesses whose subscription ends in the next 7 or 14 days (14 to start with), soonest first, up to 50. Each has <span class="btn secondary">Extend</span> and, if you hold the permission, <span class="btn secondary">Record payment</span>.</li>
+  <li><b>Going quiet</b> — active businesses where nobody has signed in for 14 days or more. It lists up to 6; "View all" opens the full list.</li>
+  <li><b>Recently onboarded</b> — the five newest businesses.</li>
+  <li><b>Live demos</b> — whether self-serve demos are On or Off, how many are running against the maximum, how many started today, how many are being cleaned up, and how long a demo lasts. It refreshes every 15 seconds. It is for viewing only.</li>
+  <li><b>Targets</b> — goals set by a Super Admin, with a progress bar everyone can see. A target can track total, active, suspended or early access businesses, total users, total admins, or the number of sales.</li>
+</ul>
+<div class="table-scroll">
+<table>
+  <thead><tr><th>Revenue figure</th><th>What it means</th></tr></thead>
+  <tbody>
+    <tr><td>MRR</td><td>Monthly recurring revenue, before GST. Each paying business's current paid period, spread over its months. An annual payment counts as one-twelfth a month. The change is against 30 days ago.</td></tr>
+    <tr><td>ARR</td><td>Annual recurring revenue: 12 × MRR.</td></tr>
+    <tr><td>Paying businesses</td><td>Businesses with a paid period running now.</td></tr>
+    <tr><td>This month</td><td>New paying businesses less those that churned. New: first payment that month. Churned: the last paid period ended that month and wasn't renewed.</td></tr>
+    <tr><td>Received per month</td><td>Money received, including GST, over 12 months.</td></tr>
+    <tr><td>Renewals due vs renewed</td><td>The value of paid periods that ended in each month, against how much of that was followed by a later payment.</td></tr>
+  </tbody>
+</table>
+</div>
+<div class="table-scroll">
+<table>
+  <thead><tr><th>Target status</th><th>When it shows</th></tr></thead>
+  <tbody>
+    <tr><td>Done</td><td>The number has reached the target.</td></tr>
+    <tr><td>On track</td><td>Progress is at least keeping up with the time used between creating the target and its due date.</td></tr>
+    <tr><td>Behind</td><td>Progress is slower than the time used.</td></tr>
+    <tr><td>Overdue</td><td>The due date has passed and the target isn't reached. The whole due day counts.</td></tr>
+  </tbody>
+</table>
+</div>
+<p>A target without a due date shows only its progress, and Done once it is reached.</p>
+
+<h4 class="flow-title">Businesses list</h4>
+<ul class="feature-list">
+  <li><b>Columns</b> — Business (with the owner's email), Plan, Type, Subscription, Users, Last active, Onboarded (date and by whom), Status, and a ⋯ menu. Click a column heading to sort, or a row to open the business. There are 50 to a page.</li>
+  <li><b>Subscription</b> — Active, "Expiring in Nd" in the last 7 days, or Expired, with the end date or "Extension requested" below.</li>
+  <li><b>Last active</b> — turns amber after 14 days without a sign-in.</li>
+  <li><b>Search</b> — by business, owner or the admin who onboarded it.</li>
+  <li><b>Filters</b> — Status, Last active (Idle 14d+, 30d+ or 60d+), Category, Tier and Type. Each one in use shows as a chip you can remove; <span class="btn secondary">Clear</span> removes them all.</li>
+  <li><b>Sort</b> — newest first by default. You can also sort by expiry, last activity, number of users or name.</li>
+  <li><b>Views</b> — save the current search, filters and sort under a name. Views are yours alone and follow you to any device.</li>
+  <li><b>Links keep their filters</b> — the browser's Back button returns to the same list, and another admin who opens the link sees the same filters.</li>
+  <li><b>Bulk actions</b> — tick several businesses to suspend, reactivate, extend or export them together. Ticks stay as you change page or filter. There is no bulk delete.</li>
+  <li><b>Right-click a row</b> — the same menu as ⋯, plus "Select for bulk actions".</li>
+</ul>
+<p>Demo businesses are hidden until you filter by <b>Demo</b>, and are not counted in the platform figures.</p>
+
+<h4 class="flow-title">Categories, types and tiers</h4>
+<p>These three settings are separate. <b>Category</b> says what kind of account it is. <b>Business type</b> decides which screens it gets. <b>Tier</b> is the plan, with its limits and features.</p>
+<div class="table-scroll">
+<table>
+  <thead><tr><th>Category</th><th>Use it for</th></tr></thead>
+  <tbody>
+    <tr><td>Standard</td><td>A real, paying business. The default. GSTIN, legal name and full address are required when you create one.</td></tr>
+    <tr><td>Test</td><td>Our own test accounts. Left out of the revenue figures.</td></tr>
+    <tr><td>Early access program</td><td>Businesses trying RetailFlow under the evaluation agreement. Their page has "View agreement", which shows whether and when they accepted it and lets you print it.</td></tr>
+    <tr><td>Free trial</td><td>Runs for the number of days set in Settings, whatever validity you pick. Can be chosen only when creating the business. The first recorded payment turns it into Standard.</td></tr>
+    <tr><td>Demo</td><td>A self-serve demo started by a visitor. It can't be edited, extended or billed, and is deleted automatically when it ends. Admins can't create one.</td></tr>
+  </tbody>
+</table>
+</div>
+<div class="table-scroll">
+<table>
+  <thead><tr><th>Business type</th><th>What it gets</th></tr></thead>
+  <tbody>
+    <tr><td>Retail / Industry</td><td>Shops, wholesale and manufacturing. The default.</td></tr>
+    <tr><td>Cafe</td><td>Made-to-order drinks and food, plus packaged goods.</td></tr>
+    <tr><td>Bar</td><td>Drinks by the peg or bottle, food, and packaged goods.</td></tr>
+    <tr><td>Cafe &amp; Bar</td><td>A cafe that also serves alcohol.</td></tr>
+  </tbody>
+</table>
+</div>
+<p>The business can't change its own type. A new cafe or bar also starts with starter job titles, station roles and kitchen stations, 80 mm thermal receipts, rounded-off bills, the warranty option off, and billing allowed only with an open cash shift. Buying by the bottle or crate is on if the tier allows it. Bar and Cafe &amp; Bar outlets take payment after eating by default. The owner can change these settings.</p>
+
+<h4 class="flow-title">A business's page</h4>
+<p>Opening a business shows a summary of its Account, Plan, Subscription, Users and Locations. The Users and Locations bars turn amber at 80% of the limit and red when full. If a tier change is waiting, the Plan box shows the new tier and its date. If the business asked for more time, a banner says "Extension requested." with <span class="btn secondary">Reject</span> and <span class="btn">Extend</span>.</p>
+<ul class="feature-list">
+  <li><b>Record payment</b> — the main button, for admins with that permission.</li>
+  <li><b>More</b> — Edit business, Change business type, View agreement (Early access only), Extend subscription, Log out all users, and Shrink subscription (testing).</li>
+  <li><b>Details</b> — internal notes, then the business, tax, contact and UPI details. Notes are seen only by admins, never by the business.</li>
+  <li><b>Users</b> — "N of M user seats used" and every user with their role and last activity, or "Never signed in".</li>
+  <li><b>Payments</b> — every invoice, and <b>Unpaid expiry changes</b>: each time the end date moved without a payment, with the type, reason, new date and who did it.</li>
+  <li><b>Locations</b> — every location, with actions to deactivate, suspend, reactivate or delete it.</li>
+  <li><b>Staff</b> — name, phone, joining date, salary and status. For viewing only. Salaries are private: open this tab only when you need it.</li>
+  <li><b>Activity</b> — what admins have done to this business. Every admin can see it.</li>
+</ul>
+<p>Suspend, Activate and Delete are not on this page. They are in the ⋯ menu of the Businesses list; suspending is also in the bulk bar and quick search.</p>
+
+<h4 class="flow-title">Limits, modules and overrides</h4>
+<div class="table-scroll">
+<table>
+  <thead><tr><th>Setting</th><th>What it does</th></tr></thead>
+  <tbody>
+    <tr><td>Max user accounts</td><td>Users the business may have, including the owner. At least 1.</td></tr>
+    <tr><td>Max locations</td><td>Stores and warehouses it may have. At least 1.</td></tr>
+    <tr><td>Max SKUs</td><td>Products it may have. 0 means unlimited.</td></tr>
+    <tr><td>Max sales /month</td><td>Bills in a calendar month, starting again on the 1st. Voided and fully refunded sales don't count. 0 means unlimited.</td></tr>
+    <tr><td>Sidebar modules</td><td>Ticked modules show in the business's menu: Suppliers, Purchases, Expenses, Cashbook, Accounting, Inventory Audit, Audit Log and Categories. Unticking only tidies the menu. It does not block the page.</td></tr>
+    <tr><td>Tier overrides</td><td>Gives this one business a feature its tier locks. This does change access. A feature that depends on another says so, for example "(needs Purchasing too)".</td></tr>
+  </tbody>
+</table>
+</div>
+<p>All limits start from the tier. The owner can't raise them. Lowering the user or product limit here stops new ones being added but doesn't switch off existing ones. Lowering the location limit below what is in use asks you which locations to keep.</p>
+
+<h4 class="flow-title">Tiers</h4>
+<p>A tier is a plan. Super Admins build and edit tiers. Other admins see the same page for viewing only, with <b>Details</b> (one tier) and <b>Compare</b> (side by side).</p>
+<ul class="feature-list">
+  <li><b>Limits</b> — users, locations, SKUs and sales a month.</li>
+  <li><b>Prices</b> — monthly, quarterly, half-yearly and annual. A blank price means the tier isn't offered for that period. Nothing is charged automatically: RetailFlow has no payment gateway, so an admin records each payment.</li>
+  <li><b>Allow customer credit</b> — whether businesses can give new credit to customers. Collecting old credit always works.</li>
+  <li><b>Allow bulk purchase &amp; sell</b> — whether products can have pack sizes, such as a box and a single piece.</li>
+  <li><b>Default tier for new businesses of type</b> — the tier picked first on the New business form for each business type. Only one tier can be the default for a type; choosing it here takes it from the other.</li>
+  <li><b>Badge color</b> — the colour of the tier's label.</li>
+  <li><b>Locked features</b> — what businesses on this tier can't use. The list is below.</li>
+</ul>
+<div class="table-scroll">
+<table>
+  <thead><tr><th>Group</th><th>Features a tier can lock</th></tr></thead>
+  <tbody>
+    <tr><td>Finance</td><td>Expenses, Cashbook, Accounting, Bank Reconciliation</td></tr>
+    <tr><td>Operations</td><td>Inventory Audits, Manufacturing, Raw Material Tracking (needs Manufacturing)</td></tr>
+    <tr><td>Purchasing</td><td>Purchasing, Suppliers and Purchases (both need Purchasing)</td></tr>
+    <tr><td>Team &amp; Access</td><td>Staff, Audit Log</td></tr>
+    <tr><td>Sales &amp; Customers</td><td>Loyalty Program, Online Storefront</td></tr>
+    <tr><td>Reporting &amp; Analytics</td><td>Advanced Reports &amp; Exports</td></tr>
+  </tbody>
+</table>
+</div>
+
+<h4 class="flow-title">Payments and invoices</h4>
+<p>The Payments page lists every subscription payment. Recording one issues a GST invoice from RetailFlow to the business. Invoice numbers run in order through the financial year, such as RF/26-27/000001. Invoices can't be edited; a mistake is corrected with a credit note.</p>
+<ul class="feature-list">
+  <li><b>Search and filters</b> — by invoice, business or UTR; Status, Method and Paid on dates. Sort by date paid, amount or business, and save views.</li>
+  <li><b>Export CSV / Export Excel</b> — everything that matches the filters, up to 10,000 payments, with the GST split.</li>
+  <li><b>This month</b> (Super Admin only) — Collected, Payments, GST collected and Unpaid extensions.</li>
+</ul>
+<div class="table-scroll">
+<table>
+  <thead><tr><th>Status</th><th>Meaning</th></tr></thead>
+  <tbody>
+    <tr><td><span class="pill">Paid</span></td><td>Recorded and invoiced.</td></tr>
+    <tr><td><span class="pill">Voided</span></td><td>Entered by mistake and reversed with a credit note.</td></tr>
+    <tr><td><span class="pill">Refunded</span></td><td>Money was returned, and a credit note was issued.</td></tr>
+    <tr><td><span class="pill">Pending</span> <span class="pill">Failed</span></td><td>Kept for online payments. Payments recorded by an admin never have these.</td></tr>
+  </tbody>
+</table>
+</div>
+<div class="table-scroll">
+<table>
+  <thead><tr><th>What the business is paying for</th><th>When it starts</th></tr></thead>
+  <tbody>
+    <tr><td>Same tier, still running</td><td>The new period is added after the current end date.</td></tr>
+    <tr><td>Same tier, already expired</td><td>Today.</td></tr>
+    <tr><td>Change of tier with paid time left</td><td>Today, whether up or down. The unused paid time comes off the price. If the credit is more than the price, the rest becomes extra days.</td></tr>
+    <tr><td>Upgrade with only free or trial time left</td><td>The new tier applies at once. The paid period starts after the free time.</td></tr>
+    <tr><td>Downgrade with only free or trial time left</td><td>The new tier is scheduled for the day the current time ends. Until then only that tier can be paid for.</td></tr>
+  </tbody>
+</table>
+</div>
+
+<h4 class="flow-title">Other pages</h4>
+<ul class="feature-list">
+  <li><b>Admins</b> — RetailFlow team accounts: name, email, role, permissions (Super Admins only), last sign-in and status.</li>
+  <li><b>Activity</b> (Super Admin only) — changes made by admins, newest first, 50 to a page. Filter by Businesses, Subscriptions, Payments, Users, Admins or Announcements, or by admin. A typed reason shows under the entry. Viewing a page is not listed.</li>
+  <li><b>Announcements</b> (Super Admin only) — a banner inside the business app, for everyone or one tier. Each is Live, Scheduled or Ended. Users can dismiss it.</li>
+  <li><b>Promotions</b> (Super Admin only) — a marketing email to business owners, with a list of recent sends.</li>
+  <li><b>Settings</b> — your profile, password and signed-in devices, plus the Billing profile and the GST provider settings. Any admin can view the last two; only a Super Admin can change them.</li>
+</ul>
+
+<h4 class="flow-title">Quick search</h4>
+<p>Press <kbd>Ctrl</kbd> + <kbd>K</kbd> (<kbd>⌘</kbd> + <kbd>K</kbd> on a Mac) or click <span class="field-label">Search…</span>. It finds businesses by name or owner's email or phone, invoices by number, business or UTR, and console pages. Before you type it shows your last five opened businesses, saved views and pages. Start with <b>extend</b>, <b>pay</b> or <b>suspend</b> and a name to go straight to that action.</p>
+
+<h4 class="flow-title">On a phone</h4>
+<ul class="feature-list">
+  <li>Tabs at the bottom: Home, Businesses, Payments and Tiers. <b>Menu</b> holds the rest.</li>
+  <li>The page's main action, such as Record payment, floats at the bottom. Other actions are under ⋯ at the top.</li>
+  <li>Lists load more as you scroll. Pull down to refresh. Press and hold a row to select several.</li>
+  <li>Saved views are under ⋯. Settings opens as a list, one section at a time.</li>
+  <li>An admin's permissions are changed from their ⋯ menu, not tick boxes.</li>
+</ul>
+
+<div class="callout note"><span class="callout-title">Not available today</span>There is no online payment gateway, so every subscription payment is recorded by hand. No GST provider is connected to the app for e-invoices and e-way bills. Businesses see no buttons for them until a provider is connected, even if you fill in and enable the GST provider settings.</div>

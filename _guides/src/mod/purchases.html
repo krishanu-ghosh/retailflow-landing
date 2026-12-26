@@ -1,0 +1,35 @@
+<p><b>Module overview.</b> Orders to your suppliers, from placing the order to receiving the goods, paying, and returning what's wrong. Receiving is what adds stock.</p>
+<p><b>UI tour.</b> <b>Purchases</b> is under Purchasing in the sidebar and needs a plan with purchasing. Search by PO number, supplier invoice number, supplier or product. Filter by status, supplier, date or location, and save views you use often. The list shows Number, Supplier, Location, Date, Total, Paid, Outstanding and Status. <span class="btn secondary">Details</span> opens the order: totals, items, delivery history, payment history, TDS and activity.</p>
+
+<h4 class="flow-title">Purchase statuses</h4>
+<div class="table-scroll">
+<table>
+  <thead><tr><th>Status</th><th>What it means</th><th>What you can do</th></tr></thead>
+  <tbody>
+    <tr><td>Draft</td><td>Ordered; nothing received. Its value is already in what you owe.</td><td>Receive goods, Record payment (as an advance), Cancel</td></tr>
+    <tr><td>Partially received</td><td>Some goods are in, some still to come. It stays here even if you have paid.</td><td>Receive goods, Record payment, Return items, Close short, Cancel</td></tr>
+    <tr><td>Received</td><td>Everything is in; nothing paid.</td><td>Record payment, Return items, Cancel</td></tr>
+    <tr><td>Partially paid</td><td>Everything is in; part is paid.</td><td>Record payment, Return items, Cancel</td></tr>
+    <tr><td>Paid</td><td>Everything is in and paid.</td><td>Return items</td></tr>
+    <tr><td>Short closed</td><td>The rest was never coming, or the order was cancelled after part of it was sold. You owe only for what you kept.</td><td>Record payment, Return items</td></tr>
+    <tr><td>Returned</td><td>Everything received went back.</td><td>Nothing more</td></tr>
+    <tr><td>Cancelled</td><td>Called off.</td><td>Nothing more</td></tr>
+  </tbody>
+</table>
+</div>
+<p>An order can show a second tag, "Partially returned" or "Short closed", beside its status.</p>
+
+<h4 class="flow-title">Micro-features</h4>
+<ul class="feature-list">
+  <li><b>Usual supplier</b> — adding a product can fill in the supplier you normally buy it from.</li>
+  <li><b>Price hints</b> — under a line, you see if another supplier charged less last time. A banner offers to switch supplier when the order would be cheaper by ₹1 or more, before tax.</li>
+  <li><b>Receive in parts</b> — record each delivery as it comes. The order remembers what's left.</li>
+  <li><b>Packs</b> — order and receive in boxes or other packs, plus loose units, when <b>Allow bulk purchase/sell</b> is on.</li>
+  <li><b>Any location</b> — an order is raised for one location, but a delivery can be received at another.</li>
+  <li><b>Price variance</b> — if the delivered cost differs from the order, the total and what you owe are corrected.</li>
+  <li><b>Advance payments</b> — paying before goods arrive is allowed and marked ADVANCE.</li>
+  <li><b>TDS note</b> — record tax deducted at source on a purchase for your own return. It is for information only and doesn't change the total or the amount due. Check with your accountant whether it applies.</li>
+  <li><b>Export CSV</b> — tick purchases to download them.</li>
+</ul>
+<div class="callout warn"><span class="callout-title">What purchases don't do</span>There is no field for extra costs such as freight, loading or packing. Record those as an <a href="#mod-expenses">expense</a>, or include them in the unit cost. There is no purchase order PDF to print or send. An order can't be edited after it's created: cancel it and make a new one.</div>
+<p>By default, owners and managers have all purchase permissions and cashiers have none. Creating an order needs <code>purchases.create</code>. Everything after that, payments included, needs <code>purchases.update</code>.</p>

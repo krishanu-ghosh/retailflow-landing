@@ -1,0 +1,75 @@
+<h4 class="flow-title">Switching to another location</h4>
+<div class="flow">
+<div class="flow-meta"><span class="badge cashier">Everyone with more than one location</span></div>
+<ol>
+<li>Click the location's name at the top of the page or in the sidebar. On a phone, tap the location line under the page title.</li>
+<li>Choose a location.</li>
+<li>If the billing cart has items, press <span class="btn">Switch and empty cart</span>, or cancel and finish the sale first.</li>
+</ol>
+<p><b>System response:</b> "Switched to" and the name. Lists, stock and new bills now belong to that location.</p>
+</div>
+
+<h4 class="flow-title">Adding a location</h4>
+<div class="flow">
+<div class="flow-meta"><span class="badge perm">Requires: locations.manage</span></div>
+<ol>
+<li>Go to <b>Settings → Business → Manage locations</b> and press <span class="btn">+ New location</span>.</li>
+<li>Type the <span class="field-label">Name</span> and choose the <span class="field-label">Kind</span>.</li>
+<li>Fill in the code, GSTIN, city and state if you need them. For an outlet with tables, switch on <span class="field-label">Table service (stores only)</span>.</li>
+<li>Save.</li>
+</ol>
+<p><b>Validation:</b> The GSTIN must be a real 15-character number. "This business has reached its maximum number of locations" means your plan has no room. "Wait before activating a different location after deactivating one" means you closed one in the last 24 hours and this would use the last free place.</p>
+<p><b>System response:</b> "Location created". A new café or bar outlet gets its starter kitchen stations. Then check its food settings, register its till, and give people access.</p>
+</div>
+
+<h4 class="flow-title">Editing a location</h4>
+<div class="flow">
+<div class="flow-meta"><span class="badge perm">Requires: locations.manage</span></div>
+<ol>
+<li>Press <span class="btn secondary">Edit</span> on its row, change the fields and save.</li>
+</ol>
+<p><b>Validation:</b> You can't turn a store into a warehouse, or switch off table service, while it has open bills or held tables. Settle or clear them first.</p>
+<p><b>System response:</b> "Location updated". Turning a store into a warehouse also switches off table service.</p>
+</div>
+
+<h4 class="flow-title">Choosing the default location</h4>
+<div class="flow">
+<div class="flow-meta"><span class="badge perm">Requires: locations.manage</span></div>
+<ol>
+<li>Press <span class="btn secondary">Set default</span> on the row.</li>
+</ol>
+<p><b>System response:</b> The DEFAULT badge moves, and a message names the new default location.</p>
+</div>
+
+<h4 class="flow-title">Changing an outlet's food settings</h4>
+<div class="flow">
+<div class="flow-meta"><span class="badge perm">Requires: settings.manage</span></div>
+<ol>
+<li>In a café or bar, press <span class="btn secondary">Food settings</span> on the store's row.</li>
+<li>Set the order types, charges, when guests pay, and the table rules.</li>
+<li>Save.</li>
+</ol>
+<p><b>Validation:</b> Keep at least one order type. Service charge is from 0 to 100.</p>
+<p><b>System response:</b> "Food settings saved for" and the outlet's name. Other outlets don't change.</p>
+</div>
+
+<h4 class="flow-title">Closing a location</h4>
+<div class="flow">
+<div class="flow-meta"><span class="badge perm">Requires: locations.manage</span></div>
+<ol>
+<li>Transfer its stock to another location. See <a href="#flow-transfers">stock transfer steps</a>.</li>
+<li>Close its cash shifts, settle its open bills and clear held tables.</li>
+<li>Press <span class="btn secondary">Edit</span>, set <span class="field-label">Status</span> to INACTIVE and save.</li>
+</ol>
+<p><b>Validation:</b> It is refused if it is your only active location, if a transfer to or from it is still in transit, or if it has open bills or held tables. For open bills, the message has an <b>Open bills</b> button that takes you there.</p>
+<p><b>System response:</b> "Location updated". Orders guests have sent from its QR menu, but nobody has accepted, are declined. Its sales and reports stay.</p>
+</div>
+
+<h4 class="flow-title">Opening a closed location again</h4>
+<div class="flow">
+<div class="flow-meta"><span class="badge perm">Requires: locations.manage</span></div>
+<ol>
+<li>Press <span class="btn secondary">Edit</span>, set <span class="field-label">Status</span> to ACTIVE and save.</li>
+</ol>
+<p><b>Validation:</b> Your plan needs a free place, and the 24-hour wait above can apply.</p>
+</div>

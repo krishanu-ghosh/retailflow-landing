@@ -1,0 +1,34 @@
+<h4 class="flow-title">Creating a proforma invoice</h4>
+<div class="flow">
+<div class="flow-meta"><span class="badge perm">Requires: proforma.create</span></div>
+<ol>
+<li>Go to <b>Sales &amp; Billing → Proforma Invoices</b> and click <span class="btn">+ New proforma invoice</span>.</li>
+<li>Choose a customer, or leave it as a walk-in and type a name.</li>
+<li>Add <span class="field-label">Valid until (optional)</span> and <span class="field-label">Notes (optional)</span>. The date can't be in the past.</li>
+<li>Add products, set quantities and any line discount in ₹ or %.</li>
+<li>Check everything, because it can't be edited later. Then click <span class="btn secondary">Save as draft</span> or <span class="btn">Save &amp; send</span>.</li>
+</ol>
+<p><b>Validation:</b> <i>"Add at least one item"</i>.</p>
+<p><b>System response:</b> The proforma is saved as Draft or Sent. Stock and accounts don't change.</p>
+</div>
+<h4 class="flow-title">Giving it to the customer</h4>
+<div class="flow">
+<div class="flow-meta"><span class="badge perm">Requires: proforma.view for the PDF; proforma.create and proforma.update to mark it sent</span></div>
+<ol>
+<li>Open the proforma and click <span class="btn secondary">Download PDF</span>. Print it, or send the file on WhatsApp or email yourself.</li>
+<li>Click <span class="btn secondary">Send</span> to record that you have given it.</li>
+</ol>
+<p><b>Validation:</b> Only a Draft can be marked: <i>"only a draft proforma invoice can be sent"</i>.</p>
+<p><b>System response:</b> The status becomes Sent, with the message <i>"Marked as sent"</i>. Nothing goes to the customer from RetailFlow.</p>
+</div>
+<h4 class="flow-title">Converting to a sale</h4>
+<div class="flow">
+<div class="flow-meta"><span class="badge perm">Requires: proforma.update</span></div>
+<ol>
+<li>Open a Draft or Sent proforma and click <span class="btn">Convert to Sale</span>.</li>
+<li>For a saved customer, enter the amount collected (0 puts the bill on their account), the payment method and notes. For a walk-in, choose only how they paid: a walk-in must pay the full amount.</li>
+<li>Click <span class="btn">Convert to Sale</span>. If the discounts are above your limit, a manager approves with their email and password.</li>
+</ol>
+<p><b>Validation:</b> <i>"this proforma invoice is past its validity date"</i> after its date. There must be enough stock, and any unpaid part needs customer credit on your plan and room in the customer's credit limit.</p>
+<p><b>System response:</b> An invoice is made and stock goes down at the location where the proforma was raised. The sale uses today's prices. If the total is different you see <i>"The total is now ₹…, not ₹…"</i>, and for a walk-in the new amount to collect. The proforma shows <b>View converted sale →</b>.</p>
+</div>

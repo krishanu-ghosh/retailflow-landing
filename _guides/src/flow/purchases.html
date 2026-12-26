@@ -1,0 +1,99 @@
+<h4 class="flow-title">Creating a purchase order</h4>
+<div class="flow">
+  <div class="flow-meta"><span class="badge perm">Requires: purchases.create</span></div>
+  <ol>
+    <li>Click <span class="btn">+ New purchase order</span>.</li>
+    <li>Choose the <span class="field-label">Supplier</span>, or click <span class="btn secondary">+</span> to add one.</li>
+    <li>Set the <span class="field-label">Purchase date</span>, the <span class="field-label">Supplier invoice #</span> if you have it, and the <span class="field-label">Purchase location</span> if you have several.</li>
+    <li>Search for each product and add it. If it's new, click <b>Create new product "…"</b>.</li>
+    <li>For each line, choose the unit if offered, then enter the quantity, unit cost before tax, and tax %.</li>
+    <li>Look at the price hints. Click <b>Switch to …</b> if you want the cheaper supplier.</li>
+    <li>Enter any <span class="field-label">Discount (₹)</span> on the whole order, and notes.</li>
+    <li>Click <span class="btn">Create purchase</span>.</li>
+  </ol>
+  <p><b>Validation:</b> An active supplier, at least one item, and a quantity on every line. A product can be on the order only once. The discount can't be more than the total. Menu items can't be purchased; buy their ingredients.</p>
+  <p><b>System response:</b> A Draft is created with a number such as PUR-000001, and its total is added to what you owe the supplier. Stock doesn't change yet.</p>
+</div>
+
+<h4 class="flow-title">Receiving goods</h4>
+<div class="flow">
+  <div class="flow-meta"><span class="badge perm">Requires: purchases.update</span></div>
+  <ol>
+    <li>Open the purchase and click <span class="btn">Receive goods</span>.</li>
+    <li>With several locations, check <span class="field-label">Receive into</span>. It starts on the location the order was raised for.</li>
+    <li>For each product, enter what arrived in <span class="field-label">Receiving now</span>. If you chose a pack as the unit, enter whole packs and any loose units.</li>
+    <li>Correct the <span class="field-label">Unit cost</span> if the bill differs from the order, and enter the <span class="field-label">Selling price</span>.</li>
+    <li>Add a barcode or tick <b>Reuse previous barcode</b>, and enter the dates if the product can expire.</li>
+    <li>Check <b>Price variance vs. ordered</b> and click <span class="btn">Record delivery</span>.</li>
+  </ol>
+  <p><b>Validation:</b> You can't receive more than is left on the order. A new batch needs a selling price, unless the product is not for sale. You must be allowed to work at the location receiving the goods.</p>
+  <p><b>System response:</b> Stock goes up at that location and the product's cost and selling price become this delivery's. The order becomes Received, or Partially received if more is to come. If it was already paid, it goes straight to Partially paid or Paid. In cafés and bars, new stock first covers open <a href="#mod-shortfalls">shortfalls</a>.</p>
+</div>
+
+<h4 class="flow-title">Receiving a second delivery on the same order</h4>
+<div class="flow">
+  <div class="flow-meta"><span class="badge perm">Requires: purchases.update</span></div>
+  <ol>
+    <li>Open the purchase and click <span class="btn">Receive goods</span> again. Only what's left can be received.</li>
+    <li>Under <b>Batch</b>, the first delivery's batch is already chosen ("Append to …"), so the goods join it.</li>
+    <li>If the cost, price or expiry is different this time, choose <b>Create new batch</b>.</li>
+    <li>Enter the quantity and click <span class="btn">Record delivery</span>.</li>
+  </ol>
+  <p><b>System response:</b> Added goods take that batch's cost, price and expiry. Only batches from this same order, at the location you're receiving into, are offered.</p>
+</div>
+
+<h4 class="flow-title">Paying a supplier</h4>
+<div class="flow">
+  <div class="flow-meta"><span class="badge perm">Requires: purchases.update</span></div>
+  <ol>
+    <li>Open the purchase and click <span class="btn">Record payment</span>.</li>
+    <li>The amount starts at the full outstanding. Lower it for a part payment.</li>
+    <li>Choose the <span class="field-label">Payment method</span>: cash, UPI, card or bank transfer. Add notes such as a reference number.</li>
+    <li>Click <span class="btn">Record</span>.</li>
+  </ol>
+  <p><b>Validation:</b> Above 0, and not more than the balance due on this purchase.</p>
+  <p><b>System response:</b> "Payment recorded". What you owe goes down. A cash payment also shows as cash out on your <a href="#mod-cashbook">cashbook</a>. On a Draft it is recorded as an advance. This records a payment you made; it doesn't send money. A payment can't be edited or deleted, so check it first.</p>
+</div>
+
+<h4 class="flow-title">Returning goods to a supplier</h4>
+<div class="flow">
+  <div class="flow-meta"><span class="badge perm">Requires: purchases.update</span></div>
+  <ol>
+    <li>Open the purchase and click <span class="btn danger">Return items</span>.</li>
+    <li>Enter the <b>Return qty</b> for each product, and a reason such as "damaged on arrival".</li>
+    <li>Check the estimated credit and click <span class="btn danger">Record return</span>.</li>
+  </ol>
+  <p><b>Validation:</b> Only stock from this purchase that is still in hand can go back. Units already sold can't be returned.</p>
+  <p><b>System response:</b> Stock goes down and the supplier is credited at the price you were charged, less a share of any order discount. If you had already paid, this becomes credit you can get refunded: see <a href="#flow-suppliers">Suppliers</a>. Returned goods can't be received again on the same order; make a new one for replacements.</p>
+</div>
+
+<h4 class="flow-title">Closing an order short</h4>
+<div class="flow">
+  <div class="flow-meta"><span class="badge perm">Requires: purchases.update</span></div>
+  <ol>
+    <li>On a Partially received order, when the rest is never coming, click <span class="btn danger">Close short</span> and confirm.</li>
+  </ol>
+  <p><b>System response:</b> The value of what never arrived is written off, so you no longer owe it. What you received stays, and you can still pay for it. This can't be undone.</p>
+</div>
+
+<h4 class="flow-title">Cancelling a purchase</h4>
+<div class="flow">
+  <div class="flow-meta"><span class="badge perm">Requires: purchases.update</span></div>
+  <ol>
+    <li>Open the purchase, click <span class="btn danger">Cancel</span> and confirm with <b>Cancel purchase</b>.</li>
+  </ol>
+  <p><b>Validation:</b> Paid, Short closed and Returned orders can't be cancelled. If everything that came in has been sold or used, there is nothing to cancel.</p>
+  <p><b>System response:</b> If nothing had come in, nothing is owed and the order is Cancelled. If goods had come in, what you still have is taken off your stock and its cost is no longer owed. What you already sold or used stays owed: the order becomes <b>Short closed</b> with the message <i>"Order closed. What you already sold or used is still owed."</i>, and you can still pay for it. Anything you paid above that stays as credit with the supplier. This can't be undone.</p>
+</div>
+<div class="callout warn"><span class="callout-title">Goods already received?</span>Cancel takes back <b>everything</b> from the order that you still have. To send back only some of it use <b>Return items</b>, and for goods that never came use <b>Close short</b>.</div>
+
+<h4 class="flow-title">Recording TDS</h4>
+<div class="flow">
+  <div class="flow-meta"><span class="badge perm">Requires: purchases.update</span></div>
+  <ol>
+    <li>Open the purchase and click <span class="btn secondary">Set TDS</span>.</li>
+    <li>Tick that it applies, and enter the section, rate and <span class="field-label">Amount (₹)</span>.</li>
+    <li>Click <span class="btn">Save</span>.</li>
+  </ol>
+  <p><b>System response:</b> The note is saved. The amount due doesn't change.</p>
+</div>

@@ -1,0 +1,35 @@
+<p><b>Module overview.</b> A delivery challan is the paper that travels with goods. Use it when goods leave your shop before there is a bill (sale on approval, job work, sending to a branch), or to record deliveries against an invoice you already made. It is under <b>Sales &amp; Billing</b> as <b>Delivery Challans</b>, for shops only (not cafés and bars), and hidden while you are working in a warehouse.</p>
+<div class="callout warn"><span class="callout-title">A challan does not move stock</span><p>Dispatching, delivering or returning a challan never changes your stock figures. Stock goes down only when you use <b>Invoice to Sale</b>. For an "Against Invoice" challan the invoice already took the stock. To really move stock between branches, use <a href="#mod-transfers">Stock Transfers</a>.</p></div>
+<p><b>UI tour.</b> The list has search, filters for Status, Purpose and Date, and <span class="btn">+ New challan</span>, 50 to a page. A challan's page shows the customer, purpose, delivery address with a map link, any advance collected, the items with declared values, and the buttons for its next step.</p>
+<div class="table-scroll"><table>
+<thead><tr><th>Status</th><th>What it means</th><th>What you can do next</th></tr></thead>
+<tbody>
+<tr><td><b>Draft</b></td><td>Prepared, goods still with you.</td><td>Dispatch, Collect Advance, Cancel</td></tr>
+<tr><td><b>Dispatched</b></td><td>Goods have left.</td><td>Mark Delivered, Mark Returned, Collect Advance, Invoice to Sale</td></tr>
+<tr><td><b>Delivered</b></td><td>The customer has the goods.</td><td>Mark Returned, Collect Advance, Invoice to Sale</td></tr>
+<tr><td><b>Returned</b></td><td>The goods came back. Final.</td><td>Nothing</td></tr>
+<tr><td><b>Invoiced</b></td><td>It became a sale. Final.</td><td>Open the sale</td></tr>
+<tr><td><b>Cancelled</b></td><td>Stopped before dispatch. Final.</td><td>Nothing</td></tr>
+</tbody></table></div>
+<p>Collect Advance needs a saved customer. Collect Advance and Invoice to Sale are not offered on an Against Invoice challan, because that bill already exists.</p>
+<div class="table-scroll"><table>
+<thead><tr><th>Purpose</th><th>Use it when</th></tr></thead>
+<tbody>
+<tr><td><b>Sale on Approval</b></td><td>The customer may keep or return the goods. This is the default.</td></tr>
+<tr><td><b>Job Work</b></td><td>Goods go out to be worked on.</td></tr>
+<tr><td><b>Branch Transfer</b></td><td>You need a paper for goods going to your own branch. Record the stock with a transfer too.</td></tr>
+<tr><td><b>Other</b></td><td>Anything else.</td></tr>
+<tr><td><b>Against Invoice</b></td><td>Set by itself when you create the challan from an invoice.</td></tr>
+</tbody></table></div>
+<p><b>Micro-features:</b></p>
+<ul class="feature-list">
+<li><b>Numbering</b> — numbers start with DC and run in one series per GSTIN and year.</li>
+<li><b>Part deliveries</b> — a challan made from an invoice lists only what is still undelivered, so you can deliver one bill in several trips. RetailFlow stops you from going over the billed quantity.</li>
+<li><b>Saved addresses</b> — pick one of the customer's addresses or type a new one. A new address typed for a saved customer is added to their address book.</li>
+<li><b>Declared value</b> — an optional value per item, printed for reference. It isn't used for billing.</li>
+<li><b>Advance</b> — money taken before the bill sits on the customer's account and is used when the challan is invoiced. If the goods come back, it stays as the customer's credit.</li>
+<li><b>PDF</b> — <span class="btn secondary">Download PDF</span> for the delivery person. There is no WhatsApp button on challans, and PDFs are off in demo accounts.</li>
+<li><b>No editing</b> — a saved challan can't be edited. Cancel the draft and make a new one.</li>
+<li><b>Export</b> — tick rows and choose <span class="btn secondary">Export CSV</span>.</li>
+</ul>
+<div class="callout note"><span class="callout-title">Who can do what</span><p>By default Owners, Managers and Cashiers can view and create challans. Every later step needs <b>challans.update</b>, which only Owners and Managers have. Ask your accountant when a challan, an invoice or an e-way bill is needed for your goods.</p></div>

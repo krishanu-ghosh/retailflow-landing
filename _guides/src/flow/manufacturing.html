@@ -1,0 +1,51 @@
+<h4 class="flow-title">Adding a raw material</h4>
+<div class="flow">
+  <div class="flow-meta"><span class="badge perm">Requires: manufacturing.manage</span></div>
+  <ol>
+    <li>On the <b>Raw Materials</b> tab, click <span class="btn">+ New raw material</span>.</li>
+    <li>Enter the <span class="field-label">Name</span> and <span class="field-label">Unit</span> (starts on KG). If you buy it in packs, fill in the <span class="field-label">Buying pack (optional)</span>.</li>
+    <li>Enter the <span class="field-label">Purchase price (₹)</span>, and the minimum and initial stock if you want.</li>
+    <li>Leave <span class="field-label">Selling price (₹)</span> empty if you never sell it. It is then marked Not for sale.</li>
+    <li>Click <span class="btn">Create</span>.</li>
+  </ol>
+  <p><b>Validation:</b> A name and a purchase price above 0 are needed.</p>
+  <p><b>System response:</b> It also appears under Products. You can mark an existing product by ticking <b>Raw material</b> on its form.</p>
+</div>
+
+<h4 class="flow-title">Taking the raw-material mark off</h4>
+<div class="flow">
+  <div class="flow-meta"><span class="badge perm">Requires: manufacturing.manage</span></div>
+  <ol>
+    <li>On the <b>Raw Materials</b> tab, open the item's menu and choose <b>Untag as raw material</b>.</li>
+  </ol>
+  <p><b>Validation:</b> Not allowed while an active recipe uses it, or if it has no selling price.</p>
+</div>
+
+<h4 class="flow-title">Creating or editing a recipe</h4>
+<div class="flow">
+  <div class="flow-meta"><span class="badge perm">Requires: manufacturing.manage</span></div>
+  <ol>
+    <li>On the first tab, click <span class="btn">+ New recipe</span>, or open one to edit.</li>
+    <li>Choose the <span class="field-label">Finished product</span> (create it under Products first) and enter a <span class="field-label">Recipe name</span>.</li>
+    <li>Enter a <span class="field-label">Shelf life (hours)</span>, or leave it empty for no expiry.</li>
+    <li>Click <b>+ Add line</b> for each material. Pick the <span class="field-label">Raw material</span> and enter <span class="field-label">Qty / unit</span>: how much goes into one unit of the finished product. <b>Show all products</b> lists items not marked as raw materials.</li>
+    <li>Click <span class="btn">Create recipe</span> or <span class="btn">Save changes</span>.</li>
+  </ol>
+  <p><b>Validation:</b> At least one line, each quantity above 0, no material twice, and the product can't be its own material.</p>
+  <p><b>System response:</b> Any material you used is marked as a raw material. If you set a shelf life for a product not marked as able to expire, the form warns that expiry dates won't show; turn on <b>Can the product expire?</b> on the product. To retire a recipe, edit it and set its status to Inactive.</p>
+</div>
+
+<h4 class="flow-title">Recording a production run</h4>
+<div class="flow">
+  <div class="flow-meta"><span class="badge perm">Requires: manufacturing.manage</span></div>
+  <ol>
+    <li>On the <b>Production</b> tab, click <span class="btn">+ New production entry</span>.</li>
+    <li>Choose the <span class="field-label">Recipe</span>, the <span class="field-label">Location</span> if you have several, the <span class="field-label">Quantity to produce</span> and the date.</li>
+    <li>Click <span class="btn">Create draft</span>, then open the entry.</li>
+    <li>Check Required against Available. If something is short, buy or transfer stock to this location first.</li>
+    <li>When the run is finished, enter any <b>Wastage</b> and the <span class="field-label">Actual output quantity</span>.</li>
+    <li>Click <span class="btn">Complete</span>.</li>
+  </ol>
+  <p><b>Validation:</b> The location must hold enough of every material, wastage included. Actual output must be above 0, so a run that is wholly spoiled can't be completed. Remove those materials with a <a href="#flow-products">stock adjustment</a> instead.</p>
+  <p><b>System response:</b> "Production entry completed". Materials come off the oldest batches at that location, and the finished product goes into a new batch at its usual selling price. This can't be undone.</p>
+</div>

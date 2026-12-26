@@ -1,0 +1,137 @@
+<p>Settings is where you choose how RetailFlow behaves for your business: what prints on the bill, how long a sale can be refunded, when a batch counts as expiring, how leave works and more. A few settings on <b>My account</b> are only for you.</p>
+<p>Open it from your name at the bottom of the sidebar. On a phone, open <b>Menu</b>, then <b>Settings</b>.</p>
+
+<h4 class="flow-title">What the page looks like</h4>
+<p>Settings has up to seven tabs. On a phone or tablet they are a list of sections; tap one to open it. You only see the tabs you can use.</p>
+<div class="table-scroll"><table>
+<thead><tr><th>Tab</th><th>What it holds</th><th>Who sees it</th></tr></thead>
+<tbody>
+<tr><td>Business</td><td>Business details, Locations, Loyalty program</td><td><span class="badge perm">settings.manage</span>, <span class="badge perm">locations.manage</span> or <span class="badge perm">loyalty.configure</span>. Each card follows its own permission.</td></tr>
+<tr><td>POS &amp; billing</td><td>Checkout defaults, sales rules, bill template, tills</td><td><span class="badge perm">settings.manage</span> with <span class="badge perm">reports.inventory</span></td></tr>
+<tr><td>Inventory</td><td>Stock alerts, reordering, packaging units</td><td>Same as POS &amp; billing</td></tr>
+<tr><td>Cafe, Bar or Cafe &amp; bar</td><td>Links to tables, service hours, QR menu and alcohol rules</td><td>Cafés and bars only. Each link follows its own permission.</td></tr>
+<tr><td>Staff</td><td>Leave, rota, overtime, phone page, records and pay options</td><td><span class="badge perm">settings.manage</span>, if your plan includes Staff</td></tr>
+<tr><td>Plan</td><td>Your subscription and payments</td><td>Everyone. Payments need <span class="badge perm">subscription.manage</span>.</td></tr>
+<tr><td>My account</td><td>Language, notifications, your password</td><td>Everyone</td></tr>
+</tbody></table></div>
+<div class="callout note"><span class="callout-title">Managers and settings</span>At the start only the Owner has <span class="badge perm">settings.manage</span>. A Manager sees Business (locations and loyalty), Plan and My account, plus some café links. The Owner can give the permission to more people. See <a href="#mod-users">Users &amp; Roles</a>.</div>
+<p>Some settings save as soon as you change them. The rest have a <span class="btn">Save</span> button on their card, which stays grey until something changes.</p>
+
+<h4 class="flow-title">Business</h4>
+<div class="table-scroll"><table>
+<thead><tr><th>Setting</th><th>Starts as</th><th>What it does</th></tr></thead>
+<tbody>
+<tr><td>Business details</td><td>Set by RetailFlow</td><td>Business name, account type, phone, GSTIN, GST registration, address, UPI ID and UPI name. Read only. Contact RetailFlow support to correct them.</td></tr>
+<tr><td>Manage locations</td><td>One store</td><td>Opens the list of your shops and warehouses. See <a href="#mod-locations">Locations</a>.</td></tr>
+<tr><td>Enable loyalty points</td><td>Off</td><td>Customers earn points on bills. Some plans lock it. See <a href="#mod-loyalty">Loyalty Points</a>.</td></tr>
+<tr><td>Points per ₹100 spent</td><td>0</td><td>How many points a customer earns. At 0 nobody earns any, so set it when you switch loyalty on.</td></tr>
+<tr><td>Minimum sale to earn (₹)</td><td>0</td><td>Smaller bills earn nothing.</td></tr>
+<tr><td>Redemption value (paise per point)</td><td>100</td><td>What one point is worth. 100 paise is ₹1. It must be more than 0.</td></tr>
+<tr><td>Points expiry (months, 0 = never)</td><td>0</td><td>Points stop working this many months after they are earned, oldest used first. A change also applies to points customers already have. See <a href="#mod-loyalty">Loyalty Points</a>.</td></tr>
+</tbody></table></div>
+
+<h4 class="flow-title">POS &amp; billing: checkout defaults</h4>
+<p>These are the starting choices at checkout. The cashier can still change them on a sale. They save at once.</p>
+<div class="table-scroll"><table>
+<thead><tr><th>Setting</th><th>Shop</th><th>New café or bar</th><th>What it does</th></tr></thead>
+<tbody>
+<tr><td>Print the invoice when a sale is completed ("bill" in cafés and bars)</td><td>On</td><td>On</td><td>Opens printing after each sale.</td></tr>
+<tr><td>Print format</td><td>A4</td><td>Thermal (80mm)</td><td>A4, Thermal (58mm) or Thermal (80mm). Match it to your printer.</td></tr>
+<tr><td>Round off sale totals</td><td>Off</td><td>On</td><td>Rounds the total to the nearest rupee.</td></tr>
+<tr><td>Offer warranty on sales</td><td>On</td><td>Off</td><td>Shows the warranty checkbox when billing. Turning it off keeps warranties already given.</td></tr>
+</tbody></table></div>
+
+<h4 class="flow-title">POS &amp; billing: sales rules</h4>
+<div class="table-scroll"><table>
+<thead><tr><th>Setting</th><th>Starts as</th><th>What it does</th></tr></thead>
+<tbody>
+<tr><td>Void window</td><td>0 days 12 hours</td><td>How long after a sale it can be voided (cancelled in full). 0 days and 0 hours means no limit.</td></tr>
+<tr><td>Refund window (days)</td><td>7</td><td>How long after a sale it can be refunded. 0 means no limit.</td></tr>
+<tr><td>Cap POS discounts</td><td>Off</td><td>Limits the total discount on a sale. It counts item discounts, the bill discount, the coupon and loyalty points together.</td></tr>
+<tr><td>Discount cap (%)</td><td>20 when you switch the cap on</td><td>0 to 100. A sale above it needs approval at checkout from another person who has <span class="badge perm">sales.discount.override</span>. See <a href="#mod-pos">Point of Sale</a>.</td></tr>
+</tbody></table></div>
+
+<h4 class="flow-title">POS &amp; billing: invoice template (bill template in cafés and bars)</h4>
+<div class="table-scroll"><table>
+<thead><tr><th>Setting</th><th>Starts as</th><th>What it does</th></tr></thead>
+<tbody>
+<tr><td>Logo</td><td>None</td><td>JPEG or PNG, up to 5 MB. It saves as soon as you choose it. <b>Replace logo</b> changes it and <b>Remove</b> takes it off your bills.</td></tr>
+<tr><td>Accent colour</td><td>None</td><td>The colour of lines on every printed document, including quotations, challans and credit notes.</td></tr>
+<tr><td>Font</td><td>Helvetica (default)</td><td>Helvetica, Times or Courier, on every printed document.</td></tr>
+<tr><td>Invoice terms, or Bill terms</td><td>Empty</td><td>Up to 500 letters, printed at the foot of the sales bill. Use it for your return policy or a thank-you line.</td></tr>
+</tbody></table></div>
+
+<h4 class="flow-title">POS &amp; billing: tills and cash shifts</h4>
+<p>A till is one billing counter: a computer, tablet or phone that takes money. See <a href="#mod-cash-shifts">Cash Shifts</a> for opening and closing one.</p>
+<ul class="feature-list">
+  <li><b>Require an open shift to bill</b> — off for shops, on for new cafés and bars. When on, nobody can bill until this device is a till with an open shift.</li>
+  <li><b>Till name and Register this device</b> — makes the device you are on a till, at the location you have selected. The browser remembers it. Clearing the browser's data, or using another browser, means choosing the till again.</li>
+  <li><b>Stop using here</b> — this device stops being a till. The till itself stays in the list.</li>
+  <li><b>Use on this device</b> — moves an existing till here, such as after replacing a computer.</li>
+  <li><b>Retire and Reactivate</b> — put a till out of use, or bring it back. Its past shifts stay. Close its shift before you retire it.</li>
+</ul>
+
+<h4 class="flow-title">Inventory</h4>
+<div class="table-scroll"><table>
+<thead><tr><th>Setting</th><th>Starts as</th><th>What it does</th></tr></thead>
+<tbody>
+<tr><td>Low-stock threshold</td><td>0</td><td>The level for products with no minimum stock of their own. Below it they count as running low. A product's own minimum always wins. 0 leaves those products out of low-stock alerts.</td></tr>
+<tr><td>Expiry warning (days before)</td><td>40</td><td>When a batch starts to show as expiring soon.</td></tr>
+<tr><td>Supplier lead time (days)</td><td>7</td><td>How long deliveries usually take. Used for reorder suggestions.</td></tr>
+<tr><td>Safety stock (days)</td><td>3</td><td>Extra days of stock to keep in hand. Used for reorder suggestions.</td></tr>
+<tr><td>Dead stock after (days unsold)</td><td>90</td><td>When an unsold product counts as dead stock.</td></tr>
+<tr><td>Allow bulk purchase/sell</td><td>Off. On for new cafés and bars whose plan has it.</td><td>Lets you buy or sell by box, carton or case as well as by piece. See <a href="#mod-products">Product Catalog</a>.</td></tr>
+</tbody></table></div>
+<p>Lead time, safety stock and dead stock need a plan with advanced reports. Bulk purchase/sell also depends on the plan. See <a href="#mod-reports">Reports &amp; Analytics</a> for where the figures appear.</p>
+
+<h4 class="flow-title">Cafés and bars</h4>
+<div class="table-scroll"><table>
+<thead><tr><th>Setting</th><th>Starts as</th><th>What it does</th></tr></thead>
+<tbody>
+<tr><td>Tables &amp; kitchen</td><td>Starter stations, no tables</td><td>Your tables, the kitchen's stations, and which items each station makes. Needs <span class="badge perm">tables.manage</span>. See <a href="#mod-open-bills">Open Bills &amp; Tables</a> and <a href="#mod-kitchen">Kitchen Board</a>.</td></tr>
+<tr><td>The business day starts at</td><td>00:00</td><td>Any time up to 11:59. Sales after midnight but before this time count towards the day before.</td></tr>
+<tr><td>Ask how many guests when a table is opened</td><td>Off</td><td>Asks for the number of guests, so you can see spend per guest.</td></tr>
+<tr><td>Happy hour last call (minutes before it ends)</td><td>10</td><td>0 to 120. The happy hour label on POS Billing turns amber and says "Last call". 0 switches it off. See <a href="#mod-offers">Offers &amp; Happy Hours</a>.</td></tr>
+<tr><td>Menu times</td><td>None</td><td>Hours and days when a category or item can be ordered, such as breakfast. An item's own time is used instead of its category's. Needs <span class="badge perm">menu.manage</span>.</td></tr>
+<tr><td>QR menu</td><td>Off</td><td>A menu guests open by scanning a code, with or without ordering. See <a href="#mod-qr-menu">QR Menu &amp; Table Ordering</a>.</td></tr>
+<tr><td>Alcohol rules</td><td>No last order time, no dry days</td><td>Bar and Cafe &amp; Bar only. The time alcohol stops, and days it can't be sold. See <a href="#mod-drinks">Drinks, Pegs &amp; Alcohol Rules</a>.</td></tr>
+</tbody></table></div>
+<p>Order types, packing charge, service charge and when guests pay are set for each outlet. See <a href="#mod-locations">Locations</a>.</p>
+
+<h4 class="flow-title">Staff</h4>
+<p>Everything here starts off. Switch on only what you use; each one adds its part to <a href="#mod-staff">Staff</a>. These save at once.</p>
+<div class="table-scroll"><table>
+<thead><tr><th>Setting</th><th>What it adds</th></tr></thead>
+<tbody>
+<tr><td>Leave and holidays</td><td>Leave balances, requests and paid holidays. The first time, you get Casual leave (12 days a year), Sick leave (6 days a year) and Unpaid leave (no limit). Change them under <b>Leave types</b>.</td></tr>
+<tr><td>Half a holiday worked pays only that half</td><td>Changes the pay for a half day worked on a paid holiday. Salaries already finalized don't change.</td></tr>
+<tr><td>Shifts and rota</td><td>Plan who works when, and see who is late. Being late never cuts pay by itself.</td></tr>
+<tr><td>Overtime</td><td>Pay for extra hours you approve. <b>Overtime pays</b> can be the same rate, 1.5 times or double. It starts at double.</td></tr>
+<tr><td>Staff phone page</td><td>Each person sees their payslips, shifts and leave on their phone, with their own PIN. See <a href="#mod-staff-page">The Staff Phone Page</a>.</td></tr>
+<tr><td>Clock in from their phone</td><td>Staff mark their own arrival from the phone page.</td></tr>
+<tr><td>Only near the shop</td><td>Clock-in from a phone works only within 200 metres of the shop. Set each shop's place under <b>Where your shop is</b>.</td></tr>
+<tr><td>Keep payslips open after someone leaves</td><td>People who left can still open their old payslips, and nothing else.</td></tr>
+<tr><td>Staff records</td><td>Address, emergency contact, ID, notes, and to-do lists for joining and leaving. Edit the lists under <b>Joining and leaving lists</b>.</td></tr>
+<tr><td>Piece work</td><td>Pay for each piece made, with a list of rates.</td></tr>
+<tr><td>Contract workers</td><td>Counts the workers a contractor sends each day, and what the bill should be.</td></tr>
+<tr><td>PF, ESI and tax</td><td>Takes PF, ESI, professional tax or TDS from pay and shows what you owe. You type the amounts. RetailFlow doesn't work them out or file them; check them with your accountant. You can't switch it off while an amount is still owed.</td></tr>
+</tbody></table></div>
+
+<h4 class="flow-title">My account</h4>
+<div class="table-scroll"><table>
+<thead><tr><th>Setting</th><th>Starts as</th><th>What it does</th></tr></thead>
+<tbody>
+<tr><td>Language</td><td>English</td><td>English or हिन्दी, on this device only. Menus, POS Billing and the online store are translated; other pages are not.</td></tr>
+<tr><td>Notifications on this phone</td><td>Off</td><td>Alerts for online orders and refund requests. Only shown on phones where it can work. See <a href="#mod-phone">RetailFlow on a Phone</a>.</td></tr>
+<tr><td>Show profit in POS billing</td><td>On</td><td>Shows you the profit on a sale as you bill. Only for people who can see profit. Turn it off if customers can see your screen.</td></tr>
+<tr><td>Sound alerts for new kitchen tickets</td><td>On</td><td>Cafés and bars. A short sound on the Kitchen board and overview when tickets come in or run late. This device only.</td></tr>
+<tr><td>Change password</td><td></td><td>Your own password. Your other devices are signed out.</td></tr>
+</tbody></table></div>
+
+<h4 class="flow-title">Settings kept on other pages</h4>
+<ul class="feature-list">
+  <li><b>Roles and permissions</b> — opened from Users. See <a href="#mod-users">Users &amp; Roles</a>.</li>
+  <li><b>Online store</b> — name, colours, delivery and which products show. See <a href="#mod-storefront">Online Store</a>.</li>
+  <li><b>Credit limit for a customer</b> — on the customer's own page. See <a href="#mod-customers">Customers</a>.</li>
+  <li><b>Theme and text size</b> — under your name in the sidebar.</li>
+</ul>

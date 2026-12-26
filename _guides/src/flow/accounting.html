@@ -1,0 +1,94 @@
+<h4 class="flow-title">Turning on double-entry accounting</h4>
+<div class="flow">
+  <div class="flow-meta"><span class="badge perm">Requires: accounting.manage</span> <span class="badge perm">and reports.inventory to see the card</span></div>
+  <ol>
+    <li>Open <b>Accounting</b>. The card says <b>Double-entry accounting isn't on yet</b>.</li>
+    <li>Choose a quiet time. With years of sales it can take up to a minute, and new bills wait until it is done.</li>
+    <li>Click <span class="btn">Opt in</span>. It starts at once, with no second question.</li>
+  </ol>
+  <p><b>System response:</b> “Opted into double-entry accounting”. The badge changes to <b>Double-entry mode</b>, the standard accounts appear and your history is brought in on its own dates.</p>
+</div>
+<div class="callout warn"><span class="callout-title">There is no way back on screen</span>Speak to your accountant first. After opting in, look through the last few months in Profit &amp; Loss and the Balance Sheet, and add manual entries for loans, equipment and bank money that RetailFlow never knew about.</div>
+
+<h4 class="flow-title">Adding an account</h4>
+<div class="flow">
+  <div class="flow-meta"><span class="badge perm">Requires: accounting.manage</span> <span class="pill">Double-entry mode</span></div>
+  <ol>
+    <li>On <b>Chart of Accounts</b>, click <span class="btn">+ New account</span>.</li>
+    <li>Enter an <span class="field-label">Account code</span> and <span class="field-label">Name</span>.</li>
+    <li>Choose the <span class="field-label">Type</span>: Asset, Liability, Equity, Income or Expense.</li>
+    <li>Click <span class="btn">Create</span>.</li>
+  </ol>
+  <p><b>Validation:</b> The code must not already be in use. The code and type can't be changed later, so check them.</p>
+  <p><b>System response:</b> “Account created”. You can use it in manual entries.</p>
+</div>
+
+<h4 class="flow-title">Renaming or deactivating an account</h4>
+<div class="flow">
+  <div class="flow-meta"><span class="badge perm">Requires: accounting.manage</span> <span class="pill">Double-entry mode</span></div>
+  <ol>
+    <li>Find the account and click <span class="btn">Edit</span>.</li>
+    <li>Change the <span class="field-label">Name</span>, or untick <b>Active</b>.</li>
+    <li>Click <span class="btn">Save</span>.</li>
+  </ol>
+  <p><b>Validation:</b> For a system account you see “This is a system account — name and status can't be changed.” Accounts can't be deleted.</p>
+  <p><b>System response:</b> “Account updated”. A deactivated account takes no new postings; its past entries stay.</p>
+</div>
+
+<h4 class="flow-title">Posting a journal entry</h4>
+<div class="flow">
+  <div class="flow-meta"><span class="badge perm">Requires: accounting.manage</span> <span class="pill">Double-entry mode</span></div>
+  <ol>
+    <li>On <b>Journal Entries</b>, click <span class="btn">+ New entry</span>.</li>
+    <li>Check the <span class="field-label">Date</span>, and add a <span class="field-label">Reference</span> and <span class="field-label">Narration</span> (a short explanation).</li>
+    <li>On each line choose the <span class="field-label">Account</span> and enter a <span class="field-label">Debit</span> or a <span class="field-label">Credit</span>, not both.</li>
+    <li>Click <b>+ Add line</b> for more lines. An entry needs at least two.</li>
+    <li>When the totals match, click <span class="btn">Post entry</span>.</li>
+  </ol>
+  <p><b>Validation:</b> “Must balance to post” shows until debits equal credits. A deactivated account is refused.</p>
+  <p><b>System response:</b> “Journal entry posted”. The entry counts in both statements and can't be edited.</p>
+</div>
+<div class="callout tip"><span class="callout-title">Example: a bank loan of ₹1,00,000</span>First add a Liability account called “Bank loan”. Then post Debit Cash &amp; Bank ₹1,00,000 and Credit Bank loan ₹1,00,000.</div>
+
+<h4 class="flow-title">Looking up a journal entry</h4>
+<div class="flow">
+  <div class="flow-meta"><span class="badge perm">Requires: accounting.view</span> <span class="pill">Double-entry mode</span></div>
+  <ol>
+    <li>On <b>Journal Entries</b>, set the dates. Only the latest 50 entries in the range are shown.</li>
+    <li>Search by reference or narration.</li>
+    <li>Click a row to see its lines.</li>
+  </ol>
+  <p><b>System response:</b> The <b>Journal entry</b> window shows each account with its debit or credit. It also says if the entry was voided or is itself a reversal.</p>
+</div>
+
+<h4 class="flow-title">Voiding a journal entry</h4>
+<div class="flow">
+  <div class="flow-meta"><span class="badge perm">Requires: accounting.manage</span> <span class="pill">Double-entry mode</span></div>
+  <ol>
+    <li>Click <span class="btn danger">Void</span> on a manual entry.</li>
+    <li>Read “A reversing entry will be posted to cancel it out.” and click <span class="btn danger">Void entry</span>.</li>
+    <li>If you still need the entry, post a correct one.</li>
+  </ol>
+  <p><b>Validation:</b> Only manual entries can be voided, and only once. A reversal can't be voided. To change an automatic entry, correct the sale, purchase, expense or salary it came from.</p>
+  <p><b>System response:</b> “Entry voided”. The reversal is dated today, so an old entry still shows in its own month.</p>
+</div>
+
+<h4 class="flow-title">Reading Profit &amp; Loss</h4>
+<div class="flow">
+  <div class="flow-meta"><span class="badge perm">Requires: accounting.view</span> <span class="badge perm">and reports.profit</span></div>
+  <ol>
+    <li>Click <b>Profit &amp; Loss</b>.</li>
+    <li>Choose Day, Range, Month or All time.</li>
+  </ol>
+  <p><b>System response:</b> You see Revenue, COGS, Gross profit, Expenses and Net profit, then <b>Expenses by category</b> as a chart and a table. Wasted food and stock gains or losses count as expenses.</p>
+</div>
+
+<h4 class="flow-title">Reading the Balance Sheet</h4>
+<div class="flow">
+  <div class="flow-meta"><span class="badge perm">Requires: accounting.view</span> <span class="badge perm">and reports.profit</span></div>
+  <ol>
+    <li>Click <b>Balance Sheet</b> and choose the <span class="field-label">As of</span> date.</li>
+    <li>In simple mode, the first visit shows <b>This balance sheet is estimated</b>. Read it and click <span class="btn">I understand, show me the figures</span>. This is asked once for the business.</li>
+  </ol>
+  <p><b>System response:</b> You see Total assets, Total liabilities and Equity, the check <b>Assets = Liabilities + Equity</b>, and each item. If you owe more than you own, it says “Liabilities exceed assets, so equity is negative.”</p>
+</div>

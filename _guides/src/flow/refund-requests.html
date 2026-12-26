@@ -1,0 +1,30 @@
+<h4 class="flow-title">Raising a request</h4>
+<div class="flow">
+  <div class="flow-meta"><span class="badge perm">Requires: sales.create</span></div>
+  <ol><li>Open the sale and press <span class="btn secondary">Request refund</span>. The steps are under <a href="#flow-sales">Sales flows</a>.</li></ol>
+  <p><b>System response:</b> The sale shows "Refund requested — pending approval".</p>
+</div>
+
+<h4 class="flow-title">Approving a request</h4>
+<div class="flow">
+  <div class="flow-meta"><span class="badge perm">Requires: refund_requests.manage</span></div>
+  <ol>
+    <li>Open <b>Refund Requests</b> and press <span class="btn">Approve</span> on the row.</li>
+    <li>Check the items asked for. "Refund everything remaining on this sale." means the whole bill. <b>Refund amount</b> is what will be paid back.</li>
+    <li>In a cafe or bar, check which menu items weren't made. The cashier's answers are filled in, and you can change them.</li>
+    <li>Choose the <b>Refund method</b>: the customer's credit balance or cash. A walk-in gets cash.</li>
+    <li>Press <span class="btn">Approve refund</span>, then confirm.</li>
+  </ol>
+  <p><b>Validation:</b> "You cannot approve or decline your own refund request". If someone decided it first, "This refund request has already been decided". If the refund window has ended, the refund is refused and the request stays waiting.</p>
+  <p><b>System response:</b> "Refund approved". The refund happens at once: stock returns, the money is recorded, and the cashier's reason is saved with it. It can't be undone.</p>
+</div>
+
+<h4 class="flow-title">Declining a request</h4>
+<div class="flow">
+  <div class="flow-meta"><span class="badge perm">Requires: refund_requests.manage</span></div>
+  <ol>
+    <li>Press <span class="btn secondary">Decline</span> on the row.</li>
+    <li>Confirm with <span class="btn danger">Decline request</span>.</li>
+  </ol>
+  <p><b>System response:</b> The request leaves the list and the sale stays as it was. The cashier can raise a new one, so tell them why you declined.</p>
+</div>

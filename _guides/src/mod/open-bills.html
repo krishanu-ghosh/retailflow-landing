@@ -1,0 +1,90 @@
+<p><b>What it is:</b> the screen for bills that guests pay at the end. You seat a party or start a tab, add items round by round, send them to the kitchen, print the bill and take payment. It is for Cafe, Bar and Cafe &amp; Bar businesses, and needs orders.take.</p>
+<p>An <b>open bill</b> isn't a sale yet. It becomes a sale, with an invoice, when it is paid. Each item keeps the price it had when it was ordered, even if the price or a happy hour changes later.</p>
+<h4 class="flow-title">Tables or no tables</h4>
+<p>Each location either uses tables or it doesn't. The <b>Table service</b> switch is in <b>Settings → Locations</b>.</p>
+<div class="table-scroll"><table><thead><tr><th></th><th>Table service on</th><th>Table service off</th></tr></thead><tbody>
+<tr><td>Dine-in</td><td>Must sit at a table and is paid from its open bill. The POS shows no Pay button for it.</td><td>Rung at the counter: pay now, or open a bill with a token number and an optional table or name</td></tr>
+<tr><td>Floor view of tables</td><td>Yes</td><td>No</td></tr>
+<tr><td>Takeaway</td><td>Pay now, or open a bill with a token number</td><td>Pay now, or open a bill with a token number</td></tr>
+<tr><td>Delivery</td><td>Pay now or open a bill</td><td>Pay now or open a bill</td></tr>
+</tbody></table></div>
+<p>Bars can also run a <b>tab</b>: a dine-in bill under a person's name, with no table.</p>
+<h4 class="flow-title">UI tour: the floor</h4>
+<ul class="feature-list">
+  <li><b>Area tabs</b> — <b>All tables</b>, then each area such as Garden or First floor.</li>
+  <li><b>Status buttons</b> — Filter by Free, Occupied, Bill printed or Paid, each with a count.</li>
+</ul>
+<div class="table-scroll"><table><thead><tr><th>Table colour</th><th>Status</th><th>Meaning</th></tr></thead><tbody>
+<tr><td>Green</td><td>Free</td><td>Nobody is seated</td></tr>
+<tr><td>Amber</td><td>Occupied</td><td>A party is seated. <b>Waiting to order</b> means nothing is on the bill yet</td></tr>
+<tr><td>Blue</td><td>Bill printed</td><td>Waiting to pay</td></tr>
+<tr><td>Violet</td><td>Paid</td><td>Paid, but the party still has the table</td></tr>
+</tbody></table></div>
+<ul class="feature-list">
+  <li><b>Table tile</b> — Guests and seats, how long they've been there (amber from 45 minutes, red from 90), the total, the waiter, and marks such as "2 ready", "1 guest order", "2 parties" or "🔔 Calling".</li>
+  <li><b>Quick buttons on a tile</b> — Print bill, Take payment or Clear table, depending on the status.</li>
+  <li><b>Guest requests</b> — Orders and calls sent from guests' phones. See <a href="#mod-qr-menu">QR menu</a>.</li>
+  <li><b>Bill cards</b> — Every open bill, with its age, total and type. Marks include "From before today", "3 to make", "2 ready", "Pickup waiting" and "Manager nudged". The age turns amber after 2 hours, and the card shows as late after 4.</li>
+  <li><b>Summary line</b> — How many bills are open and how much is unpaid.</li>
+  <li><b>On a phone</b> — The page has three views: <b>Tables</b>, <b>Bills</b> and <b>Requests</b>. Requests shows only when there are some.</li>
+</ul>
+<p>The page refreshes by itself about every 10 seconds, and an open bill every 5.</p>
+<h4 class="flow-title">UI tour: a bill</h4>
+<ul class="feature-list">
+  <li><b>Header</b> — Status, when it was opened and by whom, and the waiter.</li>
+  <li><b>Guests</b> — The party size. "Not set: tap to add" appears in amber when nobody has entered it.</li>
+  <li><b>Rounds</b> — Items grouped by when they were ordered. Each item shows its stage: Not sent, Sent, Queued, Preparing, Ready or Served, with the station and cook where known.</li>
+  <li><b>Voided items</b> — Folded away under "N voided", with the reasons.</li>
+  <li><b>Total so far</b> — Before packing charge, service charge, coupons and round-off. Those are added when the bill is paid.</li>
+  <li><b>Kitchen note</b> — One note for the whole bill, such as an allergy. It shows on every kitchen ticket of the bill. Add, change or clear it while the bill is open.</li>
+  <li><b>Buttons</b> — Add items, Print bill, Reopen, Take payment, Move to another table, Move items to another bill, Merge into another bill, Walk-out and Cancel bill. You only see the ones you may use. On a phone the next two steps are at the bottom and the rest are under <b>More actions</b>.</li>
+</ul>
+<h4 class="flow-title">Bill statuses</h4>
+<div class="table-scroll"><table><thead><tr><th>Status</th><th>What you can do</th></tr></thead><tbody>
+<tr><td>Open</td><td>Add, change and void items; print; take payment</td></tr>
+<tr><td>Bill printed</td><td>Take payment, print again or move table. To change items, reopen it first</td></tr>
+<tr><td>Paid</td><td>It is now a sale. The table may stay taken for a while</td></tr>
+<tr><td>Cancelled</td><td>Closed with no sale</td></tr>
+</tbody></table></div>
+<h4 class="flow-title">Micro-features</h4>
+<ul class="feature-list">
+  <li><b>Seat first, order later</b> — A party can be seated with an empty bill so everyone sees the table is taken.</li>
+  <li><b>Same again</b> — Repeats a whole round and sends it. Combos with choices are left out and must be added from the POS.</li>
+  <li><b>Table sharing</b> — If switched on for a location, a second party can sit at a busy table while the seats allow. It needs a guest count for every party and a seat count on the table. Each party has its own bill.</li>
+  <li><b>Table hold after payment</b> — If guests pay while food is still coming, the table stays taken until everything is served, and then for the clear-up time (20 minutes unless you change it). If all the food was served before payment, the table is free at once.</li>
+  <li><b>Two people on one bill</b> — If someone else has changed the bill, you're told, and it refreshes before you can act on it.</li>
+  <li><b>Printed bill</b> — A bill for the guest to check, not the tax invoice. The invoice comes with payment.</li>
+</ul>
+<h4 class="flow-title">Charges and food settings per location</h4>
+<p>These are in <b>Settings → Locations → Food settings</b>, on store locations only. You need both locations.manage and settings.manage.</p>
+<div class="table-scroll"><table><thead><tr><th>Setting</th><th>What it does</th><th>Starts as</th></tr></thead><tbody>
+<tr><td>Order types this outlet takes</td><td>For here, Takeaway, Delivery. At least one stays on</td><td>For here and Takeaway</td></tr>
+<tr><td>The POS starts on</td><td>The outlet's usual order type. If you offer Takeaway, the POS opens on Takeaway whatever you choose here</td><td>For here</td></tr>
+<tr><td>Packing charge</td><td>None, per order or per item. Added to takeaway, delivery and parcel items, before GST</td><td>None</td></tr>
+<tr><td>Service charge (%)</td><td>Dine-in only, shown as its own line</td><td>0 (off)</td></tr>
+<tr><td>When guests pay</td><td>Pay first, or pay after eating. It only decides which button is the main one, for delivery and for dine-in without tables</td><td>Pay first in a cafe; pay after eating in a bar or cafe &amp; bar</td></tr>
+<tr><td>Offers on liquor (bars)</td><td>Allowed; allowed but not shown to guests; or not allowed</td><td>Allowed</td></tr>
+<tr><td>Table sharing</td><td>See above</td><td>Off</td></tr>
+<tr><td>Free a paid table after (minutes)</td><td>Clear-up time, 0 to 240</td><td>20</td></tr>
+</tbody></table></div>
+<div class="callout warn"><span class="callout-title">Service charge must be optional</span>A guest can refuse it. On a sale rung at the POS, the cashier can click <b>remove</b> next to it. When an <b>open bill</b> is paid, use <b>Remove service charge</b> in the payment window. Check the rules with your adviser.</div>
+<h4 class="flow-title">Who can do what</h4>
+<div class="table-scroll"><table><thead><tr><th>Action</th><th>Permission</th><th>Starter roles that have it</th></tr></thead><tbody>
+<tr><td>Open bills, add items, print, serve, clear a table</td><td>orders.take</td><td>Waiter, Captain, Floor Manager, Barista, Bartender, Bar Manager</td></tr>
+<tr><td>Take payment</td><td>orders.settle</td><td>Cashier, Captain, Floor Manager, Barista, Bartender, Bar Manager</td></tr>
+<tr><td>Void or change a sent item, walk-out</td><td>orders.void_sent</td><td>Captain, Floor Manager</td></tr>
+<tr><td>Reopen a printed bill</td><td>orders.reopen</td><td>Floor Manager</td></tr>
+<tr><td>Merge bills</td><td>orders.merge</td><td>Captain, Floor Manager</td></tr>
+<tr><td>Give an item away</td><td>orders.comp</td><td>Captain, Floor Manager</td></tr>
+<tr><td>Set up tables</td><td>tables.manage</td><td>Owner and Manager only</td></tr>
+</tbody></table></div>
+<p>Owners and Managers have all of these. The Open bills page itself needs orders.take, so a Cashier who should settle tables there must also be set to work as a waiter, in <a href="#mod-users">Users</a>. To complete a payment, a person may also need to have a till registered and a shift open. See <a href="#mod-cash-shifts">Cash shifts</a>.</p>
+<h4 class="flow-title">What it doesn't do</h4>
+<ul class="feature-list">
+  <li><b>Reservations and waiting lists</b> — Not available.</li>
+  <li><b>Separate bills from one bill</b> — There is no "split by item" button. Move items to another bill, or split the payment evenly between guests.</li>
+  <li><b>Changing a bill's waiter</b> — There is no screen for it, even though the permission orders.reassign exists. The waiter is whoever opened the bill or accepted the guest's order.</li>
+  <li><b>Holding courses</b> — Items go to the kitchen when added. You can't hold mains until starters are done.</li>
+  <li><b>Working offline</b> — Bills need an internet connection.</li>
+</ul>
+<div class="callout note"><span class="callout-title">Finding it in Settings</span><b>Tables &amp; kitchen</b> and <b>Service hours</b> are in the Settings section named after your business: <b>Cafe</b>, <b>Bar</b> or <b>Cafe &amp; bar</b>.</div>

@@ -1,0 +1,111 @@
+<h4 class="flow-title">Finding a past sale</h4>
+<div class="flow">
+  <div class="flow-meta"><span class="badge perm">Requires: sales.view</span></div>
+  <ol>
+    <li>Open <b>Sales</b> and type the invoice number.</li>
+    <li>Or open the filters and set the status, date or location. Active filters show as chips; <span class="btn secondary">Clear</span> removes them.</li>
+    <li>To keep these filters, press <span class="btn secondary">+ Save view</span>, name it and press <span class="btn">Save</span>.</li>
+  </ol>
+  <p><b>System response:</b> The list shows 50 sales a page. A saved view appears as a chip; press ✕ on it to delete it.</p>
+</div>
+
+<h4 class="flow-title">Viewing a sale</h4>
+<div class="flow">
+  <div class="flow-meta"><span class="badge perm">Requires: sales.view</span></div>
+  <ol><li>Press <span class="btn secondary">Details</span>, or tap the row on a phone.</li></ol>
+  <p><b>System response:</b> The panel shows the items, totals, payments, warranty and activity. A balance reads "Paid in full" or "On credit".</p>
+</div>
+
+<h4 class="flow-title">Sending an invoice on WhatsApp</h4>
+<div class="flow">
+  <div class="flow-meta"><span class="badge perm">Requires: sales.view</span></div>
+  <ol>
+    <li>Press the WhatsApp button on the row. On a phone, open <b>⋯</b> and choose <b>Send on WhatsApp</b>.</li>
+    <li>Check the message in WhatsApp and send it yourself.</li>
+  </ol>
+  <p><b>System response:</b> The message goes from the WhatsApp account on your device. To remind a customer about dues, see <a href="#flow-customers">Customers</a>.</p>
+</div>
+
+<h4 class="flow-title">Printing an invoice again</h4>
+<div class="flow">
+  <div class="flow-meta"><span class="badge perm">Requires: sales.view</span></div>
+  <ol><li>Open the sale and press <span class="btn secondary">Print invoice</span>. For a bar bill in two parts, print the other one under <b>Same bill</b>.</li></ol>
+  <p><b>System response:</b> The invoice PDF opens, ready to print or save.</p>
+</div>
+
+<h4 class="flow-title">Collecting a payment on an invoice</h4>
+<div class="flow">
+  <div class="flow-meta"><span class="badge perm">Requires: sales.create</span></div>
+  <ol>
+    <li>Open the sale and press <span class="btn">Record payment</span>. It shows when a saved customer still owes money on it.</li>
+    <li>The amount is filled with the balance due. Lower it for a part payment.</li>
+    <li>Choose the method, or <b>Existing account credit</b> to use credit the customer holds. For UPI you can show a QR.</li>
+    <li>Add notes if you like, and press <span class="btn">Record</span>.</li>
+  </ol>
+  <p><b>Validation:</b> "Can't be more than the ₹X due on this invoice".</p>
+  <p><b>System response:</b> "Payment recorded". The balance and the customer's statement update. To collect against several invoices at once, use <a href="#flow-customers">Customers</a>.</p>
+</div>
+
+<h4 class="flow-title">Voiding a sale</h4>
+<div class="flow">
+  <div class="flow-meta"><span class="badge perm">Requires: sales.cancel</span></div>
+  <ol>
+    <li>Open the sale and press <span class="btn danger">Void</span>.</li>
+    <li>For menu items, answer <b>Was it prepared?</b> for each. Tick it if the food was made: its ingredients are then recorded as wastage. Leave it if not, and they go back to stock.</li>
+    <li>If a saved customer paid, choose <b>Pay cash from register</b> or <b>Add to customer's credit balance</b>. For a walk-in, hand the cash back.</li>
+    <li>Pick a reason: Wrong item, Customer request, Wrong price or quantity, Duplicate bill, System error or Other. Other needs a description; for the rest a comment is optional.</li>
+    <li>Press <span class="btn danger">Void sale</span>.</li>
+  </ol>
+  <p><b>Validation:</b> Only an <b>Active</b> sale can be voided. After the time limit the button is disabled and reads "Void window has expired".</p>
+  <p><b>System response:</b> Stock returns, the money goes back the way you chose, and the reason is saved in the sale's activity. This can't be undone.</p>
+</div>
+
+<h4 class="flow-title">Refunding some or all of a sale</h4>
+<div class="flow">
+  <div class="flow-meta"><span class="badge perm">Requires: sales.refund</span></div>
+  <ol>
+    <li>Open the sale and press <span class="btn danger">Refund</span>, or <span class="btn danger">Refund more</span> if part was refunded before.</li>
+    <li>Under <b>Items to refund</b>, set the quantity coming back on each line. Every line starts at everything left, so set the others to 0.</li>
+    <li>For menu items that weren't made, tick <b>Not prepared: return ingredients to stock</b>. Unticked, they count as wastage.</li>
+    <li>Check <b>Estimated refund amount</b> and choose the <b>Refund method</b>.</li>
+    <li>Pick a reason: Customer request, Damaged or defective, Wrong item, Wrong price or quantity, System error or Other.</li>
+    <li>Press <span class="btn danger">Confirm refund</span> or <span class="btn danger">Confirm partial refund</span>, then confirm again.</li>
+  </ol>
+  <p><b>Validation:</b> "Only N left to refund", "Set a quantity on at least one item", "Pick a reason" or "Describe the reason". After the time limit the button is disabled and reads "Refund window has expired".</p>
+  <p><b>System response:</b> "Sale refunded" or "Sale partially refunded". Items go back into the batches they came from, <b>even if they are damaged</b>, so write off damaged pieces afterwards from <a href="#flow-batches">Batches &amp; Inventory</a>. If the bill had a coupon or points, the refund is what the customer actually paid for the items.</p>
+</div>
+<div class="callout note"><span class="callout-title">Refunding a UPI or card sale</span>The app doesn't send money back to a card or UPI. <b>Pay cash from register</b> records cash leaving the till, whatever way the customer first paid.</div>
+
+<h4 class="flow-title">Asking for a refund (cashiers)</h4>
+<div class="flow">
+  <div class="flow-meta"><span class="badge perm">Requires: sales.create</span></div>
+  <ol>
+    <li>Open the sale and press <span class="btn secondary">Request refund</span>. You see this if you can't refund yourself.</li>
+    <li>Set the items and quantities, and say why.</li>
+    <li>Press <span class="btn">Send request</span>.</li>
+  </ol>
+  <p><b>Validation:</b> A sale can have only one waiting request: "This sale already has a pending refund request". The refund time limit applies.</p>
+  <p><b>System response:</b> "Refund request sent for approval". Nothing changes on the sale until someone approves it in <a href="#flow-refund-requests">Refund Requests</a>. Don't pay the customer before then.</p>
+</div>
+
+<h4 class="flow-title">Giving an item away after the bill was paid (cafes and bars)</h4>
+<div class="flow">
+  <div class="flow-meta"><span class="badge perm">Requires: orders.comp</span></div>
+  <ol>
+    <li>Open the sale and choose <b>Comp</b> on the item.</li>
+    <li>Pick a reason, and the staff member for a staff meal. Then press <span class="btn">Comp line</span>.</li>
+  </ol>
+  <p><b>System response:</b> The money for that line comes back like a refund. The ingredients stay used, and the item counts as a comp in reports.</p>
+</div>
+
+<h4 class="flow-title">Noting TCS on an invoice</h4>
+<div class="flow">
+  <div class="flow-meta"><span class="badge perm">Requires: sales.create</span></div>
+  <ol>
+    <li>Open the sale and press <span class="btn secondary">Set TCS</span> (<span class="btn secondary">Edit</span> if it is already set).</li>
+    <li>Tick <span class="field-label">TCS applicable on this invoice</span>, and fill in the section, <span class="field-label">Rate %</span> and <span class="field-label">Amount (₹)</span>.</li>
+    <li>Save.</li>
+  </ol>
+  <p><b>Validation:</b> "Enter the TCS amount" if it is ticked with no amount.</p>
+  <p><b>System response:</b> The note shows on the sale. The invoice total and what the customer owes don't change.</p>
+</div>

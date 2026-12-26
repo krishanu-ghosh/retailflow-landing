@@ -1,0 +1,22 @@
+<p><b>Module overview.</b> A stock transfer moves goods from one of your locations to another, for example from a warehouse to a shop. Stock leaves the source when you dispatch, and reaches the destination when they receive.</p>
+<p><b>UI tour.</b> <b>Stock Transfers</b> is in the sidebar only when your business has more than one location. The list has search by number or location, filters for status and date, and shows Source, Destination, Date and Status. Open a transfer with <span class="btn secondary">Details</span>.</p>
+<div class="table-scroll">
+<table>
+  <thead><tr><th>Status</th><th>What it means</th><th>What you can do</th></tr></thead>
+  <tbody>
+    <tr><td>Draft</td><td>Written down only. No stock has moved or been reserved, so the goods can still be sold.</td><td>Dispatch, Cancel</td></tr>
+    <tr><td>Dispatched</td><td>On the way. The stock has left the source and isn't at the destination yet.</td><td>Receive, Force cancel</td></tr>
+    <tr><td>Received</td><td>The full quantity is in stock at the destination.</td><td>Nothing more</td></tr>
+    <tr><td>Cancelled</td><td>Called off.</td><td>Nothing more</td></tr>
+  </tbody>
+</table>
+</div>
+<p><b>Micro-features:</b></p>
+<ul class="feature-list">
+  <li><b>Batch by batch</b> — you choose which batch to send, so cost and expiry travel with the goods.</li>
+  <li><b>New batch on arrival</b> — the destination gets a TRF- batch with the same cost, selling price, barcode and expiry.</li>
+  <li><b>Late warning</b> — a transfer not received for 48 hours shows "Dispatched 48h+ ago".</li>
+  <li><b>Export CSV</b> — tick transfers to download them as a list.</li>
+</ul>
+<div class="callout warn"><span class="callout-title">What a transfer can't do</span>Receiving always takes in the full quantity: there is no box for goods that arrived short. A draft can't be edited, and there is no transfer PDF to print. For a printed document to go with goods, shops can use a <a href="#mod-challans">delivery challan</a>.</div>
+<p>By default, cashiers can view and create transfers, managers can also dispatch, receive and cancel, and only the owner can force-cancel. Someone limited to certain locations can dispatch only from, and receive only at, their own.</p>

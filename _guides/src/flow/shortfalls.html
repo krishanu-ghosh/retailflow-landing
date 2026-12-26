@@ -1,0 +1,55 @@
+<h4 class="flow-title">Finding out why an ingredient is short</h4>
+<div class="flow">
+  <div class="flow-meta"><span class="badge perm">Requires: inventory.view</span></div>
+  <ol>
+    <li>Go to <b>Ingredient shortfalls</b>. It opens on <b>Open</b>.</li>
+    <li>Pick the ingredient under <b>Filter by ingredient…</b>, or an age button.</li>
+    <li>Look at the <b>Sale</b> column to see which sales used it.</li>
+    <li>Check whether a delivery hasn't been entered, or a recipe quantity is wrong.</li>
+  </ol>
+</div>
+
+<h4 class="flow-title">Clearing shortfalls by receiving a delivery</h4>
+<div class="flow">
+  <div class="flow-meta"><span class="badge perm">Requires: purchases.update</span></div>
+  <ol>
+    <li>Receive the purchase at the same location. See <a href="#flow-purchases">Purchase flows</a>.</li>
+  </ol>
+  <p><b>System response:</b> Shortfalls of those ingredients are settled by themselves, and only what is left is added to your stock.</p>
+</div>
+
+<h4 class="flow-title">Settling shortfalls from stock you have</h4>
+<div class="flow">
+  <div class="flow-meta"><span class="badge perm">Requires: inventory.adjust</span></div>
+  <ol>
+    <li>Tick the shortfalls. Only open ones can be ticked.</li>
+    <li>Click <span class="btn">Settle now</span>.</li>
+  </ol>
+  <p><b>Validation:</b> If there is nothing to use: <i>"Nothing settled: not enough stock on record, or already closed"</i>.</p>
+  <p><b>System response:</b> Stock on record at that location is used, and the shortfalls show Settled or Part settled.</p>
+</div>
+
+<h4 class="flow-title">Writing shortfalls off</h4>
+<div class="flow">
+  <div class="flow-meta"><span class="badge perm">Requires: inventory.adjust</span></div>
+  <ol>
+    <li>Tick the shortfalls and click <span class="btn danger">Write off</span>.</li>
+    <li>Enter a reason and click <span class="btn danger">Write off</span> again.</li>
+  </ol>
+  <p><b>Validation:</b> A reason is needed, up to 500 characters.</p>
+  <p><b>System response:</b> They close without touching stock. Use this when your stock count is already right.</p>
+</div>
+
+<h4 class="flow-title">Recording wastage</h4>
+<div class="flow">
+  <div class="flow-meta"><span class="badge perm">Requires: inventory.adjust</span></div>
+  <ol>
+    <li>On <b>Ingredient shortfalls</b>, click <span class="btn secondary">Record wastage</span>.</li>
+    <li>Search for the <span class="field-label">Item</span>. It can be an ingredient or a menu item.</li>
+    <li>Enter the <span class="field-label">Quantity</span>, and choose <b>Dropped, spilled or spoiled</b> or <b>Expired</b>.</li>
+    <li>Add <span class="field-label">Notes (optional)</span> and save.</li>
+  </ol>
+  <p><b>Validation:</b> Notes can be up to 500 characters.</p>
+  <p><b>System response:</b> <i>"Wastage recorded: 2 L Milk"</i>. For a menu item, its whole recipe is used up. If there wasn't enough stock on record, that makes a shortfall too.</p>
+  <p>Food spoiled during an order is recorded for you: remaking an item in the kitchen, voiding a prepared item or a walk-out all count as wastage.</p>
+</div>

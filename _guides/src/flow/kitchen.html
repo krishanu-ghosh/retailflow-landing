@@ -1,0 +1,147 @@
+<h4 class="flow-title">Adding or editing a station</h4>
+<div class="flow">
+  <div class="flow-meta"><span class="badge perm">Requires: tables.manage</span></div>
+  <ol>
+    <li>Go to <b>Settings → Tables &amp; kitchen</b>, card <b>Stations</b>.</li>
+    <li>Click <span class="btn secondary">Add station</span>, or click a station to change it.</li>
+    <li>Enter the <span class="field-label">Name</span>, <span class="field-label">Target minutes (optional)</span> (1 to 600) and <span class="field-label">Pickup alert after (min)</span> (1 to 120).</li>
+    <li>Tick <b>Default station (gets every menu item with no rule)</b> if it should catch everything else.</li>
+    <li>To close a station, turn off <b>In use</b>.</li>
+    <li>Save.</li>
+  </ol>
+  <p><b>Validation:</b> Names can be up to 40 characters and must differ at a location. The default can't be turned off: <i>"Every location needs a default station. Make another station the default first"</i>.</p>
+  <p><b>System response:</b> <i>"Station saved"</i>.</p>
+</div>
+
+<h4 class="flow-title">Choosing where items are made</h4>
+<div class="flow">
+  <div class="flow-meta"><span class="badge perm">Requires: tables.manage</span></div>
+  <ol>
+    <li>In <b>Settings → Tables &amp; kitchen</b>, go to <b>Where items are made</b>.</li>
+    <li>Under <b>By category</b>, pick a station for each category, or <b>No ticket (handed over)</b>.</li>
+    <li>For a single item that differs, find it under <b>Exceptions</b> and pick its station.</li>
+    <li>Click <span class="btn">Save routing</span>.</li>
+  </ol>
+  <p><b>System response:</b> <i>"Routing saved"</i>. New orders follow it; tickets already sent stay where they are. You can also set one item's station from its form. See <a href="#flow-menu">Menu flows</a>.</p>
+</div>
+
+<h4 class="flow-title">Putting staff on a station</h4>
+<div class="flow">
+  <div class="flow-meta"><span class="badge perm">Requires: tables.manage and kot.assign_staff</span></div>
+  <ol>
+    <li>In <b>Settings → Tables &amp; kitchen</b>, click <span class="btn secondary">Staff</span> on the station.</li>
+    <li>For each person choose <b>Works here</b>, <b>Oversees</b> or <b>Picks up (ready only)</b>.</li>
+    <li>Save.</li>
+  </ol>
+  <p><b>System response:</b> <i>"Staff saved"</i>. Their Kitchen board shows this station's tickets. People created with a starter role such as Cook or Bartender are put on the matching station for you.</p>
+</div>
+
+<h4 class="flow-title">Setting up a kitchen screen</h4>
+<div class="flow">
+  <div class="flow-meta"><span class="badge perm">Requires: kot.view</span></div>
+  <ol>
+    <li>Sign in on the device and open <b>Kitchen board</b>.</li>
+    <li>Tap <b>Tap to turn on sound for new tickets</b>.</li>
+    <li>Pick the station's tab.</li>
+    <li>In the device's own settings, set the screen timeout to Never.</li>
+  </ol>
+  <p><b>System response:</b> The board stays open and new tickets appear by themselves.</p>
+</div>
+
+<h4 class="flow-title">Making an order</h4>
+<div class="flow">
+  <div class="flow-meta"><span class="badge perm">Requires: kot.update</span></div>
+  <ol>
+    <li>Tap <span class="btn secondary">Start</span> on an item. If you tapped by mistake, tap <span class="btn secondary">Undo</span> within 2 minutes.</li>
+    <li>Tap <span class="btn secondary">Mark ready</span> when it's done, or <span class="btn">All ready</span> for the whole ticket.</li>
+    <li>When the waiter or guest takes it, tap <span class="btn secondary">Collected</span>. You can undo that from the message within 2 minutes.</li>
+  </ol>
+  <p><b>Validation:</b> You can only work tickets at your stations: <i>"You are not assigned to this station"</i>.</p>
+  <p><b>System response:</b> Waiters see each stage on the bill. <b>Start</b> takes the ingredients out of stock.</p>
+</div>
+
+<h4 class="flow-title">Remaking an item</h4>
+<div class="flow">
+  <div class="flow-meta"><span class="badge perm">Requires: kot.update</span></div>
+  <ol>
+    <li>Tap <span class="btn secondary">Remake</span> on the item.</li>
+    <li>Choose Burnt, Dropped, Wrong order, Too cold, Guest sent back or Spilled, or type another reason.</li>
+  </ol>
+  <p><b>System response:</b> The first one is recorded as wastage, and a new one joins the queue at no charge to the guest.</p>
+</div>
+
+<h4 class="flow-title">Clearing paid tickets</h4>
+<div class="flow">
+  <div class="flow-meta"><span class="badge perm">Requires: kot.oversee</span></div>
+  <ol>
+    <li>On the board, tap <span class="btn secondary">Clear</span> on a ticket marked <b>Paid</b>, or <span class="btn secondary">Clear all paid (N)</span> for all of them.</li>
+  </ol>
+  <p><b>Validation:</b> Tickets on an unpaid bill can't be cleared: <i>"This bill is still open. Void its items from the bill instead"</i>.</p>
+  <p><b>System response:</b> The tickets leave the board. Nothing is charged or refunded.</p>
+</div>
+
+<h4 class="flow-title">Assigning a cook</h4>
+<div class="flow">
+  <div class="flow-meta"><span class="badge perm">Requires: kot.oversee and kot.update</span></div>
+  <ol>
+    <li>On <b>Kitchen overview</b>, click <span class="btn secondary">Assign</span>, or <span class="btn secondary">Start &amp; assign</span> on a pending item.</li>
+    <li>Pick a person. The list shows who is working at the station, who is on shift and how many items each is making.</li>
+  </ol>
+  <p><b>System response:</b> The cook's name shows on the ticket, the bill and the Live outlet view. Use <b>Clear assignment</b> to take it off.</p>
+</div>
+
+<h4 class="flow-title">Moving an item to another station</h4>
+<div class="flow">
+  <div class="flow-meta"><span class="badge perm">Requires: kot.oversee</span></div>
+  <ol>
+    <li>On <b>Kitchen overview</b>, click <span class="btn secondary">Move</span> on a pending item and pick the station.</li>
+  </ol>
+  <p><b>Validation:</b> Only items not started yet can be moved, and you must work at or oversee both stations.</p>
+  <p><b>System response:</b> A new ticket appears at the other station.</p>
+</div>
+
+<h4 class="flow-title">Marking food served from the overview</h4>
+<div class="flow">
+  <div class="flow-meta"><span class="badge perm">Requires: kot.oversee</span></div>
+  <ol>
+    <li>In <b>Ready for pickup</b>, click <span class="btn secondary">Served</span>.</li>
+  </ol>
+  <p><b>System response:</b> The item leaves the list and shows as Served on the bill.</p>
+</div>
+
+<h4 class="flow-title">Nudging a waiter</h4>
+<div class="flow">
+  <div class="flow-meta"><span class="badge perm">Requires: kot.oversee</span></div>
+  <ol>
+    <li>On food waiting for pickup, click <span class="btn secondary">Nudge</span>.</li>
+  </ol>
+  <p><b>System response:</b> The bill shows <b>Manager nudged</b> on Open bills for 10 minutes. It is a mark on the screen, not a phone notification.</p>
+</div>
+
+<h4 class="flow-title">Showing token numbers to guests</h4>
+<div class="flow">
+  <div class="flow-meta"><span class="badge perm">Requires: kot.view or kot.oversee</span></div>
+  <ol>
+    <li>On <b>Kitchen board</b>, open <span class="btn secondary">Guest token screen</span>.</li>
+    <li>Click <span class="btn secondary">Full screen</span> and <span class="btn secondary">Turn on chime</span>.</li>
+    <li>To use a TV that isn't signed in, copy the link under <b>Public link for the guest screen</b> and open it there. Tap once on the TV to start it.</li>
+  </ol>
+  <p><b>System response:</b> Numbers move from Preparing to Ready to collect as the kitchen works. In a demo business the public link doesn't open.</p>
+</div>
+
+<h4 class="flow-title">Replacing the public token link</h4>
+<div class="flow">
+  <div class="flow-meta"><span class="badge perm">Requires: tables.manage</span></div>
+  <ol>
+    <li>On the token screen page, click <span class="btn secondary">New link</span>.</li>
+  </ol>
+  <p><b>System response:</b> <i>"New link made. Open it on the token screen."</i> The old link stops at once and says "This link has expired".</p>
+</div>
+
+<h4 class="flow-title">Turning ticket sounds off</h4>
+<div class="flow">
+  <ol>
+    <li>Go to <b>Settings → My account</b> and turn off <b>Sound alerts for new kitchen tickets</b>.</li>
+  </ol>
+  <p><b>System response:</b> Only this device and this user are affected.</p>
+</div>

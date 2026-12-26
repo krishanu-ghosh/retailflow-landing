@@ -1,0 +1,158 @@
+<h4 class="flow-title">Choosing a period and location</h4>
+<div class="flow">
+  <div class="flow-meta"><span class="badge perm">Requires: reports.sales</span></div>
+  <ol>
+    <li>Open <b>Reports</b> and choose a tab. On a phone, tap a report in the list.</li>
+    <li>Choose the period: <b>Day</b>, <b>Range</b>, <b>Month</b> or <b>All time</b>. Each tab offers only the ones that suit it.</li>
+    <li>If you have several locations, choose one or keep them all.</li>
+  </ol>
+  <p><b>Validation:</b> “To” can't be before “From”. The month picker stops at the current month. Days run on India time.</p>
+  <p><b>System response:</b> The figures update at once. <b>All time</b> covers your whole history up to today.</p>
+</div>
+
+<h4 class="flow-title">Seeing how the business is doing</h4>
+<div class="flow">
+  <div class="flow-meta"><span class="badge perm">Requires: reports.sales</span> <span class="badge perm">Profit cards: reports.profit</span></div>
+  <ol>
+    <li>Open <b>Overview</b> and pick a month, or All time.</li>
+    <li>Read <b>Revenue</b>, <b>Orders</b>, <b>Avg order value</b> and <b>Growth</b>.</li>
+    <li>Switch the category chart between <b>Bar</b> and <b>Pie</b>.</li>
+    <li>Click <span class="btn">Export CSV</span> to save it.</li>
+  </ol>
+  <p><b>System response:</b> With reports.profit you also see Gross profit, Expenses, Net profit and Margin.</p>
+</div>
+
+<h4 class="flow-title">Deciding what to buy and what to clear</h4>
+<div class="flow">
+  <div class="flow-meta"><span class="badge perm">Requires: reports.inventory</span></div>
+  <ol>
+    <li>Open <b>Inventory</b>.</li>
+    <li>Use <b>Low stock</b> and <b>Reorder suggestions</b> to plan your next purchase. <b>Order qty</b> is the suggested quantity.</li>
+    <li>Use <b>Dead stock</b> and <b>Expiring &amp; expired batches</b> to decide what to discount, return or write off.</li>
+    <li>Click <span class="btn">CSV</span> on any list to download it.</li>
+  </ol>
+  <p><b>System response:</b> The lists show stock as it is now. A sudden rise in demand is not foreseen, because suggestions use the last 30 days' sales.</p>
+</div>
+
+<h4 class="flow-title">Finding your best customers and products</h4>
+<div class="flow">
+  <div class="flow-meta"><span class="badge perm">Requires: reports.sales</span></div>
+  <ol>
+    <li>Open <b>Rankings</b> and choose a month, or All time.</li>
+    <li>Read the lists, and click <span class="btn">CSV</span> to save one.</li>
+  </ol>
+  <p><b>System response:</b> Top suppliers and Fast-moving products show only with reports.inventory. Walk-in sales with no customer are not in Top customers.</p>
+</div>
+
+<h4 class="flow-title">Checking what sold</h4>
+<div class="flow">
+  <div class="flow-meta"><span class="badge perm">Requires: reports.sales</span></div>
+  <ol>
+    <li>Open <b>Sales</b>. <b>Products sold by day</b> starts on today.</li>
+    <li>Choose another day, or a range.</li>
+    <li>Click <span class="btn">Export CSV</span> if you need the list.</li>
+  </ol>
+  <p><b>System response:</b> There is one row for each product, with quantity and revenue for the whole period, highest quantity first. A range is not split by day; to compare days, open them one at a time.</p>
+</div>
+
+<h4 class="flow-title">Checking what was delivered</h4>
+<div class="flow">
+  <div class="flow-meta"><span class="badge perm">Requires: reports.sales</span> <span class="badge perm">and purchases.view</span></div>
+  <ol>
+    <li>Open <b>Purchase</b> and choose a day, a range or All time.</li>
+    <li>Read quantity delivered, number of deliveries, last delivery date and price paid.</li>
+  </ol>
+  <p><b>System response:</b> Only goods that have arrived are counted. If there are none, you see “No deliveries in this range”.</p>
+</div>
+
+<h4 class="flow-title">Checking profit and what is owed</h4>
+<div class="flow">
+  <div class="flow-meta"><span class="badge perm">Requires: reports.sales</span> <span class="badge perm">and reports.profit</span></div>
+  <ol>
+    <li>Open <b>Financial</b> and choose the period.</li>
+    <li>Read from Revenue down to <b>Net profit</b>.</li>
+    <li>If the period includes today, also check <b>Cash position</b>, <b>Outstanding receivable</b> and <b>Outstanding payable</b>.</li>
+  </ol>
+  <p><b>System response:</b> For a past period the last three are hidden, because they exist only for now. They cover the whole business even if you choose one location. Cash position is the <a href="#mod-cashbook">Cashbook</a> balance. It is neither your bank balance nor the exact cash in the drawer.</p>
+</div>
+
+<h4 class="flow-title">Preparing GST figures for your accountant</h4>
+<div class="flow">
+  <div class="flow-meta"><span class="badge perm">Requires: reports.sales</span> <span class="badge perm">and reports.profit</span></div>
+  <ol>
+    <li>Open <b>Tax</b> and set a <b>Range</b> for the month or quarter you are filing.</li>
+    <li>If a warning says some items have no HSN code, add the code on those <a href="#mod-products">products</a> and check again.</li>
+    <li>Click <span class="btn">Export CSV</span>. The file has every section on the page.</li>
+    <li>Send it to your accountant with your GST bills for expenses, which are not included.</li>
+  </ol>
+  <p><b>System response:</b> If you have locations with different GSTINs, choose one location at a time so the figures don't mix. TDS and TCS always cover the whole business.</p>
+</div>
+
+<h4 class="flow-title">Following up on dues with a reminder</h4>
+<div class="flow">
+  <div class="flow-meta"><span class="badge perm">Requires: reports.sales, sales.view</span> <span class="badge perm">Remind: customers.manage</span></div>
+  <ol>
+    <li>Open <b>Aging</b> and look at <b>Receivables (customers)</b>. Start with the <b>90+ days</b> column.</li>
+    <li>Click <span class="btn">Remind</span> beside a customer. On a phone, open the row's menu and tap <b>Remind about ₹… on WhatsApp</b>.</li>
+    <li>WhatsApp opens with the message ready. Check it and send it yourself.</li>
+    <li>To see the bills behind a balance, click the row. The party's statement opens.</li>
+  </ol>
+  <p><b>Validation:</b> Remind shows only if the customer owes money and has a phone number of at least 10 digits.</p>
+  <p><b>System response:</b> The message states the full balance on the customer's account. If you saved a UPI ID, it adds the UPI ID and a payment page link. The list then shows “Reminded today”. That records your click; the app can't know whether you sent the message. More in <a href="#flow-customers">Customer flows</a>.</p>
+</div>
+
+<h4 class="flow-title">Reading a food &amp; drink report</h4>
+<div class="flow">
+  <div class="flow-meta"><span class="badge perm">Requires: reports.sales</span> <span class="badge perm">Some also need reports.profit or reports.inventory</span> <span class="pill">Café, Bar, Café &amp; Bar</span></div>
+  <ol>
+    <li>Open <b>Food &amp; drink</b> and choose a report from the list. On a phone, use the drop-down.</li>
+    <li>Choose the period. For <b>Custom range</b>, set both dates.</li>
+    <li>Click a column heading to sort.</li>
+    <li>Click <span class="btn">Download CSV</span> to save the table.</li>
+  </ol>
+  <p><b>Validation:</b> A report can cover at most 366 days.</p>
+  <p><b>System response:</b> Reports you have no permission for are not listed. Variance stays empty until you complete a stock count that includes recipe ingredients.</p>
+</div>
+
+<h4 class="flow-title">Checking labour cost</h4>
+<div class="flow">
+  <div class="flow-meta"><span class="badge perm">Requires: reports.sales, staff.payroll, staff.manage</span></div>
+  <ol>
+    <li>Open <b>Labour</b>. It shows only if piece work or contract workers are on in <a href="#mod-staff">Staff</a> settings.</li>
+    <li>Choose a month or a range of up to 400 days.</li>
+    <li>Compare <b>For each one</b>, the labour cost per piece, between production runs.</li>
+  </ol>
+  <p><b>System response:</b> Cards show the cost <b>On production runs</b>, <b>Other piece work</b> and <b>Contract workers</b>. This is for your own costing and does not change stock value or profit. Piece work reaches profit when it is paid as salary, and a contractor's bill when you add it to Expenses.</p>
+</div>
+
+<h4 class="flow-title">Downloading a CSV or Excel file</h4>
+<div class="flow">
+  <div class="flow-meta"><span class="badge perm">Requires: reports.sales, reports.inventory</span> <span class="badge perm">Some files: reports.profit</span></div>
+  <ol>
+    <li>Open <b>Exports</b> and choose the period and location.</li>
+    <li>Click <span class="btn">CSV</span> or <span class="btn">Excel</span> beside the report.</li>
+    <li>Wait for the button to stop saying “Downloading…”. One file downloads at a time.</li>
+  </ol>
+  <p><b>System response:</b> The file is saved and a message says the report was exported. Stock files ignore the period and show the position now. Demo accounts can export only a limited range of dates.</p>
+</div>
+
+<h4 class="flow-title">Sending vouchers to Tally</h4>
+<div class="flow">
+  <div class="flow-meta"><span class="badge perm">Requires: reports.sales, reports.inventory</span> <span class="badge perm">and reports.profit</span></div>
+  <ol>
+    <li>In Tally, create the ledgers, stock items and units first, with exactly the same names as in RetailFlow (see the table below).</li>
+    <li>In <b>Exports</b>, choose the period. If your locations have different GSTINs, choose one location.</li>
+    <li>Click <span class="btn">Export to Tally</span>.</li>
+    <li>In Tally, go to <b>Gateway of Tally → Import Data</b> and choose the file.</li>
+  </ol>
+  <p><b>System response:</b> “Tally export downloaded”. The file has one voucher for each sale and one for each delivery from a supplier. It creates vouchers only: no ledgers, payments or expenses. Take a Tally backup and try a single day first. Don't import the same period twice.</p>
+</div>
+<div class="table-scroll"><table>
+  <thead><tr><th>For</th><th>Ledgers the file uses</th></tr></thead>
+  <tbody>
+    <tr><td>Parties</td><td>Each customer's and supplier's name. Sales with no saved customer use <b>Cash Sales</b>.</td></tr>
+    <tr><td>Sales</td><td>One for each GST rate, such as <b>Sales 18%</b>, with <b>CGST Output</b>, <b>SGST Output</b> and <b>IGST Output</b>.</td></tr>
+    <tr><td>Purchases</td><td>One for each GST rate, such as <b>Purchase 18%</b>, with <b>CGST Input</b>, <b>SGST Input</b> and <b>IGST Input</b>.</td></tr>
+    <tr><td>Liquor (bars)</td><td>One for each VAT rate, such as <b>Liquor Sales 20% VAT</b>, with <b>VAT Output</b>.</td></tr>
+  </tbody>
+</table></div>

@@ -1,0 +1,299 @@
+<h4 class="flow-title">Turning on table service for a location</h4>
+<div class="flow">
+  <div class="flow-meta"><span class="badge perm">Requires: locations.manage</span></div>
+  <ol>
+    <li>Go to <b>Settings → Locations</b> and click <span class="btn secondary">Edit</span> on the location.</li>
+    <li>Switch on <b>Table service (stores only)</b> and save.</li>
+    <li>Add your tables (next flow).</li>
+  </ol>
+  <p><b>Validation:</b> Warehouses can't have table service. You can't switch it off while table bills are open or paid tables are still held; the message lists the oldest ones.</p>
+</div>
+
+<h4 class="flow-title">Adding or editing a table</h4>
+<div class="flow">
+  <div class="flow-meta"><span class="badge perm">Requires: tables.manage</span></div>
+  <ol>
+    <li>Go to <b>Settings → Tables &amp; kitchen</b>. You are working on the location you're signed in at.</li>
+    <li>Click <span class="btn secondary">Add table</span>, or click a table to change it.</li>
+    <li>Enter the <span class="field-label">Name</span> (up to 30 characters), <span class="field-label">Area (optional)</span>, <span class="field-label">Seats</span> (1 to 999) and <span class="field-label">Order on the floor</span>.</li>
+    <li>Save.</li>
+  </ol>
+  <p><b>Validation:</b> Two tables at a location can't share a name: <i>"That name is already used at this location"</i>.</p>
+  <p><b>System response:</b> <i>"Table saved"</i>. The table appears on the floor and gets its own QR code.</p>
+</div>
+
+<h4 class="flow-title">Retiring a table or bringing it back</h4>
+<div class="flow">
+  <div class="flow-meta"><span class="badge perm">Requires: tables.manage</span></div>
+  <ol>
+    <li>In <b>Settings → Tables &amp; kitchen</b>, open the table and click <span class="btn secondary">Retire table</span>, or <span class="btn secondary">Bring back</span>.</li>
+  </ol>
+  <p><b>Validation:</b> A table with an open bill or a held party can't be retired.</p>
+  <p><b>System response:</b> The table leaves the floor. Old bills keep its name.</p>
+</div>
+
+<h4 class="flow-title">Changing charges, sharing and payment timing for an outlet</h4>
+<div class="flow">
+  <div class="flow-meta"><span class="badge perm">Requires: locations.manage and settings.manage</span></div>
+  <ol>
+    <li>Go to <b>Settings → Locations</b> and click <span class="btn secondary">Food settings</span> on the store. On a phone it is in the location's menu.</li>
+    <li>Change what you need. <b>Table sharing</b> and <span class="field-label">Free a paid table after (minutes)</span> show only when table service is on.</li>
+    <li>Click <span class="btn">Save</span>.</li>
+  </ol>
+  <p><b>System response:</b> <i>"Food settings saved for MG Road"</i>. The POS uses them from the next order.</p>
+</div>
+
+<h4 class="flow-title">Asking for the number of guests</h4>
+<div class="flow">
+  <div class="flow-meta"><span class="badge perm">Requires: settings.manage</span></div>
+  <ol>
+    <li>Go to <b>Settings → Service hours</b>, card <b>Business day</b>.</li>
+    <li>Tick <b>Ask how many guests when a table is opened</b> and click <span class="btn">Save</span>.</li>
+  </ol>
+  <p><b>System response:</b> Staff must pick a number when seating. Where tables are shared, they are always asked.</p>
+</div>
+
+<h4 class="flow-title">Setting when the business day starts</h4>
+<div class="flow">
+  <div class="flow-meta"><span class="badge perm">Requires: settings.manage</span></div>
+  <ol>
+    <li>Go to <b>Settings → Service hours</b>.</li>
+    <li>Set <span class="field-label">The business day starts at</span> and click <span class="btn">Save</span>.</li>
+  </ol>
+  <p><b>Validation:</b> Between 00:00 and 11:59. Most cafes keep 00:00; a late bar might use 04:00.</p>
+  <p><b>System response:</b> Token numbers, offers, dry days and day reports follow this day. Invoices still carry the real date.</p>
+</div>
+
+<h4 class="flow-title">Seating a party</h4>
+<div class="flow">
+  <div class="flow-meta"><span class="badge perm">Requires: orders.take</span></div>
+  <ol>
+    <li>On <b>Open bills</b>, tap a free (green) table.</li>
+    <li>If asked, pick the number of guests, or type it under <b>More guests</b>, and click <span class="btn">Seat</span>.</li>
+  </ol>
+  <p><b>System response:</b> <i>"T1: seated, 2 guests"</i>. The tile turns amber and says "Waiting to order".</p>
+</div>
+
+<h4 class="flow-title">Opening a bill from the POS</h4>
+<div class="flow">
+  <div class="flow-meta"><span class="badge perm">Requires: orders.take</span></div>
+  <ol>
+    <li>Click <span class="btn secondary">New bill</span>, or open the POS. Choose the order type and add items.</li>
+    <li>Click <span class="btn secondary">Open bill</span>.</li>
+    <li>Where tables are used, dine-in asks for a table. Pick a free one, or a party already seated. Bars can choose <b>Tab</b> and enter a name instead.</li>
+    <li>Without tables, dine-in, takeaway and delivery bills get the <b>next token number</b>. You can add a table or name for dine-in, or a note.</li>
+    <li>Enter the guests if asked, then click <span class="btn">Seat and send</span> or <span class="btn">Open bill</span>.</li>
+  </ol>
+  <p><b>Validation:</b> A tab must have a name. Names and notes can be up to 60 characters.</p>
+  <p><b>System response:</b> <i>"Table T4 opened"</i>. The items go to their stations straight away. Discounts, comps and pack sizes in the cart aren't carried onto the bill.</p>
+</div>
+
+<h4 class="flow-title">Seating a second party at a shared table</h4>
+<div class="flow">
+  <div class="flow-meta"><span class="badge perm">Requires: orders.take</span></div>
+  <ol>
+    <li>Table sharing must be on for the location.</li>
+    <li>Tap the busy table and choose <b>Seat a new party</b>.</li>
+    <li>Enter how many guests there are.</li>
+  </ol>
+  <p><b>Validation:</b> They must fit in the free seats: <i>"Not enough free seats at this table for this party"</i>. If a seated party has no guest count, set it first.</p>
+  <p><b>System response:</b> The table shows "2 parties". Tapping it lets you pick which bill to open.</p>
+</div>
+
+<h4 class="flow-title">Adding items to a bill</h4>
+<div class="flow">
+  <div class="flow-meta"><span class="badge perm">Requires: orders.take</span></div>
+  <ol>
+    <li>Open the bill and click <span class="btn secondary">Add items</span>. The POS shows <b>Adding to Table T4</b>.</li>
+    <li>Add items, with sizes, choices and notes. Tick <b>Parcel</b> on anything to be packed.</li>
+    <li>Click <span class="btn">Add to bill</span>.</li>
+  </ol>
+  <p><b>System response:</b> <i>"Added to the bill"</i>. The new round goes to the kitchen at once. For a "buy X get Y free" offer, add the whole set in one round, because each round is counted on its own.</p>
+</div>
+
+<h4 class="flow-title">Repeating a round</h4>
+<div class="flow">
+  <div class="flow-meta"><span class="badge perm">Requires: orders.take</span></div>
+  <ol>
+    <li>On the bill, click <b>↻ Same again</b> beside the round.</li>
+  </ol>
+  <p><b>System response:</b> <i>"Ordered again and sent"</i>. The repeated items are at today's prices.</p>
+</div>
+
+<h4 class="flow-title">Sending items still waiting</h4>
+<div class="flow">
+  <div class="flow-meta"><span class="badge perm">Requires: orders.take</span></div>
+  <ol>
+    <li>If the bill shows <span class="btn">Send N to kitchen</span>, click it.</li>
+  </ol>
+  <p><b>System response:</b> <i>"Sent to the kitchen"</i>. Normally items are sent as they are added, so you seldom need this.</p>
+</div>
+
+<h4 class="flow-title">Marking food as served</h4>
+<div class="flow">
+  <div class="flow-meta"><span class="badge perm">Requires: orders.take</span></div>
+  <ol>
+    <li>When the bill shows items as Ready, click <span class="btn secondary">Serve</span> on one item, or <span class="btn secondary">Serve N ready</span> for all.</li>
+  </ol>
+  <p><b>System response:</b> The item shows Served and leaves the kitchen's ready list.</p>
+</div>
+
+<h4 class="flow-title">Adding a kitchen note</h4>
+<div class="flow">
+  <div class="flow-meta"><span class="badge perm">Requires: orders.take</span></div>
+  <ol>
+    <li>On the open bill, click <b>+ Add a kitchen note (allergies, requests)</b>. If there is a note already, click <b>Change</b>.</li>
+    <li>Type the note and click <span class="btn">Save</span>. To remove it, clear the box and save.</li>
+  </ol>
+  <p><b>System response:</b> <i>"Kitchen note saved"</i>. The note shows on every ticket of this bill. For something about one item only, use that item's own note.</p>
+</div>
+
+<h4 class="flow-title">Changing an item</h4>
+<div class="flow">
+  <div class="flow-meta"><span class="badge perm">Requires: orders.take</span> <span class="badge perm">Sent items: orders.void_sent</span></div>
+  <ol>
+    <li>On the bill, choose <b>Change</b> on the item. On a phone it is in the item's ⋮ menu.</li>
+    <li>Change the <span class="field-label">Quantity</span> or the <span class="field-label">Note for the kitchen (optional)</span> (up to 200 characters).</li>
+    <li>If the item was already sent, give a reason.</li>
+  </ol>
+  <p><b>System response:</b> <i>"Item changed"</i>. The kitchen sees the old item as void and the new one marked <b>Changed</b>. The new item is charged at today's price.</p>
+</div>
+
+<h4 class="flow-title">Voiding an item</h4>
+<div class="flow">
+  <div class="flow-meta"><span class="badge perm">Requires: orders.take</span> <span class="badge perm">Sent items: orders.void_sent</span></div>
+  <ol>
+    <li>Choose <b>Void</b> on the item.</li>
+    <li>If it was sent, give a reason and answer <b>Was it prepared?</b> Choose <b>Yes: record it as wastage</b> or <b>No: put its ingredients back in stock</b>.</li>
+    <li>Click <span class="btn secondary">Confirm</span>.</li>
+  </ol>
+  <p><b>Validation:</b> A waiter without the permission sees <i>"This item was already sent to the kitchen. A manager must void it."</i> Reasons can be up to 500 characters.</p>
+  <p><b>System response:</b> The item comes off the bill and shows as VOID on the station's board.</p>
+</div>
+
+<h4 class="flow-title">Setting or changing the number of guests</h4>
+<div class="flow">
+  <div class="flow-meta"><span class="badge perm">Requires: orders.take</span></div>
+  <ol>
+    <li>On the bill, tap the <b>Guests</b> row, enter the number and click <span class="btn">Save</span>.</li>
+  </ol>
+  <p><b>Validation:</b> From 1 to 999. On a shared table, everyone must still fit.</p>
+</div>
+
+<h4 class="flow-title">Moving a party to another table</h4>
+<div class="flow">
+  <div class="flow-meta"><span class="badge perm">Requires: orders.take</span></div>
+  <ol>
+    <li>On the bill, click <span class="btn secondary">Move to another table</span>.</li>
+    <li>Pick a free table, or a shared one with room.</li>
+  </ol>
+  <p><b>System response:</b> <i>"Moved"</i>. The whole bill moves, and the kitchen's tickets show the new table.</p>
+</div>
+
+<h4 class="flow-title">Moving items to another bill</h4>
+<div class="flow">
+  <div class="flow-meta"><span class="badge perm">Requires: orders.take</span></div>
+  <ol>
+    <li>On an open bill, click <span class="btn secondary">Move items to another bill</span>.</li>
+    <li>Tick the items and choose the bill under <span class="field-label">Move to</span>.</li>
+  </ol>
+  <p><b>Validation:</b> Only whole lines can be moved. Both bills must be open and of the same order type. Moving every item counts as a merge, which needs orders.merge.</p>
+  <p><b>System response:</b> The items keep their price and their stage in the kitchen. Use this to give one guest a separate bill: open a second bill, then move their items to it.</p>
+</div>
+
+<h4 class="flow-title">Merging two bills</h4>
+<div class="flow">
+  <div class="flow-meta"><span class="badge perm">Requires: orders.merge</span></div>
+  <ol>
+    <li>On an open bill, click <span class="btn secondary">Merge into another bill</span> and choose the bill.</li>
+    <li>Confirm.</li>
+  </ol>
+  <p><b>Validation:</b> Both must be open and of the same order type. If a bill has been printed, reopen it first.</p>
+  <p><b>System response:</b> Every item moves to the other bill, and this one closes.</p>
+</div>
+
+<h4 class="flow-title">Printing the bill</h4>
+<div class="flow">
+  <div class="flow-meta"><span class="badge perm">Requires: orders.take</span></div>
+  <ol>
+    <li>Click <span class="btn secondary">Print bill</span> on the bill or on its table tile.</li>
+  </ol>
+  <p><b>System response:</b> The bill opens, ready to print, and its status becomes <b>Bill printed</b>. No more items can be added until it is reopened. Use <span class="btn secondary">Print again</span> for another copy. On a phone, tap the message to open the bill. Demo businesses can't print.</p>
+</div>
+
+<h4 class="flow-title">Reopening a printed bill</h4>
+<div class="flow">
+  <div class="flow-meta"><span class="badge perm">Requires: orders.reopen</span></div>
+  <ol>
+    <li>On the printed bill, click <span class="btn secondary">Reopen</span>.</li>
+    <li>Say why it is being changed and confirm.</li>
+  </ol>
+  <p><b>System response:</b> The bill is open again. Print a fresh copy when it's ready.</p>
+</div>
+
+<h4 class="flow-title">Taking payment</h4>
+<div class="flow">
+  <div class="flow-meta"><span class="badge perm">Requires: orders.settle</span></div>
+  <ol>
+    <li>Click <span class="btn">Take payment</span> on the bill or its tile. You can do this before or after printing.</li>
+    <li>If the guest refuses an optional charge, click <b>Remove service charge</b> or <b>Remove packing charge</b>. You can add it back.</li>
+    <li>Add a customer, coupon or points if you need to, and choose how they pay. See <a href="#flow-pos">POS flows</a>.</li>
+    <li>Complete the sale.</li>
+  </ol>
+  <p><b>Validation:</b> Prices are those at the time of ordering. You can't change a price, give a line discount or comp a line in this window.</p>
+  <p><b>System response:</b> The bill becomes a sale with an invoice. The table is freed, or held if food is still coming. In a bar, food and liquor give two invoices from one payment.</p>
+</div>
+
+<h4 class="flow-title">Splitting the payment between guests</h4>
+<div class="flow">
+  <div class="flow-meta"><span class="badge perm">Requires: orders.settle</span></div>
+  <ol>
+    <li>In the payment window, click <b>Split evenly between guests →</b>.</li>
+    <li>Choose the number of guests, from 2 to 30, and how each one pays.</li>
+    <li>Complete the sale.</li>
+  </ol>
+  <p><b>System response:</b> One sale is recorded with the amounts per method. Any odd paise go to the last guest's share. To enter your own amounts, use <b>Enter amounts by method instead</b>.</p>
+</div>
+
+<h4 class="flow-title">Giving an item away (comp)</h4>
+<div class="flow">
+  <div class="flow-meta"><span class="badge perm">Requires: orders.comp</span></div>
+  <ol>
+    <li><b>At the POS, before payment:</b> click <b>Comp</b> on the cart line.</li>
+    <li><b>After an open bill is paid:</b> open the sale in <b>Sales</b> and click <b>Comp</b> on the line.</li>
+    <li>Pick a reason: Staff meal, On the house, Complaint or Other comp. For a staff meal, choose who ate it.</li>
+    <li>Click <span class="btn">Comp this line</span> at the POS, or <span class="btn">Comp line</span> on a sale. On a paid sale, choose whether to pay the cash back or add it to the customer's credit.</li>
+  </ol>
+  <p><b>System response:</b> The line costs the guest nothing. Its ingredients stay used, and it is reported as a comp, not as wastage.</p>
+</div>
+
+<h4 class="flow-title">Clearing a paid table</h4>
+<div class="flow">
+  <div class="flow-meta"><span class="badge perm">Requires: orders.take</span></div>
+  <ol>
+    <li>On a violet table, click <span class="btn secondary">Clear table</span>.</li>
+    <li>If food is still on its way, confirm.</li>
+  </ol>
+  <p><b>System response:</b> <i>"T1 is free"</i>. Any tickets left in the kitchen stay there until a manager clears them.</p>
+</div>
+
+<h4 class="flow-title">Recording a walk-out</h4>
+<div class="flow">
+  <div class="flow-meta"><span class="badge perm">Requires: orders.void_sent</span></div>
+  <ol>
+    <li>On the bill, click <span class="btn secondary">Walk-out</span>.</li>
+    <li>Give a reason and click <span class="btn secondary">Confirm</span>.</li>
+  </ol>
+  <p><b>System response:</b> <i>"Recorded as a walk-out"</i>. The bill closes with no sale, and its items are recorded as wastage.</p>
+</div>
+
+<h4 class="flow-title">Cancelling a bill</h4>
+<div class="flow">
+  <div class="flow-meta"><span class="badge perm">Requires: orders.take</span> <span class="badge perm">If anything was sent: orders.void_sent</span></div>
+  <ol>
+    <li>On the bill, click <span class="btn danger">Cancel bill</span>.</li>
+    <li>If anything was sent, give a reason and say whether it was prepared.</li>
+    <li>Click <span class="btn secondary">Confirm</span>.</li>
+  </ol>
+  <p><b>System response:</b> <i>"Bill cancelled"</i>. Nothing is charged. Items not prepared go back into stock.</p>
+</div>

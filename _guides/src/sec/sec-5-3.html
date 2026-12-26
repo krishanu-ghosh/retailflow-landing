@@ -1,0 +1,32 @@
+<h4 class="flow-title">Handing out roles</h4>
+<p>The Owner can give any role except Owner. Anyone else who manages logins has these limits, so nobody can raise their own access through someone else's login:</p>
+<ul>
+  <li>They can't give a role that has a permission they don't have.</li>
+  <li>If the Owner ticked roles under “Can assign these roles”, they can give only those.</li>
+  <li>A role that manages logins needs <code>users.create_manager</code> as well. Only the Owner can give a role that has that permission.</li>
+  <li>When changing someone's role, both the old and the new role are checked.</li>
+  <li>Nobody can make a role with a permission they don't hold.</li>
+</ul>
+<h4 class="flow-title">Your own login</h4>
+<p>You can't deactivate your own login, change your own role or locations, or reset your own password from Users. Ask someone else who manages logins, and change your password under Settings → My account.</p>
+<h4 class="flow-title">The Owner's login</h4>
+<p>Only the Owner can change the Owner's login: its details, password, role, locations or status. The Owner changes the password under Settings → My account, or uses <b>Forgot password</b> on the sign-in page. If the Owner has lost their email too, <!--business-->RetailFlow support can set a new password<!--/business--><!--manual-->the platform admin can set a new password<!--/manual-->.</p>
+<p>People who manage logins also can't change the login of anyone whose role they couldn't hand out.</p>
+<h4 class="flow-title">Confirming with your password</h4>
+<p>Creating, editing, resetting, deactivating or reactivating a login, and changing its role or locations, all ask for your own password. This stops someone using a computer you left open. Changes on the Roles screen don't ask.</p>
+<h4 class="flow-title">When a change takes effect</h4>
+<div class="table-scroll"><table>
+<thead><tr><th>Change</th><th>What happens to the person</th></tr></thead>
+<tbody>
+<tr><td>New role, also works as, password reset, deactivated</td><td>Signed out at once on every device</td></tr>
+<tr><td>A permission taken away from their role</td><td>Everyone with that role is signed out at once</td></tr>
+<tr><td>A permission added to their role</td><td>They get it within 15 minutes, or at the next sign-in</td></tr>
+<tr><td>Locations</td><td>Counts from the next thing they do, without signing out</td></tr>
+</tbody></table></div>
+<h4 class="flow-title">Locations</h4>
+<p>Someone given certain locations sees and changes only those. With none ticked, they can use all. A cashier, and any role without <code>locations.assign_multiple</code>, can have one. Some whole-business screens, such as what you owe for PF and tax, are closed to a manager limited to some locations.</p>
+<h4 class="flow-title">Your own requests</h4>
+<p>In <a href="#mod-staff">Staff</a>, nobody but the Owner can approve their own leave, attendance fix, shift swap or overtime, or correct their own leave balance.</p>
+<h4 class="flow-title">Too many wrong passwords</h4>
+<p>After 3 wrong passwords a login is blocked for 30 seconds, after 5 for a minute, and after 10 for 5 minutes. It opens again by itself.</p>
+<div class="callout note"><span class="callout-title">Demo accounts</span>A demo has only its owner login. Users can be looked at, but not added or changed.</div>

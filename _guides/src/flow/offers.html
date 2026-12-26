@@ -1,0 +1,102 @@
+<h4 class="flow-title">Creating an offer or happy hour</h4>
+<div class="flow">
+  <div class="flow-meta"><span class="badge perm">Requires: menu.manage</span></div>
+  <ol>
+    <li>Go to <b>Offers</b> and click <span class="btn">New offer</span>.</li>
+    <li>Enter the <span class="field-label">Name (shown on the bill)</span>, up to 80 characters.</li>
+    <li>Choose the <span class="field-label">Deal</span> and its value. For buy X get Y, fill in <span class="field-label">Buy</span> and <span class="field-label">Get free</span>. They start at 2 and 1.</li>
+    <li>Set the <span class="field-label">Priority (higher wins)</span> if offers may overlap.</li>
+    <li>Under <b>When</b>, tick the days and set <span class="field-label">From time</span> and <span class="field-label">To time</span>. Add <span class="field-label">Starts on</span> and <span class="field-label">Ends on</span> if it is for a limited period.</li>
+    <li>Tick order types, or leave them all blank for every type.</li>
+    <li>Under <b>Applies to</b>, add items or categories. For an item with sizes, choose <b>Any size</b> or one size.</li>
+    <li>Save.</li>
+  </ol>
+  <p><b>Validation:</b> It needs a name, a value and at least one item or category. A percentage must be between 0 and 100. Give both times or neither.</p>
+  <p><b>System response:</b> The offer starts by itself at its next time. A <b>Check this</b> message warns you if another offer covers the same items at the same priority and time, if the time crosses the start of your business day, or if the price falls below the recipe cost. The offer is still saved.</p>
+</div>
+
+<h4 class="flow-title">Editing an offer</h4>
+<div class="flow">
+  <div class="flow-meta"><span class="badge perm">Requires: menu.manage</span></div>
+  <ol>
+    <li>Click <span class="btn secondary">Edit</span> on the offer, change it and save.</li>
+  </ol>
+  <p><b>System response:</b> If the offer has already been used on bills and you change the deal or the items, the app saves it as a new offer and stops the old one, so past bills stay correct. A happy hour you had running carries on with the new one.</p>
+</div>
+
+<h4 class="flow-title">Copying an offer</h4>
+<div class="flow">
+  <div class="flow-meta"><span class="badge perm">Requires: menu.manage</span></div>
+  <ol>
+    <li>Click <span class="btn secondary">Duplicate</span>, change what differs and save.</li>
+  </ol>
+</div>
+
+<h4 class="flow-title">Stopping an offer, or restarting one</h4>
+<div class="flow">
+  <div class="flow-meta"><span class="badge perm">Requires: menu.manage</span></div>
+  <ol>
+    <li>Click <span class="btn danger">Stop</span> and confirm. This is for good, at every location, until you restart it.</li>
+    <li>To restart it, tick <b>Show stopped offers</b> and click <span class="btn secondary">Edit &amp; restart</span>.</li>
+  </ol>
+  <p><b>System response:</b> Items already on a bill keep their price.</p>
+</div>
+
+<h4 class="flow-title">Running an offer right now</h4>
+<div class="flow">
+  <div class="flow-meta"><span class="badge perm">Requires: offers.run</span></div>
+  <ol>
+    <li>On the offer's card, or in <span class="btn secondary">Offers</span> on the POS, open <span class="btn secondary">Run now</span>.</li>
+    <li>Choose 30, 60 or 90 minutes.</li>
+  </ol>
+  <p><b>System response:</b> The offer runs at your current location whatever its days and times, then goes back to normal. Its dates and order types still apply. Tills pick it up within about a minute.</p>
+</div>
+
+<h4 class="flow-title">Extending an offer</h4>
+<div class="flow">
+  <div class="flow-meta"><span class="badge perm">Requires: offers.run</span></div>
+  <ol>
+    <li>While it is running, open <span class="btn secondary">Run…</span> and choose <b>Extend by 30 min</b>.</li>
+  </ol>
+  <p><b>Validation:</b> Only a running offer can be extended: <i>"this offer isn't running here now, so there's nothing to extend or end"</i>.</p>
+</div>
+
+<h4 class="flow-title">Ending an offer early</h4>
+<div class="flow">
+  <div class="flow-meta"><span class="badge perm">Requires: offers.run</span></div>
+  <ol>
+    <li>Open <span class="btn secondary">Run…</span> and choose <b>End now (until its next window)</b>.</li>
+    <li>If you change your mind, choose <b>Resume on its own times</b>.</li>
+  </ol>
+  <p><b>System response:</b> The offer stops at this location and comes back at its next time.</p>
+</div>
+
+<h4 class="flow-title">Pausing all offers</h4>
+<div class="flow">
+  <div class="flow-meta"><span class="badge perm">Requires: offers.run</span></div>
+  <ol>
+    <li>Click <span class="btn secondary">Pause all offers</span> and then <span class="btn secondary">Pause all</span>.</li>
+    <li>To undo it, click <span class="btn secondary">Resume offers</span>.</li>
+  </ol>
+  <p><b>System response:</b> Every offer at this location stops until the business day ends, including any you add today. Items already on a bill keep their price. You can still run one offer in spite of the pause.</p>
+</div>
+
+<h4 class="flow-title">Choosing how liquor offers work at an outlet</h4>
+<div class="flow">
+  <div class="flow-meta"><span class="badge perm">Requires: locations.manage and settings.manage</span></div>
+  <ol>
+    <li>In a bar, go to <b>Settings → Locations</b>, click <span class="btn secondary">Food settings</span> on the store and set <span class="field-label">Offers on liquor</span>.</li>
+    <li>Click <span class="btn">Save</span>.</li>
+  </ol>
+  <p><b>System response:</b> With <b>Not allowed</b>, liquor is never discounted by an offer at that outlet.</p>
+</div>
+
+<h4 class="flow-title">Changing the last-call warning</h4>
+<div class="flow">
+  <div class="flow-meta"><span class="badge perm">Requires: settings.manage</span></div>
+  <ol>
+    <li>Go to <b>Settings → Service hours</b> and set <span class="field-label">Happy hour last call (minutes before it ends)</span>, from 0 to 120.</li>
+    <li>Click <span class="btn">Save</span>.</li>
+  </ol>
+  <p><b>System response:</b> The chip on the POS warns the cashier that many minutes before the end.</p>
+</div>

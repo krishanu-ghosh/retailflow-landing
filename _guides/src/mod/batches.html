@@ -1,0 +1,30 @@
+<p><b>Module overview.</b> A batch is one lot of a product: what you paid, what you sell it for, where it is, and when it expires. Each delivery normally makes a new batch, so two deliveries at different costs stay separate and your profit is right.</p>
+<p><b>UI tour.</b> On <b>Products</b>, click <span class="btn secondary">All batches</span> to see every batch, or choose <b>Batches</b> in a product's row menu for just that product. The <b>Batches</b> page has search, a status filter, a Location filter (with more than one location) and an <b>Expiring/expired</b> button. On a phone, the expiry choice is inside Filters. It shows 50 batches a page.</p>
+<div class="table-scroll">
+<table>
+  <thead><tr><th>Column</th><th>What it tells you</th></tr></thead>
+  <tbody>
+    <tr><td>Batch</td><td>The batch number. B-1 is usually the opening stock. TRF- batches came by transfer, PROD- batches from production.</td></tr>
+    <tr><td>Remaining / initial</td><td>What's left, and what the batch started with.</td></tr>
+    <tr><td>Cost, Sell</td><td>What you paid per unit, and what the till charges.</td></tr>
+    <tr><td>Source</td><td>"Opening", or the purchase date and number.</td></tr>
+    <tr><td>Expiry</td><td>Red once expired, amber when close to it. The warning period is 40 days unless changed in <a href="#mod-settings">Settings</a>.</td></tr>
+    <tr><td>Status</td><td>Active: in stock and can be sold. Depleted: nothing left. Inactive: switched off by you.</td></tr>
+  </tbody>
+</table>
+</div>
+<p><b>Where batches come from:</b></p>
+<ul class="feature-list">
+  <li><b>Opening stock</b> — entered when you create or import a product.</li>
+  <li><b>Purchases</b> — each delivery you receive. A later delivery on the same order can be added to the same batch.</li>
+  <li><b>Stock added by hand</b> — an adjustment or a stock count that finds extra makes a new batch at the product's current prices.</li>
+  <li><b>Transfers</b> — the receiving location gets a new batch with the same cost, price, barcode and expiry.</li>
+  <li><b>Production</b> — finished goods from a <a href="#mod-manufacturing">production run</a>.</li>
+</ul>
+<p><b>Micro-features:</b></p>
+<ul class="feature-list">
+  <li><b>Price per batch</b> — the till charges the batch's own selling price.</li>
+  <li><b>Pack prices</b> — with packaging levels on, each batch has its own price for each pack. A price of 0 means the batch isn't sold in that pack.</li>
+  <li><b>Expiry dates</b> — an exact date, a month and year, or months from the manufacturing date. A month-only expiry means the last day of that month.</li>
+  <li><b>Batch barcode</b> — a batch can carry its own barcode, besides the product's.</li>
+</ul>

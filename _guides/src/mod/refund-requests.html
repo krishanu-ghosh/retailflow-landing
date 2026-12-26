@@ -1,0 +1,12 @@
+<p><b>Module overview.</b> A cashier who isn't allowed to refund sends a <b>refund request</b>. A manager or owner approves or declines it on this page. This keeps cash from leaving the till on one person's word.</p>
+<p>It needs <span class="badge perm">refund_requests.manage</span>, which Owners and Managers have. <b>Refund Requests</b> appears at the top of the menu while something is waiting.</p>
+<p><b>UI tour.</b> The list shows each waiting request: Invoice, Customer, Sale total, Requested by, Reason and Requested at, with <span class="btn secondary">Decline</span> and <span class="btn">Approve</span>. Requests that are already decided aren't listed. With none waiting it reads "No pending refund requests".</p>
+<p><b>Micro-features:</b></p>
+<ul class="feature-list">
+  <li><b>Reminder banner</b> — "N refund requests awaiting approval — review it under Refund Requests." shows in the app until they are dealt with.</li>
+  <li><b>Partial requests</b> — a <b>PARTIAL</b> badge means only some items were asked for. The approval window lists them. In the list, <b>Sale total</b> is the whole bill. The approval window also shows the <b>Refund amount</b>, which is what will be paid back.</li>
+  <li><b>Open the sale</b> — press the invoice number to see the full bill first.</li>
+  <li><b>No approving your own</b> — you can't approve or decline a request you raised.</li>
+  <li><b>Time limit still counts</b> — the refund window is checked again on approval, so decide before it ends.</li>
+  <li><b>Cashiers who may refund</b> — turn on <b>Handle refunds</b> for a trusted cashier in <a href="#mod-users">Users &amp; Roles</a>. They then refund directly, but still can't approve other people's requests.</li>
+</ul>

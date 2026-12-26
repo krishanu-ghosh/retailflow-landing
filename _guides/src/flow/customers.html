@@ -1,0 +1,104 @@
+<h4 class="flow-title">Adding or editing a customer</h4>
+<div class="flow">
+<div class="flow-meta"><span class="badge perm">Requires: customers.manage</span></div>
+<ol>
+<li>Go to <b>Customers</b> and click <span class="btn">+ New customer</span>, or choose <b>Edit</b> in a row's menu. You can also add one while billing.</li>
+<li>Enter the <span class="field-label">Name</span> and <span class="field-label">Phone</span>.</li>
+<li>Fill in what else you know: Email, GSTIN, City, State, Credit limit, Address and Notes. For a business buyer, GSTIN and State matter for the GST on the invoice.</li>
+<li>When editing, you can also set the Status to Inactive.</li>
+<li>Click <span class="btn">Add customer</span> or <span class="btn">Save changes</span>.</li>
+</ol>
+<p><b>Validation:</b> <i>"Enter a 10-digit phone number"</i>; <i>"Enter a valid email address"</i>; <i>"phone number already in use by another customer"</i>; <i>"credit limit must be non-negative"</i>.</p>
+<p><b>System response:</b> The customer can be chosen in billing, quotations and the other documents at once.</p>
+</div>
+<h4 class="flow-title">Importing customers from a file</h4>
+<div class="flow">
+<div class="flow-meta"><span class="badge perm">Requires: customers.manage</span></div>
+<ol>
+<li>On the Customers list click <span class="btn secondary">Import</span>.</li>
+<li>Click <span class="btn secondary">Download CSV template</span> and open it in Excel or Google Sheets.</li>
+<li>Fill in one customer per row. Only the name is required. Don't change the heading row.</li>
+<li>In Opening Balance put what the customer owed you when you switched over. Use a minus sign for money you owe them.</li>
+<li>Save it as .csv and click <span class="btn">Upload CSV</span>.</li>
+</ol>
+<p><b>Validation:</b> Only .csv files, up to 5 MB and 1,000 rows. If any row has a problem, nothing is imported and you get a list of row numbers and reasons. Fix them and upload the file again.</p>
+<p><b>System response:</b> You see how many were added. A name that already exists is skipped, never changed. Not available in demo accounts.</p>
+</div>
+<h4 class="flow-title">Collecting a payment</h4>
+<div class="flow">
+<div class="flow-meta"><span class="badge perm">Requires: customers.manage and sales.create</span></div>
+<ol>
+<li>On the Customers list open the row's menu and choose <span class="btn secondary">Collect payment</span>. On a phone you can also use the floating button on the customer's page.</li>
+<li>Check <span class="field-label">Total due across open invoices</span>. <span class="btn secondary">View/print combined invoice</span> opens one PDF of everything unpaid, to show the customer.</li>
+<li>If they hold store credit, click <span class="btn">Apply ₹… credit</span> to use it first. <b>Remove</b> takes it off.</li>
+<li>Type the <span class="field-label">Amount received (₹)</span>. It pays the oldest invoice first. Or click <span class="btn secondary">Clear all dues</span> to fill in the full amount.</li>
+<li>To choose yourself, tick or untick invoices and change their amounts. <span class="btn secondary">Details</span> opens an invoice without leaving this screen.</li>
+<li>Money for no particular bill, such as an advance, goes in <span class="field-label">Additional amount (not linked to an invoice)</span>.</li>
+<li>Choose the <span class="field-label">Payment method</span>: Cash, UPI, Card or Bank Transfer. With UPI you can show a QR code for the amount, if your business has a UPI ID.</li>
+<li>Check <span class="field-label">Total to record</span> and click <span class="btn">Record</span>.</li>
+</ol>
+<p><b>Validation:</b> <i>"Enter an amount"</i>; <i>"Amount for invoice … exceeds its balance due"</i>. On a plan without customer credit you can't record more than is due. Up to 100 of the customer's bills are looked at.</p>
+<p><b>System response:</b> <i>"Payment recorded"</i>. The bills show the money as paid and the balance drops. Anything extra becomes store credit. Cash also goes into the <a href="#mod-cashbook">Cashbook</a>. If every open bill is now paid you see <b>All dues cleared</b> with <span class="btn">Print customer copy</span>.</p>
+</div>
+<h4 class="flow-title">Paying out store credit</h4>
+<div class="flow">
+<div class="flow-meta"><span class="badge perm">Requires: customers.manage and sales.create</span></div>
+<ol>
+<li>In the menu of a customer whose balance shows <b>Credit</b>, choose <span class="btn secondary">Pay out credit</span>.</li>
+<li>The full credit is filled in. Lower the <span class="field-label">Amount (₹)</span> to pay part of it.</li>
+<li>Choose the payment method, add notes and click <span class="btn">Pay out</span>.</li>
+</ol>
+<p><b>Validation:</b> <i>"Settlement exceeds the customer's available credit"</i>.</p>
+<p><b>System response:</b> <i>"Credit paid out"</i>. The credit goes down, and cash leaves the Cashbook and your open shift.</p>
+</div>
+<h4 class="flow-title">Reminding a customer about dues on WhatsApp</h4>
+<div class="flow">
+<div class="flow-meta"><span class="badge perm">Requires: customers.manage and sales.view</span></div>
+<ol>
+<li>Open the customer's <b>Statement</b> tab (on a phone the button is above the tabs), or the receivables ageing table in <a href="#mod-reports">Reports</a>.</li>
+<li>Click the green <span class="btn">Remind</span> button. It appears only if they owe you and have a phone number of at least 10 digits.</li>
+<li>WhatsApp opens with a message giving the amount due, your shop's name and, if you have a UPI ID, a payment link and the ID. Check it and press send.</li>
+<li>When the money arrives in your account, record it with Collect payment.</li>
+</ol>
+<p><b>System response:</b> Under the button you see <b>Reminded today</b>, <b>Reminded yesterday</b> or how many days ago. That is when the button was pressed, not proof that the message went. The amount is the whole balance on the account.</p>
+</div>
+<h4 class="flow-title">Setting an opening balance</h4>
+<div class="flow">
+<div class="flow-meta"><span class="badge perm">Requires: settings.manage and sales.view</span></div>
+<ol>
+<li>On the <b>Statement</b> tab click <span class="btn secondary">Opening balance</span>.</li>
+<li>Enter what the customer owed you before RetailFlow. Use a minus sign if you owed them.</li>
+<li>Click <span class="btn">Save</span>.</li>
+</ol>
+<p><b>System response:</b> The balance and statement update. If you correct it later, only the difference is added.</p>
+</div>
+<h4 class="flow-title">Reading and exporting a statement</h4>
+<div class="flow">
+<div class="flow-meta"><span class="badge perm">Requires: customers.manage and sales.view</span></div>
+<ol>
+<li>Open the customer and choose <b>Statement</b>.</li>
+<li>Click <span class="btn secondary">Export</span>, choose Excel (.xlsx) or CSV, and set From and To if you want only a period.</li>
+<li>Click <span class="btn">Download</span>.</li>
+</ol>
+<p><b>Validation:</b> <i>"Must be on or after From"</i>.</p>
+<p><b>System response:</b> The file downloads. With no dates it covers the whole history; a period starts from the balance on its first day.</p>
+</div>
+<h4 class="flow-title">Finding a customer's bills and what they buy</h4>
+<div class="flow">
+<div class="flow-meta"><span class="badge perm">Requires: customers.manage and sales.view</span></div>
+<ol>
+<li>On the <b>Invoices</b> tab, tick <b>Show only invoices with a balance due</b> to narrow the page you are on. Use a row's actions for <b>Details</b> or to send the invoice on WhatsApp.</li>
+<li>On <b>Products Bought</b>, pick a month or choose <b>All time</b>.</li>
+</ol>
+</div>
+<h4 class="flow-title">Managing delivery addresses</h4>
+<div class="flow">
+<div class="flow-meta"><span class="badge perm">Requires: customers.manage</span></div>
+<ol>
+<li>On the <b>Addresses</b> tab click <span class="btn">Add Address</span>.</li>
+<li>Enter the address and landmark (both required), and a label or Google Maps link if you have them.</li>
+<li>Use <b>Set as default</b>, <b>Edit</b> or <b>Delete</b> on any address.</li>
+</ol>
+<p><b>Validation:</b> <i>"maps link must be a valid URL"</i>.</p>
+<p><b>System response:</b> The first address becomes the default. If you delete the default, no other address takes its place until you set one. These addresses are offered on <a href="#flow-challans">delivery challans</a>.</p>
+</div>

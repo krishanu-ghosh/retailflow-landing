@@ -1,0 +1,55 @@
+<p><b>Module overview.</b> Bank Reconciliation compares your bank statement with the <a href="#mod-cashbook">Cashbook</a>. You add a bank account, upload a statement as a CSV file, and confirm which statement lines and Cashbook entries are the same money. It is a checking tool: matching never changes a balance, a payment or your books.</p>
+<div class="callout warn"><span class="callout-title">Know its limits before you start</span>Lines are compared only with the Cashbook, so some money can never match, even though you recorded it correctly. For many shops a good number of lines will stay <b>Not matched</b>. That alone does not mean something is wrong.</div>
+<p><b>UI tour.</b> Open <b>Finance → Bank Reconciliation</b>. Choose a <b>Bank account</b> at the top; beside it are <span class="btn">+ Bank account</span>, <span class="btn">Edit account</span> and <span class="btn">Upload statement</span>. There are two tabs: <b>Reconcile</b>, where you match lines, and <b>Statements</b>, which lists your uploads. Viewing needs <span class="badge perm">bank_accounts.view</span> and every change needs <span class="badge perm">bank_accounts.manage</span>. Owners and Managers have both by default. Your plan must include Bank Reconciliation.</p>
+<p><b>Micro-features:</b></p>
+<ul class="feature-list">
+  <li><b>Several bank accounts</b> — each keeps its own statements. Only the last 4 digits of the account number are asked for.</li>
+  <li><b>Opening balance</b> — kept for your reference. It is not used in any calculation.</li>
+  <li><b>CSV only</b> — up to 5 MB and 5,000 rows. Excel and PDF files are not accepted.</li>
+  <li><b>Column matching</b> — the app remembers the columns from your last upload, knows the usual layouts of SBI, HDFC, ICICI, Axis and Kotak, and otherwise makes a guess you can correct.</li>
+  <li><b>Two steps</b> — an uploaded statement can be checked first. Matching starts only after you commit it.</li>
+  <li><b>All or nothing</b> — if any row can't be read, no lines are kept and the app lists the rows at fault.</li>
+  <li><b>Summary cards and filters</b> — <b>Lines</b>, <b>Matched</b>, <b>Suggested</b> and <b>Not matched</b>, with filters for the last three.</li>
+  <li><b>You always decide</b> — a suggestion is never confirmed by itself, and a match can be removed.</li>
+  <li><b>Reference numbers</b> — if the note on a Cashbook entry holds the bank's reference number (5 characters or more), that entry is suggested first.</li>
+  <li><b>Cash you bank or draw</b> — a bank deposit or withdrawal recorded with <b>+ Adjustment</b> is compared the right way round: cash out of the shop is money into the bank.</li>
+</ul>
+<h4 class="flow-title">What can and can't match</h4>
+<div class="table-scroll"><table>
+  <thead><tr><th>Money on the statement</th><th>Can it be suggested?</th></tr></thead>
+  <tbody>
+    <tr><td>A bill paid by UPI or bank transfer when it was made</td><td>Yes, if the bank shows that same amount as its own line.</td></tr>
+    <tr><td>Card or UPI money the bank pays you as one daily total, or after a fee</td><td>No. The amount differs from every single bill.</td></tr>
+    <tr><td>An old due a customer paid by UPI, card or bank transfer</td><td>No. Only dues paid in cash reach the Cashbook.</td></tr>
+    <tr><td>Supplier payments, expenses and salaries paid from the bank</td><td>No, for the same reason.</td></tr>
+    <tr><td>Cash you put in or took out of the bank</td><td>No. It is cash out of the shop but a deposit at the bank, and only entries in the same direction are compared.</td></tr>
+    <tr><td>Bank charges, interest, loan instalments</td><td>No.</td></tr>
+  </tbody>
+</table></div>
+<h4 class="flow-title">How suggestions are made</h4>
+<p>The amount must be exactly the same and the direction must agree: a deposit with Cash in, a withdrawal with Cash out. The reason is shown with the suggestion.</p>
+<div class="table-scroll"><table>
+  <thead><tr><th>Reason shown</th><th>What to do</th></tr></thead>
+  <tbody>
+    <tr><td>Reference number matches</td><td>A strong sign, but rare.</td></tr>
+    <tr><td>Same amount, within 3 days</td><td>Check the description. Another bill, even a cash one, can have the same amount by chance.</td></tr>
+    <tr><td>Same amount, similar description</td><td>The dates may be far apart. Check carefully.</td></tr>
+  </tbody>
+</table></div>
+<h4 class="flow-title">Statement status</h4>
+<div class="table-scroll"><table>
+  <thead><tr><th>Status</th><th>Meaning</th></tr></thead>
+  <tbody>
+    <tr><td>Uploading</td><td>The file is still being read.</td></tr>
+    <tr><td>Not committed</td><td>The file was read. Check its lines, then commit it.</td></tr>
+    <tr><td>Committed</td><td>Its lines can be matched.</td></tr>
+    <tr><td>Has errors</td><td>Some rows couldn't be read. It can't be committed. Fix the file and upload it again.</td></tr>
+  </tbody>
+</table></div>
+<h4 class="flow-title">What it does not do</h4>
+<ul class="feature-list">
+  <li><b>No picking by hand</b> — you can confirm a suggested entry, but you can't choose a different one.</li>
+  <li><b>No new entries from a line</b> — record bank charges yourself in <a href="#mod-expenses">Expenses</a>.</li>
+  <li><b>No direct bank link</b> — statements come only from files you upload.</li>
+  <li><b>No deleting</b> — accounts and statements can't be removed on screen. The app does not warn you if you upload the same statement twice, so check the list first.</li>
+</ul>

@@ -1,0 +1,33 @@
+<h4 class="flow-title">Find who made a change</h4>
+<div class="flow">
+<div class="flow-meta"><span class="badge perm">Requires: audit_logs.view</span></div>
+<ol>
+  <li>Open <b>Audit Log</b>.</li>
+  <li>Open the filters and pick the <span class="field-label">Action</span>, such as “Sale voided” or “Product price changed”.</li>
+  <li>Set the dates to the days you are asking about.</li>
+  <li>Read the name, role and time on each line. If the list is long, type a name in the search box, and repeat it on each page.</li>
+</ol>
+<p><b>Validation:</b> The search box covers the open page only. The filters cover the whole log.</p>
+<p><b>System response:</b> The list shows matching entries, newest first. If none match, widen the dates or press “Clear”.</p>
+</div>
+<h4 class="flow-title">Check who signed in and when</h4>
+<div class="flow">
+<div class="flow-meta"><span class="badge perm">Requires: audit_logs.view</span></div>
+<ol>
+  <li>Open the filters.</li>
+  <li>Set <span class="field-label">Sign-ins and sign-outs</span> to <b>Show</b>.</li>
+  <li>Set the dates if needed.</li>
+</ol>
+<p><b>Validation:</b> This choice is hidden while a single action is picked. Clear the action first.</p>
+<p><b>System response:</b> Sign-ins and sign-outs appear with the others in grey. Failed sign-ins aren't recorded here. For one person's last sign-in, open them under <a href="#mod-users">Users</a>.</p>
+</div>
+<h4 class="flow-title">Let a manager see the audit log</h4>
+<div class="flow">
+<div class="flow-meta"><span class="badge perm">Owner only</span></div>
+<ol>
+  <li>Open Users → <span class="btn secondary">Manage roles</span>.</li>
+  <li>On the Manager card click <span class="btn secondary">Adjust</span>.</li>
+  <li>Switch on the permission to view the audit log and click <span class="btn">Done</span>.</li>
+</ol>
+<p><b>System response:</b> All managers get it within 15 minutes, or when they next sign in. For one person only, make a custom role instead.</p>
+</div>

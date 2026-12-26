@@ -1,0 +1,38 @@
+<p><b>What it is:</b> the bar's list of alcoholic drinks. One form records the bottle you buy and the pegs or glasses you pour from it, so stock is counted in bottles while you sell by the peg. It appears as the <b>Drinks</b> tab in Products, only for businesses set up as Bar or Cafe &amp; Bar.</p>
+<h4 class="flow-title">UI tour</h4>
+<ul class="feature-list">
+  <li><b>Add drink</b> — One form for a spirit, wine, beer or can.</li>
+  <li><b>Add an existing item</b> — Puts something already in Products or on the menu, such as a cocktail with a recipe, on the drinks list.</li>
+  <li><b>The list</b> — Each drink with its strength, its prices and its stock, for example "3.5 bottles left" or "Out of stock".</li>
+  <li><b>How it sells</b> — <b>By the peg / glass</b>, <b>By the bottle</b> or <b>Made to order</b>.</li>
+  <li><b>On menu / Hidden switch</b> — Takes a drink off the POS and QR menu but keeps it on the list. Drinks aren't deleted here.</li>
+  <li><b>Drag handle</b> — Sets the order drinks appear in.</li>
+  <li><b>Drink details</b> — Tap a drink to see its serves, bottle size, cost, stock, tax and strength.</li>
+</ul>
+<h4 class="flow-title">The three kinds of drink</h4>
+<div class="table-scroll"><table><thead><tr><th>Style</th><th>Starts with</th><th>Stock</th></tr></thead><tbody>
+<tr><td>Spirit</td><td>750 ml bottle, 12 a crate. Sells 30 ml, 60 ml, 90 ml and Bottle</td><td>Counted in bottles; each peg takes its share</td></tr>
+<tr><td>Wine</td><td>750 ml bottle, 12 a crate. Sells Glass (150 ml) and Bottle</td><td>Counted in bottles</td></tr>
+<tr><td>Beer / can</td><td>24 a crate. Sold whole</td><td>Counted in bottles or cans</td></tr>
+</tbody></table></div>
+<p>You can change the sizes, add others (up to 8), and leave a price blank for any size you don't sell. The form shows your cost and margin for each size.</p>
+<div class="callout note"><span class="callout-title">Stock is checked for drinks</span>Unlike food, a peg or bottle is refused when there isn't enough left. A cocktail made from a recipe behaves like food: it still sells, and what's missing becomes a <a href="#mod-shortfalls">shortfall</a>.</div>
+<h4 class="flow-title">VAT or GST</h4>
+<p>Drinks are billed under <b>VAT</b> or <b>GST</b>, and you choose on each drink. New drinks start on VAT with prices including tax. You type the VAT rate for your state yourself; the app doesn't know state rates.</p>
+<ul class="feature-list">
+  <li><b>Liquor only</b> — A bill with only VAT drinks is issued as one VAT invoice.</li>
+  <li><b>Food and liquor together</b> — The guest pays one total, but the app makes <b>two invoices</b>: a GST invoice for food and other drinks, and a VAT invoice for liquor. The payment window shows the split.</li>
+  <li><b>What a mixed bill can't take</b> — Coupons, loyalty points, credit notes and change credit. Bill the liquor separately to use them.</li>
+  <li><b>E-invoices and e-way bills</b> — They don't apply to a VAT invoice.</li>
+</ul>
+<div class="callout warn"><span class="callout-title">Check with your accountant</span>Rates, state levies and what must be printed on a liquor invoice differ by state. The app applies a percentage of the price and nothing more. It doesn't print a separate VAT registration number, and it doesn't keep excise registers.</div>
+<h4 class="flow-title">Alcohol rules</h4>
+<p>Everything on the Drinks tab counts as alcohol, and so does any item billed under VAT. <b>Settings → Alcohol rules</b> has two rules, which apply to the whole business.</p>
+<ul class="feature-list">
+  <li><b>Last orders</b> — A time after which no alcohol can be ordered at the till, on an open bill or from a guest's phone, until the next business day starts. Bills already open can still be paid.</li>
+  <li><b>Dry days</b> — Dates when alcohol can't be sold all day, each with an optional note.</li>
+</ul>
+<p>On the POS, blocked drinks are greyed out with "Dry day: no alcohol today" or "Last orders for alcohol have passed".</p>
+<div class="callout note"><span class="callout-title">No age check</span>The app doesn't ask for or record a guest's age or ID. Your staff must check it.</div>
+<p>Two more choices belong to each outlet: whether offers may apply to liquor (see <a href="#flow-offers">Offers</a>) and whether guests may order alcohol from their phones (see <a href="#mod-qr-menu">QR menu</a>).</p>
+<div class="callout note"><span class="callout-title">Finding it in Settings</span><b>Alcohol rules</b> is in the Settings section named after your business: <b>Cafe</b>, <b>Bar</b> or <b>Cafe &amp; bar</b>.</div>

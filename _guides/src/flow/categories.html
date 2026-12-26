@@ -1,0 +1,48 @@
+<h4 class="flow-title">Creating a category</h4>
+<div class="flow">
+  <div class="flow-meta"><span class="badge perm">Requires: products.create</span></div>
+  <ol>
+    <li>On the <b>Categories</b> tab, click <span class="btn">+ New category</span>.</li>
+    <li>Enter a <span class="field-label">Name</span>, and a <span class="field-label">Description</span> if you like.</li>
+    <li>Click <span class="btn">Create</span>.</li>
+  </ol>
+  <p><b>Validation:</b> The name is required and must not already be used.</p>
+</div>
+
+<h4 class="flow-title">Creating a subcategory</h4>
+<div class="flow">
+  <div class="flow-meta"><span class="badge perm">Requires: products.create</span></div>
+  <ol>
+    <li>Click the arrow to expand the category.</li>
+    <li>Click <span class="btn secondary">+ New subcategory</span>, enter a name and click <span class="btn">Create</span>.</li>
+  </ol>
+</div>
+
+<h4 class="flow-title">Editing, deactivating or activating</h4>
+<div class="flow">
+  <div class="flow-meta"><span class="badge perm">Requires: products.update</span></div>
+  <ol>
+    <li>On the category or subcategory, click <span class="btn secondary">Edit</span> to change its name or description, then <span class="btn">Save</span>.</li>
+    <li>Or click <b>Deactivate</b> to switch it off, and <b>Activate</b> to bring it back.</li>
+  </ol>
+  <p><b>System response:</b> Deactivating happens at once, with <span class="btn secondary">Undo</span>. Products in it stay active.</p>
+</div>
+
+<h4 class="flow-title">Deleting a subcategory</h4>
+<div class="flow">
+  <div class="flow-meta"><span class="badge perm">Requires: products.delete</span></div>
+  <ol>
+    <li>Expand the category and click <span class="btn danger">Delete</span> on the subcategory.</li>
+    <li>Enter your own password and confirm.</li>
+  </ol>
+  <p><b>System response:</b> "Subcategory deleted". This can't be undone. Categories themselves can only be deactivated.</p>
+</div>
+
+<h4 class="flow-title">Moving many products to a category</h4>
+<div class="flow">
+  <div class="flow-meta"><span class="badge perm">Requires: products.update</span></div>
+  <ol>
+    <li>On the <b>Products</b> tab, tick the products and choose <b>Category</b>.</li>
+    <li>Pick the category and subcategory (or No category), check the preview and apply.</li>
+  </ol>
+</div>

@@ -1,0 +1,47 @@
+<p><b>Module overview.</b> <b>Sales</b> holds every bill you have made. From here you reprint an invoice, send it on WhatsApp, collect money still due, and void or refund a sale.</p>
+<p>Viewing needs <span class="badge perm">sales.view</span>. The page is hidden while your active location is a warehouse.</p>
+<p><b>UI tour.</b> The list shows Invoice, Customer, Date, Location (if you have several), Cashier, Total, Paid, Balance and Status. <span class="btn secondary">Details</span> opens the sale in a side panel. On a phone, tap the row, or use its <b>⋯</b> menu.</p>
+<p><b>Micro-features:</b></p>
+<ul class="feature-list">
+  <li><b>Search and filters</b> — search by invoice number, and filter by status, date and location. Date has shortcuts for Today, Yesterday, Last 7 days, This month and Last month.</li>
+  <li><b>Saved views</b> — <span class="btn secondary">+ Save view</span> keeps a set of filters under a name, up to 10, in that browser only.</li>
+  <li><b>WhatsApp</b> — opens WhatsApp with the bill written out as text: items, totals, amount paid and balance. It doesn't attach the PDF. The button works only for a saved customer with a phone number.</li>
+  <li><b>Sale details</b> — items with the batches they came from, discounts, tax, charges, payments, warranty, who billed it and any refunds.</li>
+  <li><b>Same bill</b> — at a bar, a bill with liquor makes two invoices. Each shows a link to the other with its own print button. Voiding or refunding one changes only that invoice. To undo the whole bill, do both.</li>
+  <li><b>Print invoice</b> — reprint at any time.</li>
+  <li><b>Record payment</b> — collect money due on this invoice without leaving it.</li>
+  <li><b>TCS</b> — note tax collected at source on the invoice. It is for your records only and never changes the total. Ask your accountant whether it applies to you.</li>
+  <li><b>Delivery challans issued</b> — lists challans made against the invoice. To make one, start from <a href="#flow-challans">Delivery Challans</a>.</li>
+  <li><b>Activity</b> — who created, voided or refunded the sale, when, and the reason they gave.</li>
+</ul>
+
+<h4 class="flow-title">Statuses</h4>
+<div class="table-scroll">
+<table>
+  <thead><tr><th>Status</th><th>Meaning</th><th>What you can still do</th></tr></thead>
+  <tbody>
+    <tr><td><b>Active</b></td><td>A normal sale, paid or on credit.</td><td>Void, refund, collect payment</td></tr>
+    <tr><td><b>Partially refunded</b></td><td>Some items came back.</td><td>Refund the rest, collect payment. It can no longer be voided.</td></tr>
+    <tr><td><b>Refunded</b></td><td>Everything came back.</td><td>View and print only</td></tr>
+    <tr><td><b>Voided</b></td><td>The whole bill was cancelled.</td><td>View and print only</td></tr>
+  </tbody>
+</table>
+</div>
+
+<h4 class="flow-title">Void or refund?</h4>
+<div class="table-scroll">
+<table>
+  <thead><tr><th></th><th>Void</th><th>Refund</th></tr></thead>
+  <tbody>
+    <tr><td>Use it when</td><td>The bill was a mistake</td><td>The customer brings goods back</td></tr>
+    <tr><td>Covers</td><td>The whole bill</td><td>Any items and quantities, in one go or several</td></tr>
+    <tr><td>Who</td><td><span class="badge perm">sales.cancel</span></td><td><span class="badge perm">sales.refund</span>. A cashier can be given this with <b>Handle refunds</b> on their user; other cashiers send a <a href="#mod-refund-requests">refund request</a>.</td></tr>
+    <tr><td>Time limit</td><td>12 hours by default</td><td>7 days by default</td></tr>
+    <tr><td>Stock</td><td colspan="2">Returns to the same batches. For menu items you choose whether the food was made.</td></tr>
+    <tr><td>Money</td><td colspan="2">Cash from the register, or the customer's credit balance. Walk-ins always get cash.</td></tr>
+  </tbody>
+</table>
+</div>
+<p>Change both time limits in Settings under <b>Sales rules</b>. A limit of 0 means no limit.</p>
+<div class="callout note"><span class="callout-title">Points and coupons</span>A void or full refund takes back the points earned, returns the points spent and frees the coupon to be used again. A partial refund adjusts points in proportion and leaves the coupon used.</div>
+<div class="callout warn"><span class="callout-title">E-invoice and e-way bill don't work yet</span>RetailFlow isn't connected to a GST provider, so it can't make either one and shows no button for them. Make them on the government portals, and check with your accountant when you need them.</div>

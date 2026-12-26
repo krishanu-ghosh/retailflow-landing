@@ -1,0 +1,72 @@
+<p>A location is a place where you keep stock: a shop, an outlet or a warehouse. Every business starts with one, called "Main Location". Your plan sets how many you can have.</p>
+<p>Open <b>Settings → Business → Manage locations</b>. You need <span class="badge perm">locations.manage</span>, which Owners and Managers have at the start. On a plan with one location the card shows which plan allows more.</p>
+
+<h4 class="flow-title">What the page looks like</h4>
+<ul class="feature-list">
+  <li><b>Search and list</b> — each location's name, code, kind, city and status. The main one has a DEFAULT badge.</li>
+  <li><b>+ New location</b> — shown when your plan allows more than one. On a phone the button says "New location".</li>
+  <li><b>Actions</b> — <span class="btn secondary">Set default</span>, <span class="btn secondary">Food settings</span> (stores in a café or bar) and <span class="btn secondary">Edit</span>. On a phone they are in the row's <b>⋯</b> menu.</li>
+  <li><b>Address</b> — a location can have its own address, set when you add or edit it.</li>
+</ul>
+
+<h4 class="flow-title">Store or warehouse</h4>
+<div class="table-scroll"><table>
+<thead><tr><th></th><th>Store</th><th>Warehouse</th></tr></thead>
+<tbody>
+<tr><td>Holds stock, receives purchases, sends and receives transfers</td><td>Yes</td><td>Yes</td></tr>
+<tr><td>Bills customers</td><td>Yes</td><td>No. POS Billing, sales and customer pages are hidden while it is selected.</td></tr>
+<tr><td>Tables and food settings</td><td>Yes, in a café or bar</td><td>No</td></tr>
+<tr><td>How it looks when selected</td><td>Its name</td><td>Its name in amber with a "Warehouse" tag</td></tr>
+</tbody></table></div>
+
+<h4 class="flow-title">What belongs to each location</h4>
+<ul class="feature-list">
+  <li><b>Stock</b> — every batch sits in one location. Move it with a <a href="#mod-transfers">stock transfer</a>.</li>
+  <li><b>Bills</b> — a sale belongs to the location that was selected when it was made.</li>
+  <li><b>Tills and cash shifts</b> — a till works only at its own location.</li>
+  <li><b>Tables, stations and QR menu</b> — each outlet has its own.</li>
+  <li><b>GSTIN</b> — leave it blank to use your business's GSTIN. A location with its own GSTIN gets its own invoice number series. Ask your accountant which you need.</li>
+  <li><b>People</b> — a user can be limited to certain locations. They then see and work only there. See <a href="#mod-users">Users &amp; Roles</a>.</li>
+</ul>
+<p>Products, prices, customers, suppliers and settings are shared by all locations, except where a page says otherwise.</p>
+
+<h4 class="flow-title">Fields</h4>
+<div class="table-scroll"><table>
+<thead><tr><th>Field</th><th>Rules</th></tr></thead>
+<tbody>
+<tr><td>Name</td><td>Required.</td></tr>
+<tr><td>Code</td><td>A short code of your own. Left blank, RetailFlow makes one such as LOC-000002.</td></tr>
+<tr><td>Kind</td><td>Store or Warehouse.</td></tr>
+<tr><td>Table service (stores only)</td><td>Cafés and bars. Switches on tables and the floor view for this outlet.</td></tr>
+<tr><td>GSTIN</td><td>15 characters, checked for typing mistakes.</td></tr>
+<tr><td>Status</td><td>ACTIVE or INACTIVE. Only when editing.</td></tr>
+<tr><td>City, State</td><td>Optional. There is no field for a full street address.</td></tr>
+</tbody></table></div>
+
+<h4 class="flow-title">Statuses</h4>
+<div class="table-scroll"><table>
+<thead><tr><th>Status</th><th>Meaning</th></tr></thead>
+<tbody>
+<tr><td><span class="pill">ACTIVE</span></td><td>In use.</td></tr>
+<tr><td><span class="pill">INACTIVE</span></td><td>Closed by you. It can't be selected, but its history stays. You can make it active again.</td></tr>
+<tr><td><span class="pill">SUSPENDED</span></td><td>Blocked by RetailFlow. You can't change it. Contact support.</td></tr>
+</tbody></table></div>
+
+<h4 class="flow-title">Food settings (cafés and bars)</h4>
+<p>Each store has its own. You need <span class="badge perm">settings.manage</span>.</p>
+<div class="table-scroll"><table>
+<thead><tr><th>Setting</th><th>Starts as</th><th>What it does</th></tr></thead>
+<tbody>
+<tr><td>Order types this outlet takes</td><td>For here and Takeaway</td><td>Add Delivery if you deliver. At least one must stay on.</td></tr>
+<tr><td>The POS starts on</td><td>For here</td><td>The order type a new bill begins with.</td></tr>
+<tr><td>Packing charge</td><td>None</td><td>Per order or per item. Type the amount in ₹ before GST.</td></tr>
+<tr><td>Service charge (%)</td><td>0</td><td>Dine-in bills only. The guest can ask to have it taken off, because it is optional.</td></tr>
+<tr><td>When guests pay</td><td>Pay first in a cafe. Pay after eating in a bar or cafe &amp; bar.</td><td>Pay first means paying at the counter when ordering. Pay after eating means opening a bill and paying at the end.</td></tr>
+<tr><td>Offers on liquor</td><td>Allowed</td><td>Bars only. Allowed; allowed, but not shown to guests; or not allowed. Follow your state's excise rules.</td></tr>
+<tr><td>Table sharing</td><td>Off</td><td>With table service. Lets two groups have separate bills on one table.</td></tr>
+<tr><td>Free a paid table after (minutes)</td><td>20</td><td>With table service. 0 to 240. How long after payment a table is shown as free by itself.</td></tr>
+</tbody></table></div>
+
+<h4 class="flow-title">The default location</h4>
+<p>One active location is always the default. RetailFlow uses it when nothing else says which location to use. If you make the default inactive, another active location takes over, a store before a warehouse.</p>
+<div class="callout warn"><span class="callout-title">Before you close a location</span>Move its stock first, finish its transfers, and settle its open bills. Stock left behind stays in the closed location and can't be sold until you open it again.</div>

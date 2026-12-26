@@ -1,0 +1,487 @@
+<p>These steps are for RetailFlow's own team. "Any admin" means both tiers. The full list of who can do what is in <a href="#sec-5-4">Platform administration access</a>.</p>
+
+<h4 class="flow-title">Signing in and out</h4>
+<div class="flow">
+  <div class="flow-meta"><span class="badge perm">Requires: any admin</span></div>
+  <ol>
+    <li>Open the sign-in page for your tier. Admins and Super Admins use separate pages.</li>
+    <li>Enter <span class="field-label">Email</span> and <span class="field-label">Password</span> and click <span class="btn">Sign in</span>.</li>
+    <li>To leave, click your name at the bottom of the sidebar and choose <b>Sign out</b>. On a phone it is under Menu.</li>
+  </ol>
+  <p><b>System response:</b> You land on the Dashboard. Signing out ends only the sign-in on this device.</p>
+</div>
+
+<h4 class="flow-title">Finding anything with quick search</h4>
+<div class="flow">
+  <div class="flow-meta"><span class="badge perm">Requires: any admin</span></div>
+  <ol>
+    <li>Press <kbd>Ctrl</kbd> + <kbd>K</kbd> (<kbd>⌘</kbd> + <kbd>K</kbd> on a Mac), or click the search box.</li>
+    <li>Type at least 2 characters of a business, owner's email or phone, invoice number or UTR.</li>
+    <li>Use <kbd>↑</kbd> <kbd>↓</kbd> to move, <kbd>Enter</kbd> to open and <kbd>Esc</kbd> to close.</li>
+    <li>To act straight away, start with <b>extend</b>, <b>pay</b>, <b>suspend</b> or <b>reactivate</b> and then the name.</li>
+  </ol>
+  <p><b>System response:</b> Extend and Record payment open their form. Suspend and Reactivate happen as soon as you choose them, with <b>Undo</b> in the message. Up to 6 businesses and 5 invoices are listed. Demos can't be extended or billed here.</p>
+</div>
+
+<h4 class="flow-title">Setting a target</h4>
+<div class="flow">
+  <div class="flow-meta"><span class="badge perm">Requires: Super Admin</span></div>
+  <ol>
+    <li>On the Dashboard, click <span class="btn">Add target</span>. On a phone it is under ⋯.</li>
+    <li>Enter a <span class="field-label">Name</span>, choose what it <span class="field-label">Tracks</span>, and enter the <span class="field-label">Target value</span>.</li>
+    <li>Pick <span class="field-label">Due by (optional)</span> if you want it judged On track or Behind.</li>
+    <li>Click <span class="btn">Save</span>.</li>
+    <li>Use the edit or delete option on a target to change or remove it.</li>
+  </ol>
+  <p><b>Validation:</b> The value can't be negative. A new target's due date can't be in the past.</p>
+  <p><b>System response:</b> The target shows on every admin's dashboard. Progress is measured from the number on the day you created it. Changing what it tracks starts that again.</p>
+</div>
+
+<h4 class="flow-title">Searching, filtering and sorting businesses</h4>
+<div class="flow">
+  <div class="flow-meta"><span class="badge perm">Requires: any admin</span></div>
+  <ol>
+    <li>Open <b>Businesses</b> and type in the search box.</li>
+    <li>Open <b>Filters</b> and choose Status, Last active, Category, Tier or Type.</li>
+    <li>Choose a sort order, or click a column heading.</li>
+    <li>Remove one filter from its chip, or all of them with <span class="btn secondary">Clear</span>.</li>
+  </ol>
+  <p><b>System response:</b> The list updates as you go. If nothing fits, it says "No businesses match your search/filters".</p>
+</div>
+
+<h4 class="flow-title">Saving a view</h4>
+<div class="flow">
+  <div class="flow-meta"><span class="badge perm">Requires: any admin</span></div>
+  <ol>
+    <li>On Businesses or Payments, set the search, filters and sort you want.</li>
+    <li>Click <span class="btn secondary">Views</span> (on a phone, ⋯ then <b>Saved views</b>).</li>
+    <li>Type a name and click <span class="btn">Save</span>.</li>
+    <li>Open the same menu to use a view, or click its bin icon to delete it.</li>
+  </ol>
+  <p><b>Validation:</b> Up to 80 characters. You can't use the same name twice on the same page.</p>
+  <p><b>System response:</b> The view is saved for you only and also appears in quick search. It doesn't remember the page number.</p>
+</div>
+
+<h4 class="flow-title">Acting on several businesses at once</h4>
+<div class="flow">
+  <div class="flow-meta"><span class="badge perm">Requires: any admin</span></div>
+  <ol>
+    <li>Tick the businesses. On a phone, press and hold a row, then tap others.</li>
+    <li>You can change page or filter; the ticks stay.</li>
+    <li>Choose <span class="btn secondary">Suspend</span>, <span class="btn secondary">Reactivate</span>, <span class="btn secondary">Extend</span> or <span class="btn secondary">Export CSV</span>.</li>
+    <li>For Extend, fill in one form for all of them. Trial extension is offered only when all of them are trials.</li>
+    <li>Clear the selection when you finish.</li>
+  </ol>
+  <p><b>System response:</b> Suspend and Reactivate happen at once and can be undone from the message. Demos are skipped when extending. If some fail, the message names them; the rest go through. The CSV holds only the ticked businesses, with owner contact, category, plan, status, subscription end, users, who onboarded them and when.</p>
+</div>
+
+<h4 class="flow-title">Creating a business</h4>
+<div class="flow">
+  <div class="flow-meta"><span class="badge perm">Requires: any admin</span></div>
+  <ol>
+    <li>Open <b>Businesses</b> and click <span class="btn">+ New business</span>.</li>
+    <li>Enter <span class="field-label">Business name</span>, the owner's first and last name, <span class="field-label">Owner email</span> and <span class="field-label">Owner password (min 8)</span>. <span class="btn secondary">Generate</span> makes a strong password.</li>
+    <li>Choose the <span class="field-label">Business type</span>. For a cafe or bar, tick or untick <b>First outlet has table service</b>. It starts ticked for Bar and Cafe &amp; Bar, and unticked for Cafe.</li>
+    <li>Choose the <span class="field-label">Category</span>: Standard, Test, Early access program or Free trial.</li>
+    <li>Choose the <span class="field-label">Subscription tier</span>, <span class="field-label">Max user accounts</span> and <span class="field-label">Billing period</span>. The tier marked "(default)" is the usual one for that business type.</li>
+    <li>Set <span class="field-label">Subscription validity</span>. It starts at 1 month. A free trial ignores this and uses the trial length from Settings.</li>
+    <li>Fill in <b>Business details</b> and <b>GST compliance</b>. GST registration type starts as Unregistered. Tick <b>E-invoicing applicable</b> only when the business confirms it crosses the turnover limit; ask them to check with their accountant.</li>
+    <li>Optionally add the UPI ID and UPI name for the QR code at checkout.</li>
+    <li>Optionally add starter product categories. Press <kbd>Enter</kbd> or a comma after each. Cafes and bars start with Hot drinks, Cold drinks, Food, Packaged goods and Ingredients.</li>
+    <li>Untick any <span class="field-label">Sidebar modules</span> the business doesn't need.</li>
+    <li>Click <span class="btn">Create business</span>.</li>
+  </ol>
+  <p><b>Validation:</b> The password needs 8 or more characters with a letter and a number. The owner's email must not be in use already. A Standard business also needs GSTIN, legal name, address, city, state and postal code. A GSTIN has 15 characters. You can add up to 20 starter categories.</p>
+  <p><b>System response:</b> The business is created with its owner and a first location called "Main Location". If email is set up, the owner gets a welcome email with their sign-in details. If it isn't, pass them on yourself. The owner must choose their own password at the first sign-in.</p>
+</div>
+
+<h4 class="flow-title">Editing a business and its limits</h4>
+<div class="flow">
+  <div class="flow-meta"><span class="badge perm">Requires: any admin</span></div>
+  <ol>
+    <li>Open the business, click <b>More</b>, then <b>Edit business</b>.</li>
+    <li>Change its details, <span class="field-label">Category</span>, tier, billing period, GST details or UPI.</li>
+    <li>Change the account limits, sidebar modules or tier overrides.</li>
+    <li>Click <span class="btn">Save</span>.</li>
+  </ol>
+  <p><b>Validation:</b> Users and locations must be at least 1. Use 0 for unlimited SKUs or sales. Free trial can't be chosen for a business that isn't already on one. The business type is changed separately.</p>
+  <p><b>System response:</b> Changes apply at once. The owner is emailed if the business name or contact email changed; an old contact email is told too. Changing the tier resets the limits to that tier's and clears the billing period.</p>
+  <div class="callout warn"><span class="callout-title">Tier changes here are not billed</span>Editing the tier issues no invoice and gives no credit for unused time. When the business is paying for the change, use Record payment. If you change the tier and set your own limits together, your limits are kept. If only the limits fail to save, a separate message says so.</div>
+</div>
+
+<h4 class="flow-title">Choosing which locations to keep</h4>
+<div class="flow">
+  <div class="flow-meta"><span class="badge perm">Requires: any admin</span></div>
+  <ol>
+    <li>This appears when you save a location limit lower than the active locations.</li>
+    <li>Tick the locations to keep, up to the new limit.</li>
+    <li>Leave <b>Merge stock from the deactivated locations into one that stays active</b> ticked and choose the <span class="field-label">Merge destination</span>, or untick it to leave stock where it is.</li>
+    <li>Check the open bills listed for the other locations.</li>
+    <li>Click <span class="btn">Continue</span>.</li>
+  </ol>
+  <p><b>Validation:</b> Choose at least one location. The merge destination must be one you keep.</p>
+  <p><b>System response:</b> The others are deactivated, not deleted. Their open bills are <b>cancelled</b>, held tables are cleared and waiting guest requests are declined. If the default location goes, another becomes the default.</p>
+</div>
+
+<h4 class="flow-title">Changing the business type</h4>
+<div class="flow">
+  <div class="flow-meta"><span class="badge perm">Requires: any admin</span></div>
+  <ol>
+    <li>Open the business, click <b>More</b>, then <b>Change business type</b>.</li>
+    <li>Choose the new type and read what will change.</li>
+    <li>Enter a <span class="field-label">Reason</span>. It is saved in the activity log.</li>
+    <li>Click <span class="btn">Change type and sign everyone out</span>.</li>
+  </ol>
+  <p><b>Validation:</b> The reason can be up to 500 characters. A cafe or bar with open bills can't become Retail / Industry until they are settled or cancelled. Demos can't be changed.</p>
+  <p><b>System response:</b> Nothing is deleted; screens are shown or hidden to match. Every user is signed out. Moving to a cafe or bar type adds missing station roles and kitchen stations, and turns on pack sizes if the tier allows it. Moving back to Retail / Industry turns off "open shift needed to bill". Do it outside business hours.</p>
+</div>
+
+<h4 class="flow-title">Suspending or reactivating a business</h4>
+<div class="flow">
+  <div class="flow-meta"><span class="badge perm">Requires: any admin</span></div>
+  <ol>
+    <li>In the Businesses list, open the row's ⋯ menu.</li>
+    <li>Choose <span class="btn secondary">Suspend</span> or <span class="btn secondary">Activate</span>.</li>
+  </ol>
+  <p><b>System response:</b> There is no confirmation. All its users lose access at once, and the message has <b>Undo</b>. Data is kept and the subscription dates don't move. Activating restores access.</p>
+</div>
+
+<h4 class="flow-title">Logging out every user of a business</h4>
+<div class="flow">
+  <div class="flow-meta"><span class="badge perm">Requires: any admin</span></div>
+  <ol>
+    <li>Open the business, click <b>More</b>, then <b>Log out all users</b>.</li>
+    <li>Type a reason if you like.</li>
+    <li>Click <span class="btn danger">Log out everyone</span>.</li>
+  </ol>
+  <p><b>System response:</b> Everyone is signed out immediately and can sign in again.</p>
+</div>
+
+<h4 class="flow-title">Deleting a business</h4>
+<div class="flow">
+  <div class="flow-meta"><span class="badge perm">Requires: Super Admin</span></div>
+  <ol>
+    <li>In the Businesses list, open the row's ⋯ menu and choose <span class="btn danger">Delete</span>.</li>
+    <li>Type the exact business name, and a reason if you like.</li>
+    <li>Click <span class="btn danger">Permanently delete</span>.</li>
+  </ol>
+  <p><b>Validation:</b> The button works only when the name matches.</p>
+  <p><b>System response:</b> The business and all its data are removed: users, sales, stock, purchases, photos and payment proofs. Only the subscription invoices and credit notes RetailFlow issued are kept, for GST records.</p>
+  <div class="callout danger"><span class="callout-title">This can't be undone</span>Ask the owner to export what they need first. To stop access only, suspend the business.</div>
+</div>
+
+<h4 class="flow-title">Adding an internal note</h4>
+<div class="flow">
+  <div class="flow-meta"><span class="badge perm">Requires: any admin</span></div>
+  <ol>
+    <li>Open the business and find <b>Internal notes</b> in Details. On a phone it is the last card.</li>
+    <li>Type the note, up to 2,000 characters.</li>
+    <li>Click <span class="btn">Add note</span> or press <kbd>Ctrl</kbd> + <kbd>Enter</kbd>.</li>
+  </ol>
+  <p><b>System response:</b> Only admins see it, with your name and the time. You can delete your own notes; a Super Admin can delete any. The note's text also appears in Activity and stays there after the note is deleted.</p>
+</div>
+
+<h4 class="flow-title">Adding a user to a business</h4>
+<div class="flow">
+  <div class="flow-meta"><span class="badge perm">Requires: any admin</span></div>
+  <ol>
+    <li>Open the business and its <b>Users</b> tab.</li>
+    <li>Click <span class="btn">Add user</span>.</li>
+    <li>Enter the name, email and a temporary password, and choose a role.</li>
+    <li>Click <span class="btn">Create user</span>.</li>
+  </ol>
+  <p><b>Validation:</b> The email must not be in use. The password needs 8 or more characters with a letter and a number. The button is greyed out when all seats are used. Only the standard roles are offered; the owner assigns custom roles.</p>
+  <p><b>System response:</b> The user can sign in at once and must choose their own password first. Give them the temporary one yourself.</p>
+</div>
+
+<h4 class="flow-title">Editing, resetting, disabling or deleting a user</h4>
+<div class="flow">
+  <div class="flow-meta"><span class="badge perm">Requires: any admin</span></div>
+  <ol>
+    <li>Open the business's <b>Users</b> tab and the user's ⋯ menu.</li>
+    <li><b>Edit</b> changes the name, email or role.</li>
+    <li><b>Reset password</b> sets a temporary password. Pass it to the user safely.</li>
+    <li><b>Disable</b> blocks sign-in; <b>Enable</b> restores it.</li>
+    <li><b>Delete</b> removes the account: type the user's email, a reason if you like, and click <span class="btn danger">Permanently delete</span>.</li>
+  </ol>
+  <p><b>Validation:</b> Deleting needs the exact email.</p>
+  <p><b>System response:</b> Resetting or disabling signs the user out at once. Disable can be undone from the message. Delete can't be undone, so prefer Disable for someone who has left.</p>
+</div>
+
+<h4 class="flow-title">Entering a business as a user</h4>
+<div class="flow">
+  <div class="flow-meta"><span class="badge perm">Requires: Impersonate</span></div>
+  <ol>
+    <li>Get the owner's agreement and write an internal note saying why.</li>
+    <li>Open the business's <b>Users</b> tab, then the user's ⋯ menu, and choose <b>Enter as</b>.</li>
+    <li>Read "Enter as user" and confirm.</li>
+    <li>Look into the problem. You see what that user sees.</li>
+    <li>Click <span class="btn">Exit to admin</span> in the amber banner when you finish.</li>
+  </ol>
+  <p><b>Validation:</b> The business and the user must both be active.</p>
+  <p><b>System response:</b> You leave the admin console and land on that business's dashboard. A banner shows "Impersonating" with the user and business names. Leaving returns you to the console.</p>
+  <div class="callout warn"><span class="callout-title">Your actions count as theirs</span>Bills, edits and deletions you make are real and are saved under that user's name, not yours. Look rather than change, and tell the owner about anything you did change. You can't turn on phone notifications, or set the password of a user who still has a temporary one.</div>
+</div>
+
+<h4 class="flow-title">Managing a business's locations</h4>
+<div class="flow">
+  <div class="flow-meta"><span class="badge perm">Requires: any admin</span></div>
+  <ol>
+    <li>Open the business's <b>Locations</b> tab and a location's ⋯ menu.</li>
+    <li>For an active location choose <b>Deactivate</b> or <b>Suspend</b>. For an inactive one choose <b>Activate</b> or <b>Suspend</b>. For a suspended one choose <b>Unsuspend</b>.</li>
+    <li>To remove a location with no history, choose <b>Delete</b> and confirm.</li>
+  </ol>
+  <p><b>Validation:</b> The only active location can't be deactivated or suspended, nor can one with a stock transfer on the way. Open bills block Deactivate but not Suspend. A location with transactions can't be deleted.</p>
+  <p><b>System response:</b> The change applies at once. The business can reactivate an inactive location itself, but only an admin can lift a suspension.</p>
+</div>
+
+<h4 class="flow-title">Recording a subscription payment</h4>
+<div class="flow">
+  <div class="flow-meta"><span class="badge perm">Requires: Record payments</span></div>
+  <ol>
+    <li>Open the business and click <span class="btn">Record payment</span>. It is also on the dashboard and in quick search.</li>
+    <li>Choose the <span class="field-label">Tier</span> and <span class="field-label">Billing period</span>. Only priced periods are offered.</li>
+    <li>If you agreed a <span class="field-label">Discount</span>, enter it and the <span class="field-label">Discount reason</span>.</li>
+    <li>If the business has no GSTIN, choose the <span class="field-label">Place of supply</span>. With a GSTIN, the state comes from it.</li>
+    <li>Check the preview: the current plan, this payment, the new validity, the GST split and the total.</li>
+    <li>For a renewal, leave <b>Extend the subscription to the end of the paid period</b> ticked. Untick it only if that time was already given.</li>
+    <li>If the business is over the new tier's limits, choose what to switch off (next flow).</li>
+    <li>Choose the <span class="field-label">Method</span>: UPI, Bank transfer, Cash, Cheque, Card or Other. Enter the UTR / transaction ID or cheque number and the <span class="field-label">Paid on</span> date.</li>
+    <li>Optionally add a proof picture and notes.</li>
+    <li>Click <span class="btn">Record ₹…</span>, which shows the total.</li>
+  </ol>
+  <p><b>Validation:</b> UPI, bank transfer and cheque need a number. The date can't be in the future. The discount can't be more than the price. Proof must be JPG, PNG or WebP, up to 5 MB. The billing profile must have a legal name, GSTIN and state.</p>
+  <p><b>System response:</b> An invoice is issued and the subscription is updated. The first payment turns a free trial into Standard. A waiting extension request is closed. GST is split into CGST and SGST within RetailFlow's state, or charged as IGST outside it.</p>
+</div>
+
+<h4 class="flow-title">Moving a business to another tier with a payment</h4>
+<div class="flow">
+  <div class="flow-meta"><span class="badge perm">Requires: Record payments</span></div>
+  <ol>
+    <li>In Record payment, choose the new tier. The form marks it <b>Upgrade</b> or <b>Downgrade</b>.</li>
+    <li>Check the credit for unused paid time and the day the change happens.</li>
+    <li>If the business is over the limits, pick <b>Users to lock</b> (the owner always stays), <b>Locations to deactivate</b> and <b>Products to deactivate</b>. "Pick the N newest" chooses products for you.</li>
+    <li>For <span class="field-label">Stock at the deactivated locations</span>, leave it there or move it to a location that stays.</li>
+    <li>Finish the payment. If the credit covers the whole price the button reads "Change to … — nothing to pay", and a ₹0 invoice is issued.</li>
+  </ol>
+  <p><b>Validation:</b> You must choose enough of each to fit the new limits, and keep at least one location.</p>
+  <p><b>System response:</b> The tier changes at once, or on the scheduled date for a downgrade that waits. Your choices are applied at that moment. If the business added more in the meantime, the newest extras are switched off too. Locked users are signed out, and open bills at deactivated locations are cancelled. Nothing is deleted. The new limits replace any special limits you had set.</p>
+</div>
+
+<h4 class="flow-title">Finding and exporting payments</h4>
+<div class="flow">
+  <div class="flow-meta"><span class="badge perm">Requires: any admin</span></div>
+  <ol>
+    <li>Open <b>Payments</b>.</li>
+    <li>Search by invoice, business or UTR, or filter by Status, Method and Paid on dates.</li>
+    <li>Click <span class="btn secondary">View</span> on a row to open the invoice.</li>
+    <li>Click <span class="btn secondary">Export CSV</span> or <span class="btn secondary">Export Excel</span> to download what matches.</li>
+  </ol>
+  <p><b>System response:</b> A file holds up to 10,000 payments, with invoice, GSTIN, place of supply, period, taxable value, CGST, SGST, IGST and total. Use it to match your bank statement and share with your accountant.</p>
+</div>
+
+<h4 class="flow-title">Adding proof or notes to a payment</h4>
+<div class="flow">
+  <div class="flow-meta"><span class="badge perm">Requires: Record payments</span></div>
+  <ol>
+    <li>Open the payment.</li>
+    <li>Attach or replace the proof picture.</li>
+    <li>Edit <span class="field-label">Notes</span> and click <span class="btn">Save notes</span>.</li>
+  </ol>
+  <p><b>Validation:</b> Notes can be up to 2,000 characters.</p>
+  <p><b>System response:</b> Proof and notes are the only things you can change on a recorded payment. The business doesn't see them.</p>
+</div>
+
+<h4 class="flow-title">Voiding or refunding a payment</h4>
+<div class="flow">
+  <div class="flow-meta"><span class="badge perm">Requires: Super Admin</span></div>
+  <ol>
+    <li>Open the payment and click <span class="btn danger">Void / refund</span>.</li>
+    <li>Enter the <span class="field-label">Reason (printed on the credit note)</span>.</li>
+    <li>Tick <b>Money was returned to the business (mark as refunded, not voided)</b> if you have paid it back.</li>
+    <li>Leave the option to pull the subscription expiry back ticked if the time should go too.</li>
+    <li>Click <span class="btn danger">Void payment</span>, or <span class="btn danger">Refund payment</span> if you ticked the refund box.</li>
+  </ol>
+  <p><b>Validation:</b> Only a payment that is Paid can be voided, and only in full.</p>
+  <p><b>System response:</b> A GST credit note for the full amount is issued and the invoice stays on record. This can't be undone. A scheduled tier change is cancelled. A tier change that already happened is <b>not</b> reversed, and a converted trial stays Standard; use Edit business if you need to. The app doesn't send the money back; do that yourself.</p>
+</div>
+
+<h4 class="flow-title">Extending a subscription without a payment</h4>
+<div class="flow">
+  <div class="flow-meta"><span class="badge perm">Requires: any admin</span></div>
+  <ol>
+    <li>Open the business, click <b>More</b>, then <b>Extend subscription</b>. The dashboard, bulk bar and quick search offer it too.</li>
+    <li>Choose the type: Complimentary (goodwill), Trial extension, or Correction (a wrong date).</li>
+    <li>Set <span class="field-label">Extend by</span>. It starts at 1 month, or 7 days for a trial.</li>
+    <li>Enter a <span class="field-label">Reason</span> and save.</li>
+  </ol>
+  <p><b>Validation:</b> The reason needs 5 to 500 characters. Demos can't be extended.</p>
+  <p><b>System response:</b> The time is added to the current end date, or counted from today if it has expired. The owner is emailed, if email is set up. A waiting extension request is closed. It shows under Unpaid expiry changes. If the business has paid, use Record payment instead so that it gets an invoice.</p>
+</div>
+
+<h4 class="flow-title">Answering an extension request</h4>
+<div class="flow">
+  <div class="flow-meta"><span class="badge perm">Requires: any admin</span></div>
+  <ol>
+    <li>Open <b>Businesses</b>. Those waiting show "Extension requested"; the dashboard lists them too.</li>
+    <li>Open the business.</li>
+    <li>To agree, click <span class="btn">Extend</span>, or record a payment.</li>
+    <li>To refuse, click <span class="btn secondary">Reject</span>, enter a reason if you like, and click <span class="btn danger">Reject request</span>.</li>
+  </ol>
+  <p><b>Validation:</b> The reason can be up to 500 characters.</p>
+  <p><b>System response:</b> Rejecting leaves the subscription as it is. Your reason is shown to the business, and it can ask again. If another admin has already answered, there is nothing left to reject.</p>
+</div>
+
+<h4 class="flow-title">Shrinking a subscription (testing)</h4>
+<div class="flow">
+  <div class="flow-meta"><span class="badge perm">Requires: any admin</span></div>
+  <ol>
+    <li>Open the business, click <b>More</b>, then <b>Shrink subscription (testing)</b>.</li>
+    <li>Choose how much time to take off and confirm.</li>
+  </ol>
+  <p><b>System response:</b> The end date moves back, and the business may expire at once. This is only for testing how expiry looks on our own test accounts. Never use it on a real customer.</p>
+</div>
+
+<h4 class="flow-title">Creating or editing a tier</h4>
+<div class="flow">
+  <div class="flow-meta"><span class="badge perm">Requires: Super Admin</span></div>
+  <ol>
+    <li>Open <b>Tiers</b> and click <span class="btn">+ New tier</span>, or edit an existing one.</li>
+    <li>For a new tier, enter a <span class="field-label">Slug</span>: a short permanent code in lowercase letters, numbers and underscores.</li>
+    <li>Enter the <span class="field-label">Name</span>, <span class="field-label">Display order</span> (lower comes first) and limits.</li>
+    <li>Enter prices for the periods you offer and leave the others blank.</li>
+    <li>Set customer credit, bulk purchase &amp; sell, the default business types, the badge colour and the locked features.</li>
+    <li>Click <span class="btn">Save</span>.</li>
+  </ol>
+  <p><b>Validation:</b> The slug must be unique and can never change. Users and locations must be at least 1. Prices can't be negative. The badge colour must look like #1a2b3c.</p>
+  <p><b>System response:</b> Locked features and prices apply to every business on the tier straight away. New user, SKU and sales limits reach the businesses still on the tier's old limit; special limits you gave a business stay. A higher location limit reaches them too, but a <b>lower</b> one doesn't: change those businesses one by one. Invoices already issued don't change.</p>
+</div>
+
+<h4 class="flow-title">Deleting a tier</h4>
+<div class="flow">
+  <div class="flow-meta"><span class="badge perm">Requires: Super Admin</span></div>
+  <ol>
+    <li>Move every business off the tier.</li>
+    <li>On <b>Tiers</b>, delete it and confirm.</li>
+  </ol>
+  <p><b>Validation:</b> Built-in tiers, marked System, and tiers in use can't be deleted.</p>
+  <p><b>System response:</b> The tier is removed for good.</p>
+</div>
+
+<h4 class="flow-title">Adding an admin</h4>
+<div class="flow">
+  <div class="flow-meta"><span class="badge perm">Requires: Manage admins</span></div>
+  <ol>
+    <li>Open <b>Admins</b> and click <span class="btn">+ Add admin</span>.</li>
+    <li>Enter <span class="field-label">Name</span>, <span class="field-label">Email</span> and <span class="field-label">Password (min 8)</span>.</li>
+    <li>A Super Admin also chooses the <span class="field-label">Role</span>.</li>
+    <li>Optionally add phone, designation and notes.</li>
+    <li>Click <span class="btn">Create</span>.</li>
+    <li>A Super Admin can then tick Impersonate, Manage admins or Record payments. On a phone, use the admin's ⋯ menu.</li>
+  </ol>
+  <p><b>Validation:</b> The email must be unique among admins. Only a Super Admin can create a Super Admin.</p>
+  <p><b>System response:</b> The admin can sign in at once, with no extra permissions. No email is sent, so give them the password yourself and ask them to change it in Settings.</p>
+</div>
+
+<h4 class="flow-title">Editing, resetting, deactivating or deleting an admin</h4>
+<div class="flow">
+  <div class="flow-meta"><span class="badge perm">Requires: Manage admins</span></div>
+  <ol>
+    <li>Open <b>Admins</b> and the person's ⋯ menu.</li>
+    <li><b>Edit</b> changes their details. Only a Super Admin can change a role.</li>
+    <li><b>Reset password</b> sets a new one.</li>
+    <li><b>Deactivate</b> or <b>Activate</b> stops or restores access, with Undo in the message.</li>
+    <li><b>Delete</b> (Super Admin only): type the admin's name, a reason if you like, and confirm.</li>
+  </ol>
+  <p><b>Validation:</b> You can't deactivate, delete or reset yourself, or change your own role. Admins with Manage admins can't see or change Super Admins.</p>
+  <p><b>System response:</b> Resetting or deactivating signs them out everywhere. Deleting can't be undone; what they did stays in the records.</p>
+</div>
+
+<h4 class="flow-title">Checking and ending admin sign-ins</h4>
+<div class="flow">
+  <div class="flow-meta"><span class="badge perm">Requires: Manage admins</span></div>
+  <ol>
+    <li>Open <b>Admins</b>, the person's ⋯ menu, then <b>Sessions</b>. For yourself, go to Settings, "Where you're signed in".</li>
+    <li>Click <span class="btn secondary">End</span> on one sign-in, or <span class="btn danger">Sign out everywhere</span> for all of them.</li>
+  </ol>
+  <p><b>System response:</b> Those devices are signed out at once. Every admin can manage their own sign-ins without this permission.</p>
+</div>
+
+<h4 class="flow-title">Changing your own profile and password</h4>
+<div class="flow">
+  <div class="flow-meta"><span class="badge perm">Requires: any admin</span></div>
+  <ol>
+    <li>Open <b>Settings</b>.</li>
+    <li>Under <b>Your profile</b>, change your name, phone or notes and save. Only a Super Admin can change their own email and designation here.</li>
+    <li>Under <b>Change password</b>, enter the current password and the new one twice, then click <span class="btn">Change password</span>.</li>
+  </ol>
+  <p><b>Validation:</b> The new password needs 8 or more characters with a letter and a number. If the two don't match you see "New passwords do not match".</p>
+  <p><b>System response:</b> You see "Profile updated" or "Password changed". A new password signs you out everywhere else, but not here.</p>
+</div>
+
+<h4 class="flow-title">Setting up the billing profile</h4>
+<div class="flow">
+  <div class="flow-meta"><span class="badge perm">Requires: Super Admin</span></div>
+  <ol>
+    <li>Open <b>Settings</b>, then <b>Billing profile</b>.</li>
+    <li>Set <span class="field-label">Trial length (days)</span> for new free trials.</li>
+    <li>Enter RetailFlow's legal and trade name, GSTIN, PAN, address, billing email and phone.</li>
+    <li>Set the SAC code (the GST code for services), GST rate and whether tier prices already include GST.</li>
+    <li>Set the invoice and credit note prefixes.</li>
+    <li>Click <span class="btn">Save</span>.</li>
+  </ol>
+  <p><b>Validation:</b> Trial length is 1 to 90 days. The GSTIN must be valid and match the state. Prefixes can be up to 3 characters. Confirm the tax details with your accountant.</p>
+  <p><b>System response:</b> A new trial length applies only to businesses created afterwards. Tax changes apply only to new invoices.</p>
+</div>
+
+<h4 class="flow-title">Entering the GST provider settings</h4>
+<div class="flow">
+  <div class="flow-meta"><span class="badge perm">Requires: Super Admin</span></div>
+  <ol>
+    <li>Open <b>Settings</b>, then the <b>GSP (e-invoicing / e-way-bill) provider</b> card.</li>
+    <li>Enter the provider name, choose Sandbox or Production, and save.</li>
+    <li>Add the credentials with <span class="btn secondary">+ Add field</span> and click <span class="btn">Save credentials</span>.</li>
+  </ol>
+  <p><b>System response:</b> Saved values are never shown again. No provider is connected to the app, so ticking Enabled changes nothing for businesses yet.</p>
+</div>
+
+<h4 class="flow-title">Publishing an announcement</h4>
+<div class="flow">
+  <div class="flow-meta"><span class="badge perm">Requires: Super Admin</span></div>
+  <ol>
+    <li>Open <b>Announcements</b> and click <span class="btn">New announcement</span> (on a phone, New).</li>
+    <li>Enter the <span class="field-label">Title</span> and <span class="field-label">Details</span>.</li>
+    <li>Choose who to <span class="field-label">Show to</span>: all businesses or one tier.</li>
+    <li>Choose the <span class="field-label">Style</span>: Information or Warning.</li>
+    <li>Set <span class="field-label">Starts</span> and <span class="field-label">Ends</span>. They begin as now and 24 hours later.</li>
+    <li>Click <span class="btn">Schedule</span>.</li>
+  </ol>
+  <p><b>Validation:</b> Title up to 120 characters, details up to 1,000. "The end must be after the start."</p>
+  <p><b>System response:</b> It shows as a banner in the business app between those times, and users can dismiss it. Edit it, <b>End now</b> or delete it from its menu.</p>
+</div>
+
+<h4 class="flow-title">Emailing a promotion to owners</h4>
+<div class="flow">
+  <div class="flow-meta"><span class="badge perm">Requires: Super Admin</span></div>
+  <ol>
+    <li>Open <b>Promotions</b>. On a phone, tap <b>New promotion</b>.</li>
+    <li>Choose who gets it: business type, tier, category, account status and subscription. Account status starts as Active. For Expiring soon, set the number of days (7 to start with).</li>
+    <li>Check the number of owners it will reach.</li>
+    <li>Write the <span class="field-label">Subject</span> and <span class="field-label">Message</span>. Leave a blank line between paragraphs.</li>
+    <li>Optionally add a button label and link.</li>
+    <li>Click <span class="btn">Send…</span>, check the details and confirm.</li>
+  </ol>
+  <p><b>Validation:</b> Subject up to 150 characters, message up to 5,000, button label up to 40. The link must be a full web address. One send can reach at most 300 owners.</p>
+  <p><b>System response:</b> Emails go out one every 90 seconds, so 300 take about seven and a half hours. You can close the page. Once started it can't be recalled, and another can't start until it ends. Recent sends shows how many were sent and failed. Every email has an unsubscribe link; unsubscribed and demo owners are skipped. If email isn't set up, the page says so and sending is off.</p>
+</div>
+
+<h4 class="flow-title">Reviewing admin activity</h4>
+<div class="flow">
+  <div class="flow-meta"><span class="badge perm">Requires: Super Admin</span></div>
+  <ol>
+    <li>Open <b>Activity</b>.</li>
+    <li>Choose a group or an admin to narrow it.</li>
+    <li>For one business, open its page and the <b>Activity</b> tab. Any admin can do this.</li>
+  </ol>
+  <p><b>System response:</b> Entries are grouped by day and show who did what, when, and any reason given. Use it for changes made in the console; work done inside a business appears in <a href="#mod-auditlog">that business's audit log</a>.</p>
+</div>
