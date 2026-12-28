@@ -21,6 +21,25 @@ document.addEventListener('click', (e) => {
   if (nav.classList.contains('open') && !nav.contains(e.target)) closeMenu();
 });
 
+// WhatsApp: put the business number here, digits only with country code
+// (e.g. 91XXXXXXXXXX). While it is empty every WhatsApp button stays hidden.
+const WHATSAPP_NUMBER = '';
+if (WHATSAPP_NUMBER) {
+  document.querySelectorAll('[data-whatsapp]').forEach((a) => {
+    a.href = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent('Hi, I’d like to know more about RetailFlow for my business.')}`;
+    a.hidden = false;
+  });
+}
+
+// Counts the three actions that matter in Plausible. No personal details are sent.
+const track = (name) => { if (window.plausible) window.plausible(name); };
+document.addEventListener('click', (e) => {
+  const a = e.target.closest('a[href]');
+  if (!a) return;
+  if (a.href.startsWith('https://app.retailflow.co.in/demo')) track('Demo');
+  else if (a.href.startsWith('https://wa.me/')) track('WhatsApp');
+});
+
 // Contact form submission (contact-form only exists on index.html)
 const contactForm = document.getElementById('contact-form');
 const cfSubmit    = document.getElementById('cf-submit');
@@ -45,17 +64,32 @@ async function sendContact(body) {
   }
 }
 
+// Shows or clears a field's own message; returns the field when it needs fixing.
+function markField(id, bad) {
+  const input = document.getElementById(id);
+  document.getElementById(id + '-err').hidden = !bad;
+  if (bad) input.setAttribute('aria-invalid', 'true');
+  else input.removeAttribute('aria-invalid');
+  return bad ? input : null;
+}
+
 if (contactForm) {
+// a message goes away as soon as its field is being corrected
+contactForm.addEventListener('input', (e) => { if (e.target.hasAttribute('aria-invalid')) markField(e.target.id, false); });
 contactForm.addEventListener('submit', async (e) => {
   e.preventDefault();
   const name     = document.getElementById('cf-name').value.trim();
   const phone    = document.getElementById('cf-phone').value.trim();
-  const altPhone = document.getElementById('cf-altphone').value.trim();
-  const message  = document.getElementById('cf-message').value.trim();
+  const type     = document.getElementById('cf-type').value;
 
-  if (!name || !phone || !message) {
-    cfStatus.className = 'form-status form-status--err';
-    cfStatus.textContent = 'Please fill in your name, phone, and message.';
+  const wrong = [
+    markField('cf-name', !name),
+    markField('cf-phone', phone.replace(/\D/g, '').length < 10),
+  ].filter(Boolean);
+  if (wrong.length) {
+    cfStatus.className = 'form-status';
+    cfStatus.textContent = '';
+    wrong[0].focus();
     return;
   }
 
@@ -64,23 +98,25 @@ contactForm.addEventListener('submit', async (e) => {
   cfStatus.className = 'form-status';
   cfStatus.textContent = '';
 
-  const body = new URLSearchParams({ Name: name, Phone: phone, AltPhone: altPhone, Message: message });
+  // Same four fields as before: the sheet behind APPS_SCRIPT expects them.
+  const body = new URLSearchParams({ Name: name, Phone: phone, AltPhone: '', Message: `Kind of business: ${type}` });
   try {
     const result = await sendContact(body);
     if (result === 'sent') {
       cfStatus.className = 'form-status form-status--ok';
-      cfStatus.textContent = '✓ Message sent! We’ll get back to you within one business day.';
+      cfStatus.textContent = '✓ Got it. We’ll be in touch within one business day.';
       contactForm.reset();
+      track('Lead');
     } else if (result === 'unconfirmed') {
       // keep what they typed, so sending again is one tap
-      cfStatus.textContent = 'Thanks. We couldn’t confirm that your message arrived, so if you don’t hear from us within one business day, please send it again.';
+      cfStatus.textContent = 'Thanks. We couldn’t confirm that your details arrived, so if you don’t hear from us within one business day, please send them again.';
     } else {
       cfStatus.className = 'form-status form-status--err';
-      cfStatus.textContent = 'Your message wasn’t sent. Check your internet connection and try again.';
+      cfStatus.textContent = 'Your details weren’t sent. Check your internet connection and try again.';
     }
   } finally {
     cfSubmit.disabled = false;
-    cfSubmit.innerHTML = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg> Send message';
+    cfSubmit.innerHTML = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg> Get set up free';
   }
 });
 }
@@ -190,6 +226,8 @@ if (bizSection) {
   const panel = document.getElementById('biz-panel');
   const blocks = [...panel.querySelectorAll('[data-for]')];
   const types = tabs.map(t => t.dataset.type);
+  let formTypeChosen = false;
+  document.getElementById('cf-type')?.addEventListener('change', () => { formTypeChosen = true; });
   const showType = (type, focus) => {
     tabs.forEach((t) => {
       const on = t.dataset.type === type;
@@ -199,6 +237,13 @@ if (bizSection) {
     });
     blocks.forEach((b) => { b.hidden = !b.dataset.for.split(' ').includes(type); });
     bizSection.dataset.type = type;
+    // the form starts on the business being looked at, until they choose there
+    // themselves (features.html has these tabs but no form)
+    const option = document.querySelector(`#cf-type option[data-type="${type}"]`);
+    if (option && !formTypeChosen) {
+      contactForm.querySelectorAll('#cf-type option').forEach((o) => { o.defaultSelected = o === option; });
+      option.selected = true;
+    }
   };
   tabs.forEach((t, i) => {
     t.addEventListener('click', () => {
@@ -241,24 +286,27 @@ if (compareWrap && compareToggle) {
   });
 }
 
-// Scroll reveal — visible by default; only hidden once `.js` is present (see the
-// inline bootstrap script at the top of <body>), so the page is complete with
-// scripting off (gate 62).
-const revealIO = new IntersectionObserver((entries) => {
-  entries.forEach((e) => {
-    if (e.isIntersecting) {
-      e.target.classList.add('is-in');
-      revealIO.unobserve(e.target);
-    }
-  });
-}, { threshold: 0.08, rootMargin: '0px 0px -10% 0px' });
-// The hero is above the fold, so it fades in on load rather than waiting on the
-// observer: a tall block can miss the 8% threshold on a phone and sit blank until
-// the page is scrolled.
+// The hero bill prints line by line, is stamped, then ticks off stock, GST and
+// books. It waits until it is on screen (on a phone it starts below the fold).
+const billLive = document.querySelector('.bill-live');
+if (billLive) {
+  const io = new IntersectionObserver((entries) => {
+    if (!entries.some((e) => e.isIntersecting)) return;
+    io.disconnect();
+    // Wait for the stamp frames so the stamp never lands unseen, but not for
+    // long: on a slow line the bill still prints and gets its mark.
+    const frames = new Image();
+    frames.src = 'shots/stamp-frames.webp';
+    Promise.race([frames.decode().catch(() => {}), new Promise((r) => setTimeout(r, 1500))])
+      .then(() => billLive.classList.add('is-on'));
+    // The frames are a large picture; let go of it once the stamp has left.
+    billLive.addEventListener('animationend', (e) => { if (e.animationName === 'stamper') e.target.remove(); });
+  }, { threshold: 0.25 });
+  io.observe(billLive);
+}
+
+// The hero fades in on load. Nothing below it waits for scrolling to appear.
 const heroReveals = document.querySelectorAll('.hero [data-reveal]');
 requestAnimationFrame(() => requestAnimationFrame(() => {
   heroReveals.forEach((el) => el.classList.add('is-in'));
 }));
-document.querySelectorAll('[data-reveal]').forEach((el) => {
-  if (!el.closest('.hero')) revealIO.observe(el);
-});
