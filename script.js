@@ -64,16 +64,32 @@ async function sendContact(body) {
   }
 }
 
+// Shows or clears a field's own message; returns the field when it needs fixing.
+function markField(id, bad) {
+  const input = document.getElementById(id);
+  document.getElementById(id + '-err').hidden = !bad;
+  if (bad) input.setAttribute('aria-invalid', 'true');
+  else input.removeAttribute('aria-invalid');
+  return bad ? input : null;
+}
+
 if (contactForm) {
+// a message goes away as soon as its field is being corrected
+contactForm.addEventListener('input', (e) => { if (e.target.hasAttribute('aria-invalid')) markField(e.target.id, false); });
 contactForm.addEventListener('submit', async (e) => {
   e.preventDefault();
   const name     = document.getElementById('cf-name').value.trim();
   const phone    = document.getElementById('cf-phone').value.trim();
   const type     = document.getElementById('cf-type').value;
 
-  if (!name || phone.replace(/\D/g, '').length < 10) {
-    cfStatus.className = 'form-status form-status--err';
-    cfStatus.textContent = 'Please add your name and a 10-digit phone number.';
+  const wrong = [
+    markField('cf-name', !name),
+    markField('cf-phone', phone.replace(/\D/g, '').length < 10),
+  ].filter(Boolean);
+  if (wrong.length) {
+    cfStatus.className = 'form-status';
+    cfStatus.textContent = '';
+    wrong[0].focus();
     return;
   }
 
@@ -210,6 +226,8 @@ if (bizSection) {
   const panel = document.getElementById('biz-panel');
   const blocks = [...panel.querySelectorAll('[data-for]')];
   const types = tabs.map(t => t.dataset.type);
+  let formTypeChosen = false;
+  document.getElementById('cf-type')?.addEventListener('change', () => { formTypeChosen = true; });
   const showType = (type, focus) => {
     tabs.forEach((t) => {
       const on = t.dataset.type === type;
@@ -219,6 +237,13 @@ if (bizSection) {
     });
     blocks.forEach((b) => { b.hidden = !b.dataset.for.split(' ').includes(type); });
     bizSection.dataset.type = type;
+    // the form starts on the business being looked at, until they choose there
+    // themselves (features.html has these tabs but no form)
+    const option = document.querySelector(`#cf-type option[data-type="${type}"]`);
+    if (option && !formTypeChosen) {
+      contactForm.querySelectorAll('#cf-type option').forEach((o) => { o.defaultSelected = o === option; });
+      option.selected = true;
+    }
   };
   tabs.forEach((t, i) => {
     t.addEventListener('click', () => {

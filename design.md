@@ -24,6 +24,7 @@ The spacing scale, the type scale, the easings and the durations are the scaffol
 ## Controls
 - Primary: `.btn--primary` / `.btn--card` — brass gradient with dark type, `--radius-stock`, 48px tall, lift + glow on hover.
 - Secondary: `.btn--quiet` — outline, same radius and height, no fill.
+- Nav (since 2026-12-28): the outlined "Try demo" (`.nav-demo`) is the only button at every width; "Open app" is a plain link on desktop, because it is for existing customers.
 - Nav action and the feature-list toggle are quiet/outline too — nav actions stay quieter than the hero's (craft.md § 9).
 
 ## Motion
@@ -31,6 +32,9 @@ The spacing scale, the type scale, the easings and the durations are the scaffol
 
 ## Exports
 `tokens.css` and `base.css` in this project, imported at the top of `styles.css`. No Tailwind, DTCG or shadcn blocks requested yet — add here on request, per `export-formats.md`.
+
+## Share picture
+`share-card.jpg` (1200x630) is the preview WhatsApp and social apps show for every page except the user guides, which still use `og-image.png`. It is a screenshot of `brand/share-card.html`; remake it if the hero headline or the sample bill changes. Keep it under 300 KB.
 
 ## Variants
 - `index.html` (since 2026-12-28, a marketing page built around the owner's evening): hero (the bill prints, a 3D-rendered rubber stamp (`.stamper`, 20 frames in `shots/stamp-frames.webp`) comes in, presses and lifts off to leave the PAID mark, then it ticks off stock, GST and books: `.bill-live`) → `#tonight` (handwritten `.notebook` in Kalam beside the `.closed` day) → `#setup` (four type tabs; each type gets one `.biz-one`: a promise, three benefits, one picture, a demo button) → `#features` (`.worries`, six owner questions; keeps the id older links use) → `#phone` → `#early-access` → `#contact` (name, phone, kind of business) → `#faq` (five). No module lists, permission counts or keyboard shortcuts here; they belong in `features.html`. Main action: live demo; second: "Get set up free" (`#contact`), because the RetailFlow team creates accounts. The tab ids are the type slugs (`retail`, `cafe`, `bar`, `cafe-bar`), linked from other pages. WhatsApp buttons (`[data-whatsapp]`) stay hidden until `WHATSAPP_NUMBER` is set in script.js.

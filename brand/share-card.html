@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<!-- Source of /share-card.jpg, the picture WhatsApp and social apps show for a link.
+     To remake it: serve the repo root, open this page at 1200x630 and save a JPEG screenshot (keep it under 300 KB). -->
+<html lang="en-IN">
+<head>
+<meta charset="UTF-8">
+<meta name="robots" content="noindex">
+<title>RetailFlow share card</title>
+<link href="https://api.fontshare.com/v2/css?f[]=general-sans@400,500,600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../styles.css">
+<style>
+  body { width: 1200px; height: 630px; overflow: hidden; position: relative; }
+  .card { position: absolute; inset: 0; padding: 60px 64px; }
+  .card img { height: 76px; width: auto; }
+  .card h1 { margin-top: 62px; font-size: 74px; max-width: 610px; }
+  .card .lead { position: absolute; left: 64px; bottom: 56px; font-size: 29px; color: var(--color-ink-2); }
+  .card .bill-wrap { position: absolute; right: 66px; top: 74px; width: 400px; }
+</style>
+</head>
+<body>
+<div class="card desk">
+  <img src="lockups/retailflow-horizontal-reversed.svg" alt="RetailFlow">
+  <h1 class="hero-hl">Bill once. Stock, GST and books are already done.</h1>
+  <p class="lead">For Indian shops, cafés and bars</p>
+  <div class="bill-live">
+    <div class="bill-wrap">
+      <div class="doc stock">
+        <div class="doc-head"><span class="doc-title">Tax Invoice</span><span class="doc-id">INV-2847</span></div>
+        <div class="doc-row"><span>Bosch Drill 500W <span class="num">×1</span></span><span class="num">₹4,299</span></div>
+        <div class="doc-row"><span>Makita Blade Set (5pc) <span class="num">×2</span></span><span class="num">₹1,780</span></div>
+        <div class="doc-row"><span>Safety Gloves L <span class="num">×3</span></span><span class="num">₹1,350</span></div>
+        <div class="doc-row dim"><span>Discount</span><span class="num">−₹200</span></div>
+        <div class="doc-row dim"><span>GST (18%)</span><span class="num">₹1,301</span></div>
+        <div class="doc-total"><span>Total</span><span class="num">₹8,530</span></div>
+        <div class="doc-foot"><span class="doc-chip">Paid by UPI, ₹8,530</span><span class="stamp-paid">Paid</span></div>
+      </div>
+      <svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="ink-edge"><feTurbulence type="fractalNoise" baseFrequency="0.35" numOctaves="2" seed="7" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.2"/></filter></svg>
+    </div>
+  </div>
+</div>
+</body>
+</html>

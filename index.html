@@ -11,18 +11,21 @@
 
   <!-- Open Graph -->
   <meta property="og:site_name" content="RetailFlow">
-  <meta property="og:title" content="GST Billing Software for Shops, Cafés &amp; Bars in India | RetailFlow">
-  <meta property="og:description" content="POS billing, batch and expiry tracking, GST, accounting and analytics for Indian shops, plus tables, kitchen tickets, a QR menu, recipes and happy hours for cafés and bars. One platform, one set of records.">
+  <meta property="og:title" content="Bill once. Stock, GST and books are already done.">
+  <meta property="og:description" content="Billing software for Indian shops, cafés and bars. Every sale updates your stock, GST and accounts as you bill it. Try the live demo without signing up. Free during Early Access.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://retailflow.co.in/">
   <meta property="og:locale" content="en_IN">
-  <meta property="og:image" content="https://retailflow.co.in/og-image.png">
+  <meta property="og:image" content="https://retailflow.co.in/share-card.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Bill once. Stock, GST and books are already done. A RetailFlow tax invoice stamped Paid.">
 
   <!-- Twitter -->
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="GST Billing Software for Shops, Cafés &amp; Bars in India | RetailFlow">
-  <meta name="twitter:description" content="POS billing, inventory, GST, accounting and analytics for Indian shops, with tables, kitchen tickets, a QR menu and happy hours for cafés and bars.">
-  <meta name="twitter:image" content="https://retailflow.co.in/og-image.png">
+  <meta name="twitter:title" content="Bill once. Stock, GST and books are already done.">
+  <meta name="twitter:description" content="Billing software for Indian shops, cafés and bars. Every sale updates your stock, GST and accounts as you bill it. Try the live demo without signing up. Free during Early Access.">
+  <meta name="twitter:image" content="https://retailflow.co.in/share-card.jpg">
 
   <link rel="icon" href="favicon.ico" sizes="48x48">
 
@@ -38,7 +41,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://api.fontshare.com/v2/css?f[]=general-sans@400,500,600&display=swap" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400&family=Kalam:wght@400&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=2026122806">
+  <link rel="stylesheet" href="styles.css?v=2026122807">
 
   <script type="application/ld+json">
 {
@@ -185,7 +188,6 @@
         <li><a href="pricing.html">Pricing</a></li>
         <li><a href="business-guide.html">User guide</a></li>
         <li><a href="#contact">Contact us</a></li>
-        <li><a href="https://app.retailflow.co.in/demo" target="_blank" rel="noopener">Try live demo</a></li>
         <li>
           <a href="https://app.retailflow.co.in/" class="nav-cta" target="_blank" rel="noopener">
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
@@ -334,7 +336,7 @@
         <p class="biz-cta-note">Opens a sample shop for 20 minutes. No sign-up.</p>
       </div>
       <div>
-        <figure class="shot-pair">
+        <figure class="shot-pair shot-pair--phone-left">
           <div class="shot-desk"><img src="shots/pos-desktop.webp?v=2026122301" width="1600" height="1111" loading="lazy" decoding="async" alt="RetailFlow billing screen: a cart with basmati rice, sunflower oil, wheat atta and filter coffee, with subtotal ₹1,290.48, GST ₹64.52 and total ₹1,355, and the Payment &amp; Complete (F4) button."></div>
           <div class="shot-phone"><div class="iphone-screen"><img src="shots/pos-phone.webp?v=2026122301" width="780" height="1688" loading="lazy" decoding="async" alt="Billing on a phone: recently sold products to tap, and a bar at the bottom with 4 items, ₹1,355 and a Pay button."></div></div>
         </figure>
@@ -491,19 +493,21 @@
       <form id="contact-form" class="start-form stock" novalidate data-reveal>
         <div class="field">
           <label for="cf-name">Your name</label>
-          <input type="text" id="cf-name" name="name" required autocomplete="name">
+          <input type="text" id="cf-name" name="name" required autocomplete="name" aria-describedby="cf-name-err">
+          <p class="field-err" id="cf-name-err" hidden>Please add your name.</p>
         </div>
         <div class="field">
           <label for="cf-phone">Phone number</label>
-          <input type="tel" id="cf-phone" name="phone" required autocomplete="tel" inputmode="tel">
+          <input type="tel" id="cf-phone" name="phone" required autocomplete="tel" inputmode="tel" aria-describedby="cf-phone-err">
+          <p class="field-err" id="cf-phone-err" hidden>Please add a phone number with at least 10 digits.</p>
         </div>
         <div class="field">
           <label for="cf-type">Kind of business</label>
           <select id="cf-type" name="type">
-            <option>Shop</option>
-            <option>Café</option>
-            <option>Bar</option>
-            <option>Café &amp; Bar</option>
+            <option data-type="retail">Shop</option>
+            <option data-type="cafe">Café</option>
+            <option data-type="bar">Bar</option>
+            <option data-type="cafe-bar">Café &amp; Bar</option>
             <option>Something else</option>
           </select>
         </div>
@@ -590,6 +594,6 @@
   </div>
 </footer>
 
-<script src="script.js?v=2026122806"></script>
+<script src="script.js?v=2026122807"></script>
 </body>
 </html>
